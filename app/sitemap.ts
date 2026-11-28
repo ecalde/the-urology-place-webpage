@@ -1,10 +1,9 @@
 import type { MetadataRoute } from "next";
+import { canonicalUrl } from "@/app/lib/site-metadata";
 import { getTreatmentNav } from "@/app/lib/treatment-nav-load";
 import { treatmentSitemapPaths } from "@/app/lib/treatment-nav";
 import { client } from "@/lib/sanity";
 import { redirects, routeInventory } from "@/studio/routeInventory.generated";
-
-const SITE_URL = "https://www.theurologyplace.com";
 
 /**
  * Pages that should not be crawled: clinical photos blocked in robots.txt,
@@ -32,7 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticEntries: MetadataRoute.Sitemap = routeInventory
     .filter((entry) => entry.kind === "static" && !EXCLUDED_PATHS.has(entry.path))
     .map((entry) => ({
-      url: entry.path === "/" ? SITE_URL : `${SITE_URL}${entry.path}`,
+      url: canonicalUrl(entry.path),
     }));
 
   let posts: BlogSitemapPost[] = [];
@@ -54,7 +53,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (!slug) continue;
     const lastModified = post.updatedAt || post.publishedAt;
     blogEntries.push({
-      url: `${SITE_URL}/patient-resources/blog/${slug}`,
+      url: canonicalUrl(`/patient-resources/blog/${slug}`),
       ...(lastModified ? { lastModified } : {}),
     });
   }
@@ -69,7 +68,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     await getTreatmentNav(),
     excludedPaths,
   ).map((treatmentPath) => ({
-    url: `${SITE_URL}${treatmentPath}`,
+    url: canonicalUrl(treatmentPath),
   }));
 
   return [...staticEntries, ...blogEntries, ...treatmentEntries];

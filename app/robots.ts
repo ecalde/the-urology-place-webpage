@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/app/lib/site-metadata";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    sitemap: "https://www.theurologyplace.com/sitemap.xml",
+    sitemap: `${SITE_URL}/sitemap.xml`,
     rules: [
       {
         userAgent: "*",

@@ -138,7 +138,9 @@ test("the nav query is a small cached public projection", () => {
   assert.match(navbar, /href: "\/men\/vasectomy"/);
   assert.match(navbar, /href: "\/women\/bulkamid-for-stress-incontinence"/);
   assert.match(navbar, /mergeTreatmentNav\(NAV_ITEMS_SORTED, treatmentLinks\)/);
-  assert.match(sitemap, /https:\/\/www\.theurologyplace\.com/);
+  assert.match(sitemap, /canonicalUrl/);
+  assert.match(sitemap, /@\/app\/lib\/site-metadata/);
+  assert.doesNotMatch(sitemap, /www\.theurologyplace\.com/);
   assert.match(sitemap, /export const revalidate = 3600/);
   assert.match(sitemap, /getTreatmentNav/);
   assert.doesNotMatch(sitemap, /force-dynamic/);
