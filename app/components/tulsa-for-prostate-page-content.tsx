@@ -1,10 +1,11 @@
-/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useCallback, useState } from "react";
 import { TulsaForProstateFaqAccordion } from "@/app/components/tulsa-for-prostate-faq-accordion";
 import { YouTubeEmbed } from "@/app/components/youtube-embed";
+import { BTN_MAKE_APPOINTMENT_HERO } from "@/app/lib/button-styles";
 import {
   HERO_AFTER_SLIDE_BASE,
   HERO_FIXED_BACKDROP,
@@ -116,6 +117,14 @@ export function TulsaForProstatePageContent() {
               TRANSURETHRAL ULTRASOUND ABLATION FOR PROSTATE CANCER AND ENLARGED PROSTATE
             </p>
             <p className={`mt-4 ${HERO_SUBTITLE_ON_IMAGE}`}>in San Antonio, Texas</p>
+            <div className="mt-8">
+              <Link
+                href="/men/prostate-cancer/tulsa-for-prostate/contact-us"
+                className={BTN_MAKE_APPOINTMENT_HERO}
+              >
+                Make Appointment
+              </Link>
+            </div>
           </div>
         </section>
 

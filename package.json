@@ -22,6 +22,7 @@
     "test:treatment-template": "node --import tsx scripts/treatment-page-template.test.tsx",
     "test:treatment-revalidate": "node --import tsx scripts/treatment-page-revalidate.test.ts",
     "test:treatment-nav": "node --import tsx scripts/treatment-nav.test.ts",
+    "test:nav-internal-links": "node --import tsx scripts/nav-internal-links.test.tsx",
     "test:contact-crm:dev": "node scripts/contact-crm-dev-check.mjs",
     "test:contact-crm:prod-smoke": "node scripts/contact-crm-prod-smoke.mjs --self-test"
   },

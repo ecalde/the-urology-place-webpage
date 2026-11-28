@@ -47,6 +47,22 @@ function renderNavLabel(label: string, badgeLabel?: string) {
   );
 }
 
+/** Visible menu label for a category landing page. Null for every other href. */
+function categoryOverviewLabel(href: string): string | null {
+  switch (href) {
+    case "/men":
+      return "All men's services";
+    case "/women":
+      return "All women's services";
+    case "/clinical-research":
+      return "Research overview";
+    case "/patient-resources":
+      return "Resources overview";
+    default:
+      return null;
+  }
+}
+
 const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about-us" },
@@ -241,13 +257,11 @@ export function Navbar({
   const [activeDesktopFlyout, setActiveDesktopFlyout] = useState<{
     parentLabel: string;
     childLabel: string;
-    topPx: number;
   } | null>(null);
   const [activeDesktopNestedFlyout, setActiveDesktopNestedFlyout] = useState<{
     parentLabel: string;
     childLabel: string;
     grandLabel: string;
-    topPx: number;
   } | null>(null);
 
   const toggleMobile = () => setMobileOpen((prev) => !prev);
@@ -268,7 +282,7 @@ export function Navbar({
   };
 
   const isActive = (href?: string) => {
-    if (!href) return false;
+    if (!href || !pathname) return false;
     if (href === "/") return pathname === "/";
     return pathname.startsWith(href);
   };
@@ -319,8 +333,16 @@ export function Navbar({
                   setActiveDesktopFlyout(null);
                   setActiveDesktopNestedFlyout(null);
                 }}
+                onBlur={(event) => {
+                  const next = event.relatedTarget;
+                  if (next instanceof Node && event.currentTarget.contains(next)) return;
+                  setActiveDesktopFlyout(null);
+                  setActiveDesktopNestedFlyout(null);
+                }}
               >
                 <button
+                  type="button"
+                  aria-haspopup="true"
                   className={`flex h-10 items-center gap-1 whitespace-nowrap border-b-2 pb-0 pt-0.5 transition ${
                     isActive(item.href)
                       ? "border-blue-600 text-slate-900"
@@ -331,31 +353,46 @@ export function Navbar({
                   <span className="text-xs text-slate-500">▾</span>
                 </button>
                 <div className="absolute left-0 top-full z-50 mt-0 hidden rounded-xl border border-slate-200 bg-white pt-2 shadow-lg group-hover:block">
-                  <div className="relative flex">
-                    {/* Left panel */}
-                    <div className="w-72 py-2">
-                      {item.children.map((child) => {
-                        const hasFlyout = Boolean(child.children?.length);
-                        const isFlyoutActive =
-                          activeDesktopFlyout?.parentLabel === item.label &&
-                          activeDesktopFlyout?.childLabel === child.label;
+                  <div className="w-72 py-2">
+                    {item.href && categoryOverviewLabel(item.href) ? (
+                      <div className="border-b border-slate-100 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-slate-900">
+                        <Link
+                          href={item.href}
+                          className="block"
+                          onFocus={() => {
+                            setActiveDesktopFlyout(null);
+                            setActiveDesktopNestedFlyout(null);
+                          }}
+                        >
+                          {categoryOverviewLabel(item.href)}
+                        </Link>
+                      </div>
+                    ) : null}
+                    {item.children.map((child) => {
+                      const hasFlyout = Boolean(child.children?.length);
+                      const isFlyoutActive =
+                        activeDesktopFlyout?.parentLabel === item.label &&
+                        activeDesktopFlyout?.childLabel === child.label;
+                      const openFlyout = () => {
+                        if (!hasFlyout) {
+                          setActiveDesktopFlyout(null);
+                          setActiveDesktopNestedFlyout(null);
+                          return;
+                        }
+                        setActiveDesktopFlyout({
+                          parentLabel: item.label,
+                          childLabel: child.label,
+                        });
+                        setActiveDesktopNestedFlyout(null);
+                      };
 
-                        return (
+                      return (
+                        <div
+                          key={child.href}
+                          className="relative"
+                          onMouseEnter={openFlyout}
+                        >
                           <div
-                            key={child.href}
-                            onMouseEnter={(e) => {
-                              if (hasFlyout) {
-                                setActiveDesktopFlyout({
-                                  parentLabel: item.label,
-                                  childLabel: child.label,
-                                  topPx: (e.currentTarget as HTMLDivElement).offsetTop,
-                                });
-                                setActiveDesktopNestedFlyout(null);
-                              } else {
-                                setActiveDesktopFlyout(null);
-                                setActiveDesktopNestedFlyout(null);
-                              }
-                            }}
                             className={`flex items-center justify-between gap-3 px-4 py-2 text-sm transition ${
                               isFlyoutActive
                                 ? "bg-slate-50 text-slate-900"
@@ -372,7 +409,11 @@ export function Navbar({
                                 {renderNavLabel(child.label, child.badgeLabel)}
                               </a>
                             ) : (
-                              <Link href={child.href} className="min-w-0 flex-1">
+                              <Link
+                                href={child.href}
+                                className="min-w-0 flex-1"
+                                onFocus={openFlyout}
+                              >
                                 {renderNavLabel(child.label, child.badgeLabel)}
                               </Link>
                             )}
@@ -382,96 +423,87 @@ export function Navbar({
                               </span>
                             ) : null}
                           </div>
-                        );
-                      })}
-                    </div>
+                          {hasFlyout ? (
+                            <div
+                              hidden={!isFlyoutActive}
+                              className={
+                                isFlyoutActive
+                                  ? "absolute left-full top-0 z-10 w-80 rounded-xl border border-slate-200 bg-white py-2 shadow-lg"
+                                  : "hidden"
+                              }
+                            >
+                              {child.children?.map((grand) => {
+                                const hasNestedFlyout = Boolean(grand.children?.length);
+                                const isNestedActive =
+                                  activeDesktopNestedFlyout?.parentLabel === item.label &&
+                                  activeDesktopNestedFlyout?.childLabel === child.label &&
+                                  activeDesktopNestedFlyout?.grandLabel === grand.label;
+                                const openNestedFlyout = () => {
+                                  if (!hasNestedFlyout) {
+                                    setActiveDesktopNestedFlyout(null);
+                                    return;
+                                  }
+                                  setActiveDesktopNestedFlyout({
+                                    parentLabel: item.label,
+                                    childLabel: child.label,
+                                    grandLabel: grand.label,
+                                  });
+                                };
 
-                    {/* Right flyout panel (slides in) */}
-                    {(() => {
-                      const activeChild =
-                        activeDesktopFlyout?.parentLabel === item.label
-                          ? item.children.find((c) => c.label === activeDesktopFlyout.childLabel)
-                          : undefined;
-                      const flyoutItems = activeChild?.children ?? [];
-                      const showFlyout = flyoutItems.length > 0;
-                      const activeGrand =
-                        activeDesktopNestedFlyout?.parentLabel === item.label &&
-                        activeDesktopNestedFlyout?.childLabel === activeChild?.label
-                          ? flyoutItems.find((grand) => grand.label === activeDesktopNestedFlyout.grandLabel)
-                          : undefined;
-                      const nestedFlyoutItems = activeGrand?.children ?? [];
-                      const showNestedFlyout = nestedFlyoutItems.length > 0;
-
-                      return (
-                        <>
-                          {showFlyout ? (
-                          <div
-                            className="pointer-events-auto absolute left-[18rem] w-80 rounded-xl border border-slate-200 bg-white py-2 shadow-lg"
-                            style={{ top: activeDesktopFlyout?.topPx ?? 0 }}
-                          >
-                            {flyoutItems.map((grand) => {
-                              const hasNestedFlyout = Boolean(grand.children?.length);
-                              const isNestedActive =
-                                activeDesktopNestedFlyout?.parentLabel === item.label &&
-                                activeDesktopNestedFlyout?.childLabel === activeChild?.label &&
-                                activeDesktopNestedFlyout?.grandLabel === grand.label;
-
-                              return (
-                                <div
-                                  key={grand.href}
-                                  onMouseEnter={(e) => {
-                                    if (hasNestedFlyout && activeDesktopFlyout) {
-                                      setActiveDesktopNestedFlyout({
-                                        parentLabel: item.label,
-                                        childLabel: activeChild?.label ?? "",
-                                        grandLabel: grand.label,
-                                        topPx:
-                                          activeDesktopFlyout.topPx +
-                                          (e.currentTarget as HTMLDivElement).offsetTop,
-                                      });
-                                    } else {
-                                      setActiveDesktopNestedFlyout(null);
-                                    }
-                                  }}
-                                  className={`flex items-center justify-between gap-3 px-4 py-2 text-sm transition ${
-                                    isNestedActive
-                                      ? "bg-slate-50 text-slate-900"
-                                      : "text-slate-700 hover:bg-slate-50 hover:text-slate-900"
-                                  }`}
-                                >
-                                  <Link href={grand.href} className="min-w-0 flex-1">
-                                    {renderNavLabel(grand.label, grand.badgeLabel)}
-                                  </Link>
-                                  {hasNestedFlyout ? (
-                                    <span className="text-slate-400" aria-hidden>
-                                      ▸
-                                    </span>
-                                  ) : null}
-                                </div>
-                              );
-                            })}
-                          </div>
+                                return (
+                                  <div
+                                    key={grand.href}
+                                    className="relative"
+                                    onMouseEnter={openNestedFlyout}
+                                  >
+                                    <div
+                                      className={`flex items-center justify-between gap-3 px-4 py-2 text-sm transition ${
+                                        isNestedActive
+                                          ? "bg-slate-50 text-slate-900"
+                                          : "text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+                                      }`}
+                                    >
+                                      <Link
+                                        href={grand.href}
+                                        className="min-w-0 flex-1"
+                                        onFocus={openNestedFlyout}
+                                      >
+                                        {renderNavLabel(grand.label, grand.badgeLabel)}
+                                      </Link>
+                                      {hasNestedFlyout ? (
+                                        <span className="text-slate-400" aria-hidden>
+                                          ▸
+                                        </span>
+                                      ) : null}
+                                    </div>
+                                    {hasNestedFlyout ? (
+                                      <div
+                                        hidden={!isNestedActive}
+                                        className={
+                                          isNestedActive
+                                            ? "absolute left-full top-0 z-10 w-80 rounded-xl border border-slate-200 bg-white py-2 shadow-lg"
+                                            : "hidden"
+                                        }
+                                      >
+                                        {grand.children?.map((great) => (
+                                          <Link
+                                            key={great.href}
+                                            href={great.href}
+                                            className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+                                          >
+                                            {renderNavLabel(great.label, great.badgeLabel)}
+                                          </Link>
+                                        ))}
+                                      </div>
+                                    ) : null}
+                                  </div>
+                                );
+                              })}
+                            </div>
                           ) : null}
-
-                          {showNestedFlyout ? (
-                          <div
-                            className="pointer-events-auto absolute left-[38rem] w-80 rounded-xl border border-slate-200 bg-white py-2 shadow-lg"
-                            style={{ top: activeDesktopNestedFlyout?.topPx ?? 0 }}
-                          >
-                            {nestedFlyoutItems.map((great) => (
-                              <Link
-                                key={great.href}
-                                href={great.href}
-                                className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-slate-900"
-                              >
-                                {renderNavLabel(great.label, great.badgeLabel)}
-                              </Link>
-                            ))}
-                          </div>
-                          ) : null}
-                        </>
+                        </div>
                       );
-                    })()}
+                    })}
                   </div>
                 </div>
               </div>
@@ -536,7 +568,9 @@ export function Navbar({
         className={`fixed left-0 top-0 flex h-full w-72 max-w-[85vw] flex-col bg-white shadow-xl transition-[transform] duration-200 ease-out ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
-        aria-modal="true"
+        role="dialog"
+        inert={!mobileOpen}
+        aria-modal={mobileOpen || undefined}
         aria-label="Main navigation"
       >
           <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
@@ -590,10 +624,24 @@ export function Navbar({
                       </button>
                       <ul
                         id={`mobile-nav-${item.label.replace(/\s+/g, "-")}`}
+                        hidden={expandedMobileSection !== item.label}
                         className={`space-y-1 overflow-hidden pl-3 text-slate-600 transition-[height] duration-200 ease-out ${
                           expandedMobileSection === item.label ? "visible" : "hidden"
                         }`}
                       >
+                        {item.href && categoryOverviewLabel(item.href) ? (
+                          <li>
+                            <Link
+                              href={item.href}
+                              onClick={() => setMobileOpen(false)}
+                              className={`block py-1.5 text-sm font-medium ${
+                                pathname === item.href ? "text-blue-700" : "text-slate-800"
+                              }`}
+                            >
+                              {categoryOverviewLabel(item.href)}
+                            </Link>
+                          </li>
+                        ) : null}
                         {item.children.map((child) => {
                           const hasSub = Boolean(child.children?.length);
                           const subKey = `${item.label}:${child.label}`;
@@ -654,8 +702,10 @@ export function Navbar({
                                   <span aria-hidden>{isSubOpen ? "−" : "+"}</span>
                                 </button>
                               </div>
-                              {isSubOpen ? (
-                                <ul className="mt-1 space-y-1 pl-4">
+                              <ul
+                                hidden={!isSubOpen}
+                                className={`mt-1 space-y-1 pl-4 ${isSubOpen ? "" : "hidden"}`}
+                              >
                                   {child.children?.map((grand) => {
                                     const hasNested = Boolean(grand.children?.length);
                                     const nestedKey = `${subKey}:${grand.label}`;
@@ -695,8 +745,10 @@ export function Navbar({
                                             <span aria-hidden>{isNestedOpen ? "−" : "+"}</span>
                                           </button>
                                         </div>
-                                        {isNestedOpen ? (
-                                          <ul className="mt-1 space-y-1 pl-4">
+                                        <ul
+                                          hidden={!isNestedOpen}
+                                          className={`mt-1 space-y-1 pl-4 ${isNestedOpen ? "" : "hidden"}`}
+                                        >
                                             {grand.children?.map((great) => (
                                               <li key={great.href}>
                                                 <Link
@@ -708,13 +760,11 @@ export function Navbar({
                                                 </Link>
                                               </li>
                                             ))}
-                                          </ul>
-                                        ) : null}
+                                        </ul>
                                       </li>
                                     );
                                   })}
                                 </ul>
-                              ) : null}
                             </li>
                           );
                         })}
