@@ -696,6 +696,11 @@ export const redirects: RedirectEntry[] = [
     "permanent": true
   },
   {
+    "source": "/low-testosterone",
+    "destination": "/men/low-testosterone",
+    "permanent": true
+  },
+  {
     "source": "/men/prostate-cancer/transperineal-prostate-biopsy",
     "destination": "/men/prostate-cancer/psa-transperineal-prostate-biopsy",
     "permanent": true
@@ -709,5 +714,10 @@ export const redirects: RedirectEntry[] = [
     "source": "/privacy-policy",
     "destination": "/patient-resources/privacy-policy-hipaa",
     "permanent": false
+  },
+  {
+    "source": "/urolift",
+    "destination": "/men/enlarged-prostate/urolift",
+    "permanent": true
   }
 ];
