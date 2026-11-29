@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
+import { flushSync } from "react-dom";
 import { THORNE_DISPENSARY_URL } from "@/app/lib/external-links";
 import {
   mergeTreatmentNav,
@@ -48,6 +49,20 @@ function renderNavLabel(label: string, badgeLabel?: string) {
 }
 
 /** Visible menu label for a category landing page. Null for every other href. */
+function navSlug(label: string): string {
+  return label
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function linksOwnedBy(panel: HTMLElement): HTMLAnchorElement[] {
+  return [...panel.querySelectorAll("a")].filter(
+    (anchor): anchor is HTMLAnchorElement =>
+      anchor instanceof HTMLAnchorElement && anchor.closest("[data-nav-panel]") === panel,
+  );
+}
+
 function categoryOverviewLabel(href: string): string | null {
   switch (href) {
     case "/men":
@@ -263,6 +278,8 @@ export function Navbar({
     childLabel: string;
     grandLabel: string;
   } | null>(null);
+  const [openDesktopMenu, setOpenDesktopMenu] = useState<string | null>(null);
+  const suppressSubmenuOpen = useRef(false);
 
   const toggleMobile = () => setMobileOpen((prev) => !prev);
 
@@ -285,6 +302,87 @@ export function Navbar({
     if (!href || !pathname) return false;
     if (href === "/") return pathname === "/";
     return pathname.startsWith(href);
+  };
+
+  const closeDesktopMenu = (label: string, restoreFocus: boolean) => {
+    setOpenDesktopMenu((current) => (current === label ? null : current));
+    setActiveDesktopFlyout((current) => (current?.parentLabel === label ? null : current));
+    setActiveDesktopNestedFlyout((current) =>
+      current?.parentLabel === label ? null : current,
+    );
+    if (restoreFocus) {
+      document.getElementById(`desktop-nav-trigger-${navSlug(label)}`)?.focus();
+    }
+  };
+
+  const onDesktopPanelKeyDown = (event: KeyboardEvent<HTMLDivElement>, label: string) => {
+    const key = event.key;
+    if (key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      closeDesktopMenu(label, true);
+      return;
+    }
+
+    const target = event.target;
+    if (!(target instanceof HTMLAnchorElement)) return;
+    const panel = target.closest("[data-nav-panel]");
+    if (!(panel instanceof HTMLElement)) return;
+
+    if (key === "ArrowDown" || key === "ArrowUp") {
+      event.preventDefault();
+      const links = linksOwnedBy(panel);
+      const index = links.indexOf(target);
+      if (index < 0 || links.length === 0) return;
+      const delta = key === "ArrowDown" ? 1 : -1;
+      links[(index + delta + links.length) % links.length]?.focus();
+      return;
+    }
+
+    if (key === "ArrowRight") {
+      const owner = target.closest("[data-nav-item]");
+      if (!(owner instanceof HTMLElement) || owner.dataset.hasSub !== "true") return;
+      const submenuId = owner.dataset.submenuId;
+      if (!submenuId) return;
+      event.preventDefault();
+      flushSync(() => {
+        if (owner.dataset.navLevel === "grand") {
+          setActiveDesktopNestedFlyout({
+            parentLabel: label,
+            childLabel: owner.dataset.navChild ?? "",
+            grandLabel: owner.dataset.navLabel ?? "",
+          });
+          return;
+        }
+        setActiveDesktopFlyout({
+          parentLabel: label,
+          childLabel: owner.dataset.navLabel ?? "",
+        });
+        setActiveDesktopNestedFlyout(null);
+      });
+      const submenu = document.getElementById(submenuId);
+      if (submenu) linksOwnedBy(submenu)[0]?.focus();
+      return;
+    }
+
+    if (key === "ArrowLeft") {
+      const level = panel.dataset.navPanel;
+      if (level !== "flyout" && level !== "nested") return;
+      event.preventDefault();
+      const parentItem = panel.parentElement?.closest("[data-nav-item]");
+      const parentLink = parentItem?.querySelector("a");
+      suppressSubmenuOpen.current = true;
+      flushSync(() => {
+        if (level === "nested") {
+          setActiveDesktopNestedFlyout(null);
+          return;
+        }
+        setActiveDesktopFlyout(null);
+        setActiveDesktopNestedFlyout(null);
+      });
+      if (parentLink instanceof HTMLAnchorElement) parentLink.focus();
+      else suppressSubmenuOpen.current = false;
+    }
   };
 
   return (
@@ -329,30 +427,83 @@ export function Navbar({
               <div
                 key={item.label}
                 className="group relative flex h-10 items-center after:absolute after:left-0 after:right-0 after:top-full after:h-2 after:content-['']"
-                onMouseLeave={() => {
-                  setActiveDesktopFlyout(null);
-                  setActiveDesktopNestedFlyout(null);
+                onMouseEnter={() => setOpenDesktopMenu(item.label)}
+                onMouseLeave={(event) => {
+                  const next = event.relatedTarget;
+                  if (next instanceof Node && event.currentTarget.contains(next)) return;
+                  if (event.currentTarget.contains(document.activeElement)) return;
+                  setOpenDesktopMenu((current) => (current === item.label ? null : current));
+                  setActiveDesktopFlyout((current) =>
+                    current?.parentLabel === item.label ? null : current,
+                  );
+                  setActiveDesktopNestedFlyout((current) =>
+                    current?.parentLabel === item.label ? null : current,
+                  );
                 }}
                 onBlur={(event) => {
                   const next = event.relatedTarget;
                   if (next instanceof Node && event.currentTarget.contains(next)) return;
-                  setActiveDesktopFlyout(null);
-                  setActiveDesktopNestedFlyout(null);
+                  setOpenDesktopMenu((current) => (current === item.label ? null : current));
+                  setActiveDesktopFlyout((current) =>
+                    current?.parentLabel === item.label ? null : current,
+                  );
+                  setActiveDesktopNestedFlyout((current) =>
+                    current?.parentLabel === item.label ? null : current,
+                  );
                 }}
               >
                 <button
                   type="button"
+                  id={`desktop-nav-trigger-${navSlug(item.label)}`}
                   aria-haspopup="true"
+                  aria-expanded={openDesktopMenu === item.label}
+                  aria-controls={`desktop-nav-panel-${navSlug(item.label)}`}
                   className={`flex h-10 items-center gap-1 whitespace-nowrap border-b-2 pb-0 pt-0.5 transition ${
                     isActive(item.href)
                       ? "border-blue-600 text-slate-900"
                       : "border-transparent text-slate-700 hover:border-slate-300 hover:text-slate-900"
                   }`}
+                  onClick={() => {
+                    setOpenDesktopMenu((current) => (current === item.label ? null : item.label));
+                    setActiveDesktopFlyout((current) =>
+                      current?.parentLabel === item.label ? null : current,
+                    );
+                    setActiveDesktopNestedFlyout((current) =>
+                      current?.parentLabel === item.label ? null : current,
+                    );
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key !== "ArrowDown" && event.key !== "Escape") return;
+                    event.preventDefault();
+                    if (event.key === "Escape") {
+                      closeDesktopMenu(item.label, false);
+                      return;
+                    }
+                    const panelId = `desktop-nav-panel-${navSlug(item.label)}`;
+                    flushSync(() => {
+                      setOpenDesktopMenu(item.label);
+                      setActiveDesktopFlyout((current) =>
+                        current?.parentLabel === item.label ? null : current,
+                      );
+                      setActiveDesktopNestedFlyout((current) =>
+                        current?.parentLabel === item.label ? null : current,
+                      );
+                    });
+                    const panel = document.getElementById(panelId);
+                    if (panel) linksOwnedBy(panel)[0]?.focus();
+                  }}
                 >
                   <span>{item.label}</span>
                   <span className="text-xs text-slate-500">▾</span>
                 </button>
-                <div className="absolute left-0 top-full z-50 mt-0 hidden rounded-xl border border-slate-200 bg-white pt-2 shadow-lg group-hover:block">
+                <div
+                  id={`desktop-nav-panel-${navSlug(item.label)}`}
+                  data-nav-panel="category"
+                  className={`absolute left-0 top-full z-50 mt-0 rounded-xl border border-slate-200 bg-white pt-2 shadow-lg ${
+                    openDesktopMenu === item.label ? "block" : "hidden group-hover:block"
+                  }`}
+                  onKeyDown={(event) => onDesktopPanelKeyDown(event, item.label)}
+                >
                   <div className="w-72 py-2">
                     {item.href && categoryOverviewLabel(item.href) ? (
                       <div className="border-b border-slate-100 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-slate-900">
@@ -374,6 +525,10 @@ export function Navbar({
                         activeDesktopFlyout?.parentLabel === item.label &&
                         activeDesktopFlyout?.childLabel === child.label;
                       const openFlyout = () => {
+                        if (suppressSubmenuOpen.current) {
+                          suppressSubmenuOpen.current = false;
+                          return;
+                        }
                         if (!hasFlyout) {
                           setActiveDesktopFlyout(null);
                           setActiveDesktopNestedFlyout(null);
@@ -390,6 +545,15 @@ export function Navbar({
                         <div
                           key={child.href}
                           className="relative"
+                          data-nav-item=""
+                          data-nav-level="child"
+                          data-nav-label={child.label}
+                          data-has-sub={hasFlyout ? "true" : "false"}
+                          data-submenu-id={
+                            hasFlyout
+                              ? `desktop-nav-flyout-${navSlug(item.label)}-${navSlug(child.label)}`
+                              : undefined
+                          }
                           onMouseEnter={openFlyout}
                         >
                           <div
@@ -425,6 +589,8 @@ export function Navbar({
                           </div>
                           {hasFlyout ? (
                             <div
+                              id={`desktop-nav-flyout-${navSlug(item.label)}-${navSlug(child.label)}`}
+                              data-nav-panel="flyout"
                               hidden={!isFlyoutActive}
                               className={
                                 isFlyoutActive
@@ -439,6 +605,10 @@ export function Navbar({
                                   activeDesktopNestedFlyout?.childLabel === child.label &&
                                   activeDesktopNestedFlyout?.grandLabel === grand.label;
                                 const openNestedFlyout = () => {
+                                  if (suppressSubmenuOpen.current) {
+                                    suppressSubmenuOpen.current = false;
+                                    return;
+                                  }
                                   if (!hasNestedFlyout) {
                                     setActiveDesktopNestedFlyout(null);
                                     return;
@@ -454,6 +624,16 @@ export function Navbar({
                                   <div
                                     key={grand.href}
                                     className="relative"
+                                    data-nav-item=""
+                                    data-nav-level="grand"
+                                    data-nav-label={grand.label}
+                                    data-nav-child={child.label}
+                                    data-has-sub={hasNestedFlyout ? "true" : "false"}
+                                    data-submenu-id={
+                                      hasNestedFlyout
+                                        ? `desktop-nav-nested-${navSlug(item.label)}-${navSlug(child.label)}-${navSlug(grand.label)}`
+                                        : undefined
+                                    }
                                     onMouseEnter={openNestedFlyout}
                                   >
                                     <div
@@ -478,6 +658,8 @@ export function Navbar({
                                     </div>
                                     {hasNestedFlyout ? (
                                       <div
+                                        id={`desktop-nav-nested-${navSlug(item.label)}-${navSlug(child.label)}-${navSlug(grand.label)}`}
+                                        data-nav-panel="nested"
                                         hidden={!isNestedActive}
                                         className={
                                           isNestedActive

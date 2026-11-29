@@ -280,57 +280,6 @@ export function TulsaForProstatePageContent() {
           </div>
         </section>
 
-        {/* Publications */}
-        <section className="relative border-t border-slate-200 bg-white">
-          <div className="mx-auto max-w-6xl px-6 py-14 md:py-20">
-            <h2 className="text-center text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">
-              TULSA Publications
-            </h2>
-            <div className="mt-10 grid gap-8 sm:grid-cols-2">
-              <div className="flex flex-col items-center border border-slate-200/90 bg-[#e8edf5] px-6 py-10 text-center shadow-sm">
-                <span
-                  className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-slate-900 text-slate-900"
-                  aria-hidden
-                >
-                  <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-                <h3 className="mt-5 text-sm font-bold uppercase tracking-wide text-slate-900 md:text-base">
-                  FDA APPROVAL
-                </h3>
-                <span
-                  className="mt-6 inline-block cursor-default select-none rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-violet-800 shadow-sm"
-                  aria-hidden
-                >
-                  CLICK HERE
-                </span>
-              </div>
-              <div className="flex flex-col items-center border border-slate-200/90 bg-[#e8edf5] px-6 py-10 text-center shadow-sm">
-                <span
-                  className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-slate-900 text-slate-900"
-                  aria-hidden
-                >
-                  <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.5">
-                    <path d="M6 4h10a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2z" />
-                    <circle cx="10" cy="10" r="2" />
-                    <path d="M14 14l4 4" strokeLinecap="round" />
-                  </svg>
-                </span>
-                <h3 className="mt-5 text-sm font-bold uppercase leading-snug tracking-wide text-slate-900 md:text-base">
-                  PROSTATE CANCER LOCALIZATION STUDY WITH TULSA
-                </h3>
-                <span
-                  className="mt-6 inline-block cursor-default select-none rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-violet-800 shadow-sm"
-                  aria-hidden
-                >
-                  CLICK HERE
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* Coming from out of town */}
         <section className={`relative border-t border-slate-200 ${PANEL_BLUE}`}>
           <div className="mx-auto max-w-3xl px-6 py-14 text-center md:py-16">
