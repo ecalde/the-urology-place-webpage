@@ -17,6 +17,7 @@ import {
 } from "@/app/lib/clinic-info";
 import { SITE_NAV_ITEMS, type SiteNavItem, type SiteNavNode } from "@/app/lib/site-nav";
 import { canonicalUrl, SITE_NAME, SITE_URL } from "@/app/lib/site-metadata";
+import { faqQuestionNodes, type FaqEntry } from "@/app/lib/structured-data/faq";
 
 export const CLINIC_ID = `${SITE_URL}/#clinic`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -39,6 +40,8 @@ export type PageStructuredDataInput = {
   description: string;
   physicians?: PhysicianProfile[];
   article?: BlogPostingInput | null;
+  /** Visible FAQ pairs. Omitted when the page has no question-and-answer section. */
+  faqs?: readonly FaqEntry[] | null;
 };
 
 export type PhysicianProfile = {
@@ -332,6 +335,7 @@ export function medicalWebPageNode(input: {
   path: string;
   title: string;
   description: string;
+  faqs?: readonly FaqEntry[] | null;
 }): JsonLdNode {
   const url = canonicalUrl(input.path);
   const node: JsonLdNode = {
@@ -348,6 +352,11 @@ export function medicalWebPageNode(input: {
   };
   const crumbs = breadcrumbList(input.path, input.title);
   if (crumbs) node.breadcrumb = { "@id": crumbs["@id"] };
+  const questions = faqQuestionNodes(input.faqs);
+  if (questions.length > 0) {
+    node["@type"] = ["MedicalWebPage", "FAQPage"];
+    node.mainEntity = questions;
+  }
   return node;
 }
 

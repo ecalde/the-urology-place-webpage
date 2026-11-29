@@ -7,8 +7,13 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+
+import { PrivacyPolicySanityContent } from "../app/components/privacy-policy-sanity-content";
 import {
   buildPrivacyPolicyBodyItems,
+  effectiveDateBodyRemainder,
   formatPrivacyPolicyDisplayDate,
   formatPrivacyPolicyLastUpdated,
   isHardcodedLastUpdatedBlock,
@@ -161,9 +166,88 @@ test("buildPrivacyPolicyBodyItems replaces hardcoded last-updated in place", () 
 
   assert.equal(items.length, 4);
   assert.equal(items[0]?.kind, "block");
-  assert.equal(items[1]?.kind, "block");
+  assert.equal(items[1]?.kind, "effectiveDate");
+  if (items[1]?.kind === "effectiveDate") {
+    assert.equal(
+      items[1].remainder,
+      "This Privacy Policy has been in place.",
+    );
+  }
   assert.equal(items[2]?.kind, "lastUpdated");
   assert.equal(items[3]?.kind, "block");
+  assert.equal(
+    effectiveDateBodyRemainder({
+      _type: "block",
+      children: [
+        {
+          _type: "span",
+          text: "Effective Date:This Privacy Policy has been in place for our website and services and is periodically updated to reflect changes in our practices and applicable regulations.",
+        },
+      ],
+    }),
+    "This Privacy Policy has been in place for our website and services and is periodically updated to reflect changes in our practices and applicable regulations.",
+  );
+});
+
+test("the body effective date is the policyEffectiveDate field, and the legal sentence stays", () => {
+  const legalSentence =
+    "This Privacy Policy has been in place for our website and services and is periodically updated to reflect changes in our practices and applicable regulations.";
+  const html = renderToStaticMarkup(
+    createElement(PrivacyPolicySanityContent, {
+      data: {
+        _id: "policy",
+        _updatedAt: "2026-11-29T19:06:04Z",
+        internalTitle: "Privacy Policy",
+        policyEffectiveDate: "2026-03-10",
+        leadImage: null,
+        leadImageCaption: null,
+        effectiveDate: null,
+        body: [
+          {
+            _key: "h",
+            _type: "block",
+            style: "h1",
+            children: [{ _type: "span", text: "Privacy Policy" }],
+          },
+          {
+            _key: "e",
+            _type: "block",
+            style: "normal",
+            children: [
+              {
+                _type: "span",
+                text: `Effective Date:${legalSentence}`,
+              },
+            ],
+          },
+          {
+            _key: "p",
+            _type: "block",
+            style: "normal",
+            children: [
+              {
+                _type: "span",
+                text: "The Urology Place is committed to protecting your privacy.",
+              },
+            ],
+          },
+        ],
+      },
+    }),
+  );
+
+  const banner = html.match(/policy-effective-date[\s\S]*?<\/p>/)?.[0] ?? "";
+  assert.match(banner, /Effective Date:/);
+  assert.match(banner, /10 March 2026/);
+  const bodyDates = html.match(/Effective Date:/g) ?? [];
+  assert.equal(bodyDates.length, 2);
+  assert.match(html, new RegExp(legalSentence.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  assert.equal(html.includes("Effective Date:This"), false);
+  assert.equal(html.includes("23 March 2026"), false);
+  assert.equal(html.includes("12 April 2026"), false);
+  assert.match(html, /Last updated/);
+  assert.match(html, /Last Updated:/);
+  assert.equal((html.match(/29 November 2026/g) ?? []).length, 2);
 });
 
 test("GROQ query and renderer share _updatedAt for both last-updated locations", () => {
@@ -179,6 +263,9 @@ test("GROQ query and renderer share _updatedAt for both last-updated locations",
   assert.match(component, /Last Updated:/);
   assert.match(component, /buildPrivacyPolicyBodyItems/);
   assert.match(component, /resolveLeadImageCaption/);
+  assert.match(component, /item\.kind === "effectiveDate"/);
+  assert.match(component, /effectiveDateLabel/);
+  assert.doesNotMatch(component, /10 March 2026/);
   assert.doesNotMatch(component, /23 March 2026/);
   assert.doesNotMatch(component, /12 April 2026/);
 

@@ -3,7 +3,7 @@ import { pageMetadata } from "@/app/lib/site-metadata";
 
 const pageStructuredData = {
   path: "/men/bladder-cancer/zusduri-bcg",
-  title: "Zusduri & BCG for Bladder Cancer in San Antonio",
+  title: "Zusduri & BCG for Bladder Cancer, San Antonio",
   description:
     "Advanced bladder cancer treatment options including Zusduri and BCG at The Urology Place in San Antonio.",
 } as const;

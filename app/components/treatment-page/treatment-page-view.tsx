@@ -20,6 +20,7 @@ import {
   treatmentImageUrl,
 } from "@/app/lib/treatment-images";
 import { treatmentPageSeo } from "@/app/lib/treatment-page-metadata";
+import { faqsFromTreatmentBlocks } from "@/app/lib/structured-data/faq";
 import {
   resolveTreatmentAppointmentReason,
   treatmentContactCategory,
@@ -50,7 +51,12 @@ export function TreatmentPageView({ page }: { page: TreatmentPage }) {
   return (
     <div className="min-h-screen bg-white text-slate-900" data-treatment-page="cms">
       {seo ? (
-        <PageJsonLd path={seo.path} title={seo.title} description={seo.description} />
+        <PageJsonLd
+          path={seo.path}
+          title={seo.title}
+          description={seo.description}
+          faqs={faqsFromTreatmentBlocks(blocks)}
+        />
       ) : null}
       <section
         className={HERO_IMAGE_SECTION}

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BTN_MAKE_APPOINTMENT_HERO, BTN_PRIMARY } from "@/app/lib/button-styles";
+import { FAQ_ITEMS } from "@/app/lib/faq/urolift";
 import { YouTubeEmbed } from "@/app/components/youtube-embed";
 import {
   HERO_AFTER_SLIDE_BASE,
@@ -164,36 +165,14 @@ export function UroliftPageContent() {
                 </figure>
               </div>
               <div className="space-y-8 text-[15px] leading-relaxed text-slate-800 md:text-base">
-                <div>
-                  <h3 className="text-lg font-bold text-slate-900 md:text-xl">
-                    How does the UroLift System work?
-                  </h3>
-                  <p className="mt-3">
-                    The doctor places small, permanent implants into the prostate to lift and hold the
-                    enlarged tissue out of the way, relieving pressure on the urethra and allowing urine to
-                    flow. There is no cutting, heating, or removal of prostate tissue required, which means
-                    a minimally invasive, straightforward procedure and less downtime for patients.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-slate-900 md:text-xl">
-                    How soon will I feel better after having the UroLift System treatment?
-                  </h3>
-                  <p className="mt-3">
-                    Patients may experience improvement in their lower urinary tract symptoms as early as two
-                    weeks after the procedure.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-slate-900 md:text-xl">
-                    Will having the UroLift System treatment affect my sexual function?
-                  </h3>
-                  <p className="mt-3">
-                    Sexual function has been preserved among the hundreds of patients treated in our
-                    clinical studies. This is a unique benefit of the UroLift System treatment compared
-                    with other BPH therapies such as TURP, laser, and even medication.
-                  </p>
-                </div>
+                {FAQ_ITEMS.map((item) => (
+                  <div key={item.id}>
+                    <h3 className="text-lg font-bold text-slate-900 md:text-xl">
+                      {item.question}
+                    </h3>
+                    {item.answer}
+                  </div>
+                ))}
               </div>
             </div>
           </div>

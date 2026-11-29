@@ -13,6 +13,7 @@ import {
 } from "@/app/lib/hero";
 import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
+import { FAQ_ENTRIES } from "@/app/lib/faq/hormone-replacement";
 
 const pageStructuredData = {
   path: "/women/hormone-replacement-therapy",
@@ -99,6 +100,7 @@ export default function HormoneReplacementTherapyPage() {
       path={pageStructuredData.path}
       title={pageStructuredData.title}
       description={pageStructuredData.description}
+      faqs={FAQ_ENTRIES}
     />
     <main className="min-h-screen bg-white text-slate-900">
       {/* Hero: static background + overlay (PROJECT_RULES.md) */}

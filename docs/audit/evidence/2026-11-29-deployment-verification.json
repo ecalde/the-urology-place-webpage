@@ -1,0 +1,39 @@
+{
+  "verifiedAt": "2026-11-29T16:29:50Z",
+  "productionAlias": "https://theurologyplace.com",
+  "liveDeploymentIdFromHtml": "dpl_HVhh7vn5aysvoJ9snTDH81ABBiZz",
+  "liveDeploymentUrl": "https://theurologyplace-knlopljom-ecaldes-projects.vercel.app",
+  "liveCreated": "2026-11-29T16:22:53-0600",
+  "liveGitCommitFromVercelBuildLog": "916b5c6",
+  "liveCommitFull": "916b5c6d7aa79f464cd603d4e93b9bc07fccda3c",
+  "liveCommitMessage": "Update phase6 verify",
+  "applicationDiffFromPhase3A": [
+    ".tmp-phase6a-prod-verify/medians.json",
+    ".tmp-phase6a-prod-verify/phase6-medians.json",
+    ".tmp-phase6a-prod-verify/prior-prod-verify-report.md",
+    ".tmp-phase6a-prod-verify/run-lighthouse.sh"
+  ],
+  "phase3a": {
+    "deploymentId": "dpl_Hzi4rFbwaY8S4PzdLEbuVdjw6ef2",
+    "deploymentUrl": "https://theurologyplace-jplgc5y0d-ecaldes-projects.vercel.app",
+    "created": "2026-11-29T16:06:40-0600",
+    "gitCommitFromVercelBuildLog": "d75f3de",
+    "commitFull": "d75f3def1f6527aaa40f8f592b8591f1e6536137",
+    "aliasedToProductionWhenBenchmarked": false
+  },
+  "phase6aLighthouseDeployment": {
+    "deploymentId": "dpl_AMc3iR2krMXHLD26taBXi7d3DAFV",
+    "deploymentUrl": "https://theurologyplace-abjse72a2-ecaldes-projects.vercel.app",
+    "gitCommitFromVercelBuildLog": "4a1427e",
+    "commitFull": "4a1427ee2f8feb726193eff3d1007934c2ecec53",
+    "lighthouseFetchWindowUtc": ["2026-11-29T15:09:28.239Z", "2026-11-29T15:21:55.864Z"],
+    "note": "Phase 6A did not confirm this mapping. Phase 7 confirmed it from the Vercel build log and from the dpl query on Lighthouse network requests. These runs were not repeated against the later Phase 3A or documentation deployment."
+  },
+  "phase5FailedDeployment": {
+    "deploymentUrl": "https://theurologyplace-3fm9louvg-ecaldes-projects.vercel.app",
+    "gitCommitFromVercelBuildLog": "6713758",
+    "prebuildMessage": "Route inventory is stale.",
+    "status": "Error"
+  },
+  "mappingMethod": "Vercel CLI 41.4.1 inspect build logs in team ecaldes-projects, plus the dpl_ value embedded in production HTML. The CLI token was not printed."
+}

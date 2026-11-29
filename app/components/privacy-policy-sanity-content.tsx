@@ -1,6 +1,7 @@
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import Image from "next/image";
 import Link from "next/link";
+import { Fragment } from "react";
 import type {
   ArbitraryTypedObject,
   PortableTextBlock,
@@ -238,6 +239,28 @@ export function PrivacyPolicySanityContent({
                 updatedAt={data._updatedAt}
                 className="mb-4 text-base font-medium leading-relaxed text-slate-600"
               />
+            ) : item.kind === "effectiveDate" ? (
+              effectiveDateLabel ? (
+                <Fragment key={item.key}>
+                  <p className="mb-4 text-base leading-relaxed text-slate-700">
+                    <span className="font-semibold text-slate-900">
+                      Effective Date:
+                    </span>{" "}
+                    {effectiveDateLabel}
+                  </p>
+                  {item.remainder ? (
+                    <p className="mb-4 text-base leading-relaxed text-slate-700 last:mb-0">
+                      {item.remainder}
+                    </p>
+                  ) : null}
+                </Fragment>
+              ) : (
+                <PortableText
+                  key={item.key}
+                  value={[item.block]}
+                  components={policyBodyComponents}
+                />
+              )
             ) : (
               <PortableText
                 key={item.key}

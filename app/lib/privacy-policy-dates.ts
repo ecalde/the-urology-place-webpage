@@ -101,15 +101,30 @@ export function resolveLeadImageCaption(input: {
   return texts.join(" ").trim() || null;
 }
 
+const EFFECTIVE_DATE_PREFIX = /^effective\s*date\s*:\s*/i;
+
 export function isEffectiveDateIntroBlock(
   block: PortableTextLike | null | undefined,
 ): boolean {
   if (!block || block._type !== "block") return false;
-  return /^effective\s*date\s*:/i.test(portableTextBlockPlainText(block));
+  return EFFECTIVE_DATE_PREFIX.test(portableTextBlockPlainText(block));
+}
+
+/**
+ * Legal sentence that follows the “Effective Date:” label.
+ * The label and any missing space after the colon are removed.
+ * The remaining words are not rewritten.
+ */
+export function effectiveDateBodyRemainder(
+  block: PortableTextLike | null | undefined,
+): string {
+  if (!isEffectiveDateIntroBlock(block)) return "";
+  return portableTextBlockPlainText(block).replace(EFFECTIVE_DATE_PREFIX, "").trim();
 }
 
 export type PrivacyPolicyBodyRenderItem<T extends PortableTextLike = PortableTextLike> =
   | { kind: "lastUpdated" }
+  | { kind: "effectiveDate"; remainder: string; block: T; key: string }
   | { kind: "block"; block: T; key: string };
 
 /**
@@ -137,6 +152,15 @@ export function buildPrivacyPolicyBodyItems<T extends PortableTextLike>(
       replacedHardcoded = true;
       return;
     }
+    if (isEffectiveDateIntroBlock(block)) {
+      items.push({
+        kind: "effectiveDate",
+        remainder: effectiveDateBodyRemainder(block),
+        block,
+        key,
+      });
+      return;
+    }
     items.push({ kind: "block", block, key });
   });
 
@@ -147,6 +171,10 @@ export function buildPrivacyPolicyBodyItems<T extends PortableTextLike>(
   let insertAt = 0;
   for (let i = 0; i < items.length; i += 1) {
     const item = items[i];
+    if (item.kind === "effectiveDate") {
+      insertAt = i + 1;
+      break;
+    }
     if (item.kind !== "block") continue;
     const style =
       item.block &&
@@ -157,10 +185,6 @@ export function buildPrivacyPolicyBodyItems<T extends PortableTextLike>(
         : null;
     if (style && /^h[1-6]$/.test(style)) {
       insertAt = i + 1;
-    }
-    if (isEffectiveDateIntroBlock(item.block)) {
-      insertAt = i + 1;
-      break;
     }
   }
   items.splice(insertAt, 0, { kind: "lastUpdated" });

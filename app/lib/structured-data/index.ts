@@ -1,5 +1,11 @@
 export { serializeJsonLd } from "@/app/lib/structured-data/serialize";
 export {
+  faqQuestionNodes,
+  faqsFromTreatmentBlocks,
+  portableTextToPlain,
+  type FaqEntry,
+} from "@/app/lib/structured-data/faq";
+export {
   CLINIC_ID,
   WEBSITE_ID,
   blogPostingNode,

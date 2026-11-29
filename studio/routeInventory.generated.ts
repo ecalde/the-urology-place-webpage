@@ -201,14 +201,6 @@ export const routeInventory: RouteInventoryEntry[] = [
     "sanityStatus": "hardcoded"
   },
   {
-    "path": "/men/enlarged-prostate/contact-us",
-    "title": "Enlarged Prostate — Contact Us",
-    "group": "Men",
-    "kind": "static",
-    "sourceFile": "app/men/enlarged-prostate/contact-us/page.tsx",
-    "sanityStatus": "hardcoded"
-  },
-  {
     "path": "/men/enlarged-prostate/itind",
     "title": "iTind",
     "group": "Men",
@@ -246,14 +238,6 @@ export const routeInventory: RouteInventoryEntry[] = [
     "group": "Men",
     "kind": "static",
     "sourceFile": "app/men/enlarged-prostate/prostatic-artery-embolization/page.tsx",
-    "sanityStatus": "hardcoded"
-  },
-  {
-    "path": "/men/enlarged-prostate/prostatic-artery-embolization/contact-us",
-    "title": "Prostatic Artery Embolization — Contact Us",
-    "group": "Men",
-    "kind": "static",
-    "sourceFile": "app/men/enlarged-prostate/prostatic-artery-embolization/contact-us/page.tsx",
     "sanityStatus": "hardcoded"
   },
   {
@@ -321,27 +305,11 @@ export const routeInventory: RouteInventoryEntry[] = [
     "sanityStatus": "hardcoded"
   },
   {
-    "path": "/men/male-sexual-dysfunction/contact-us",
-    "title": "Male Sexual Dysfunction — Contact Us",
-    "group": "Men",
-    "kind": "static",
-    "sourceFile": "app/men/male-sexual-dysfunction/contact-us/page.tsx",
-    "sanityStatus": "hardcoded"
-  },
-  {
     "path": "/men/male-sexual-dysfunction/gainswave",
     "title": "Gainswave",
     "group": "Men",
     "kind": "static",
     "sourceFile": "app/men/male-sexual-dysfunction/gainswave/page.tsx",
-    "sanityStatus": "hardcoded"
-  },
-  {
-    "path": "/men/male-sexual-dysfunction/gainswave/contact-us",
-    "title": "Gainswave — Contact Us",
-    "group": "Men",
-    "kind": "static",
-    "sourceFile": "app/men/male-sexual-dysfunction/gainswave/contact-us/page.tsx",
     "sanityStatus": "hardcoded"
   },
   {
@@ -353,27 +321,11 @@ export const routeInventory: RouteInventoryEntry[] = [
     "sanityStatus": "hardcoded"
   },
   {
-    "path": "/men/male-sexual-dysfunction/peyronies/contact-us",
-    "title": "Peyronies — Contact Us",
-    "group": "Men",
-    "kind": "static",
-    "sourceFile": "app/men/male-sexual-dysfunction/peyronies/contact-us/page.tsx",
-    "sanityStatus": "hardcoded"
-  },
-  {
     "path": "/men/male-sexual-dysfunction/varicocele",
     "title": "Varicocele",
     "group": "Men",
     "kind": "static",
     "sourceFile": "app/men/male-sexual-dysfunction/varicocele/page.tsx",
-    "sanityStatus": "hardcoded"
-  },
-  {
-    "path": "/men/male-sexual-dysfunction/varicocele/contact-us",
-    "title": "Varicocele — Contact Us",
-    "group": "Men",
-    "kind": "static",
-    "sourceFile": "app/men/male-sexual-dysfunction/varicocele/contact-us/page.tsx",
     "sanityStatus": "hardcoded"
   },
   {
@@ -393,14 +345,6 @@ export const routeInventory: RouteInventoryEntry[] = [
     "sanityStatus": "hardcoded"
   },
   {
-    "path": "/men/prostate-cancer/contact-us",
-    "title": "Prostate Cancer — Contact Us",
-    "group": "Men",
-    "kind": "static",
-    "sourceFile": "app/men/prostate-cancer/contact-us/page.tsx",
-    "sanityStatus": "hardcoded"
-  },
-  {
     "path": "/men/prostate-cancer/nuclear-medicine",
     "title": "Nuclear Medicine",
     "group": "Men",
@@ -414,14 +358,6 @@ export const routeInventory: RouteInventoryEntry[] = [
     "group": "Men",
     "kind": "static",
     "sourceFile": "app/men/prostate-cancer/nuclear-medicine/contact-us/page.tsx",
-    "sanityStatus": "hardcoded"
-  },
-  {
-    "path": "/men/prostate-cancer/prostate-biopsies/contact-us",
-    "title": "Prostate Biopsies — Contact Us",
-    "group": "Men",
-    "kind": "static",
-    "sourceFile": "app/men/prostate-cancer/prostate-biopsies/contact-us/page.tsx",
     "sanityStatus": "hardcoded"
   },
   {
@@ -470,14 +406,6 @@ export const routeInventory: RouteInventoryEntry[] = [
     "group": "Men",
     "kind": "static",
     "sourceFile": "app/men/prostate-cancer/robotic-prostatectomy/page.tsx",
-    "sanityStatus": "hardcoded"
-  },
-  {
-    "path": "/men/prostate-cancer/robotic-prostatectomy/contact-us",
-    "title": "Robotic Prostatectomy — Contact Us",
-    "group": "Men",
-    "kind": "static",
-    "sourceFile": "app/men/prostate-cancer/robotic-prostatectomy/contact-us/page.tsx",
     "sanityStatus": "hardcoded"
   },
   {
@@ -698,6 +626,51 @@ export const redirects: RedirectEntry[] = [
   {
     "source": "/low-testosterone",
     "destination": "/men/low-testosterone",
+    "permanent": true
+  },
+  {
+    "source": "/men/enlarged-prostate/contact-us",
+    "destination": "/men/enlarged-prostate#contact-enlarged-prostate",
+    "permanent": true
+  },
+  {
+    "source": "/men/enlarged-prostate/prostatic-artery-embolization/contact-us",
+    "destination": "/men/enlarged-prostate/prostatic-artery-embolization#men-pae-contact",
+    "permanent": true
+  },
+  {
+    "source": "/men/male-sexual-dysfunction/contact-us",
+    "destination": "/men/male-sexual-dysfunction#contact-male-sexual-dysfunction",
+    "permanent": true
+  },
+  {
+    "source": "/men/male-sexual-dysfunction/gainswave/contact-us",
+    "destination": "/men/male-sexual-dysfunction/gainswave#contact-gainswave",
+    "permanent": true
+  },
+  {
+    "source": "/men/male-sexual-dysfunction/peyronies/contact-us",
+    "destination": "/men/male-sexual-dysfunction/peyronies#contact-peyronies",
+    "permanent": true
+  },
+  {
+    "source": "/men/male-sexual-dysfunction/varicocele/contact-us",
+    "destination": "/men/male-sexual-dysfunction/varicocele#men-varicocele-contact",
+    "permanent": true
+  },
+  {
+    "source": "/men/prostate-cancer/contact-us",
+    "destination": "/men/prostate-cancer#men-prostate-cancer-contact",
+    "permanent": true
+  },
+  {
+    "source": "/men/prostate-cancer/prostate-biopsies/contact-us",
+    "destination": "/men/prostate-cancer/psa-transperineal-prostate-biopsy#men-prostate-biopsy-contact",
+    "permanent": true
+  },
+  {
+    "source": "/men/prostate-cancer/robotic-prostatectomy/contact-us",
+    "destination": "/men/prostate-cancer/robotic-prostatectomy#men-robotic-prostatectomy-contact",
     "permanent": true
   },
   {

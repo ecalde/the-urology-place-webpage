@@ -1,0 +1,242 @@
+[
+  {
+    "path": "/men/adult-circumcision",
+    "errors": 0,
+    "warnings": 0,
+    "fetch": null,
+    "keys": [
+      "errors",
+      "html",
+      "isRendered",
+      "numObjects",
+      "totalNumErrors",
+      "totalNumWarnings",
+      "tripleGroups"
+    ]
+  },
+  {
+    "path": "/men/enlarged-prostate",
+    "errors": 0,
+    "warnings": 0,
+    "fetch": null,
+    "keys": [
+      "errors",
+      "html",
+      "isRendered",
+      "numObjects",
+      "totalNumErrors",
+      "totalNumWarnings",
+      "tripleGroups"
+    ]
+  },
+  {
+    "path": "/men/enlarged-prostate/laser-treatment",
+    "errors": 0,
+    "warnings": 0,
+    "fetch": null,
+    "keys": [
+      "errors",
+      "html",
+      "isRendered",
+      "numObjects",
+      "totalNumErrors",
+      "totalNumWarnings",
+      "tripleGroups"
+    ]
+  },
+  {
+    "path": "/men/enlarged-prostate/rezum",
+    "errors": 0,
+    "warnings": 0,
+    "fetch": null,
+    "keys": [
+      "errors",
+      "html",
+      "isRendered",
+      "numObjects",
+      "totalNumErrors",
+      "totalNumWarnings",
+      "tripleGroups"
+    ]
+  },
+  {
+    "path": "/men/low-testosterone",
+    "errors": 0,
+    "warnings": 0,
+    "fetch": null,
+    "keys": [
+      "errors",
+      "html",
+      "isRendered",
+      "numObjects",
+      "totalNumErrors",
+      "totalNumWarnings",
+      "tripleGroups"
+    ]
+  },
+  {
+    "path": "/men/male-sexual-dysfunction/gainswave",
+    "errors": 0,
+    "warnings": 0,
+    "fetch": null,
+    "keys": [
+      "errors",
+      "html",
+      "isRendered",
+      "numObjects",
+      "totalNumErrors",
+      "totalNumWarnings",
+      "tripleGroups"
+    ]
+  },
+  {
+    "path": "/men/prostate-cancer/robotic-prostatectomy",
+    "errors": 0,
+    "warnings": 0,
+    "fetch": null,
+    "keys": [
+      "errors",
+      "html",
+      "isRendered",
+      "numObjects",
+      "totalNumErrors",
+      "totalNumWarnings",
+      "tripleGroups"
+    ]
+  },
+  {
+    "path": "/men/prostate-cancer/tulsa-for-prostate",
+    "errors": 0,
+    "warnings": 0,
+    "fetch": null,
+    "keys": [
+      "errors",
+      "html",
+      "isRendered",
+      "numObjects",
+      "totalNumErrors",
+      "totalNumWarnings",
+      "tripleGroups"
+    ]
+  },
+  {
+    "path": "/men/vasectomy",
+    "errors": 0,
+    "warnings": 0,
+    "fetch": null,
+    "keys": [
+      "errors",
+      "html",
+      "isRendered",
+      "numObjects",
+      "totalNumErrors",
+      "totalNumWarnings",
+      "tripleGroups"
+    ]
+  },
+  {
+    "path": "/women/bulkamid-for-stress-incontinence",
+    "errors": 0,
+    "warnings": 0,
+    "fetch": null,
+    "keys": [
+      "errors",
+      "html",
+      "isRendered",
+      "numObjects",
+      "totalNumErrors",
+      "totalNumWarnings",
+      "tripleGroups"
+    ]
+  },
+  {
+    "path": "/women/emsella-for-incontinence",
+    "errors": 0,
+    "warnings": 0,
+    "fetch": null,
+    "keys": [
+      "errors",
+      "html",
+      "isRendered",
+      "numObjects",
+      "totalNumErrors",
+      "totalNumWarnings",
+      "tripleGroups"
+    ]
+  },
+  {
+    "path": "/women/hormone-replacement-therapy",
+    "errors": 0,
+    "warnings": 0,
+    "fetch": null,
+    "keys": [
+      "errors",
+      "html",
+      "isRendered",
+      "numObjects",
+      "totalNumErrors",
+      "totalNumWarnings",
+      "tripleGroups"
+    ]
+  },
+  {
+    "path": "/men/enlarged-prostate/urolift",
+    "errors": 0,
+    "warnings": 0,
+    "fetch": null,
+    "keys": [
+      "errors",
+      "html",
+      "isRendered",
+      "numObjects",
+      "totalNumErrors",
+      "totalNumWarnings",
+      "tripleGroups"
+    ]
+  },
+  {
+    "path": "/men/male-sexual-dysfunction/peyronies",
+    "errors": 0,
+    "warnings": 0,
+    "fetch": null,
+    "keys": [
+      "errors",
+      "html",
+      "isRendered",
+      "numObjects",
+      "totalNumErrors",
+      "totalNumWarnings",
+      "tripleGroups"
+    ]
+  },
+  {
+    "path": "/men/prostate-cancer/nuclear-medicine",
+    "errors": 0,
+    "warnings": 0,
+    "fetch": null,
+    "keys": [
+      "errors",
+      "html",
+      "isRendered",
+      "numObjects",
+      "totalNumErrors",
+      "totalNumWarnings",
+      "tripleGroups"
+    ]
+  },
+  {
+    "path": "/men/bladder-cancer",
+    "errors": 0,
+    "warnings": 0,
+    "fetch": null,
+    "keys": [
+      "errors",
+      "html",
+      "isRendered",
+      "numObjects",
+      "totalNumErrors",
+      "totalNumWarnings",
+      "tripleGroups"
+    ]
+  }
+]

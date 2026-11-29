@@ -524,14 +524,26 @@ test("the fixture page renders the shared blocks and the configured form", () =>
       assert.ok(jsonLd);
       assert.equal(jsonLd.includes("<"), false);
       const parsed = JSON.parse(jsonLd) as {
-        "@graph": Array<{ "@type"?: string; description?: string }>;
+        "@graph": Array<{
+          "@type"?: string | string[];
+          description?: string;
+          mainEntity?: Array<{ name?: string; acceptedAnswer?: { text?: string } }>;
+        }>;
       };
       assert.deepEqual(
         parsed["@graph"].map((node) => node["@type"]),
-        ["BreadcrumbList", "MedicalWebPage"],
+        ["BreadcrumbList", ["MedicalWebPage", "FAQPage"]],
       );
       assert.equal(parsed["@graph"][1]?.description, attack);
-      assert.equal(parsed["@graph"].some((node) => node["@type"] === "FAQPage"), false);
+      assert.equal(parsed["@graph"][1]?.mainEntity?.[0]?.name, "What should I ask at the first visit?");
+      assert.match(parsed["@graph"][1]?.mainEntity?.[0]?.acceptedAnswer?.text ?? "", /Ask the clinic/);
+      assert.equal(
+        parsed["@graph"].filter((node) => {
+          const type = node["@type"];
+          return type === "FAQPage" || (Array.isArray(type) && type.includes("FAQPage"));
+        }).length,
+        1,
+      );
     });
     assert.match(poisonedLogs.warnings.join("\n"), /treatmentHtml/);
     assert.doesNotMatch(poisonedLogs.warnings.join("\n"), /alert\(1\)/);

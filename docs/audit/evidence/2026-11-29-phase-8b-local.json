@@ -1,0 +1,1080 @@
+{
+  "origin": "http://127.0.0.1:3020",
+  "sitemap_status": 200,
+  "sitemap_count": 68,
+  "sitemap_duplicate_count": 0,
+  "sitemap_non_apex": [],
+  "sitemap_with_fragment": [],
+  "sitemap_redirects": [],
+  "sitemap_locs": [
+    "https://theurologyplace.com",
+    "https://theurologyplace.com/about-us",
+    "https://theurologyplace.com/clinical-research",
+    "https://theurologyplace.com/clinical-research/bladder-cancer-studies",
+    "https://theurologyplace.com/clinical-research/bph-studies",
+    "https://theurologyplace.com/clinical-research/hypertension-studies",
+    "https://theurologyplace.com/clinical-research/prostate-cancer-studies",
+    "https://theurologyplace.com/clinical-research/urinary-incontinence-studies",
+    "https://theurologyplace.com/financing",
+    "https://theurologyplace.com/in-office-anesthesia",
+    "https://theurologyplace.com/join-our-team",
+    "https://theurologyplace.com/men",
+    "https://theurologyplace.com/men/adult-circumcision",
+    "https://theurologyplace.com/men/bladder-cancer",
+    "https://theurologyplace.com/men/bladder-cancer/zusduri-bcg-en-block",
+    "https://theurologyplace.com/men/enlarged-prostate",
+    "https://theurologyplace.com/men/enlarged-prostate/itind",
+    "https://theurologyplace.com/men/enlarged-prostate/itind/contact-us",
+    "https://theurologyplace.com/men/enlarged-prostate/laser-treatment",
+    "https://theurologyplace.com/men/enlarged-prostate/laser-treatment/contact-us",
+    "https://theurologyplace.com/men/enlarged-prostate/prostatic-artery-embolization",
+    "https://theurologyplace.com/men/enlarged-prostate/rezum",
+    "https://theurologyplace.com/men/enlarged-prostate/rezum/contact-us",
+    "https://theurologyplace.com/men/enlarged-prostate/urolift",
+    "https://theurologyplace.com/men/enlarged-prostate/urolift/contact-us",
+    "https://theurologyplace.com/men/hematuria",
+    "https://theurologyplace.com/men/kidney-stones",
+    "https://theurologyplace.com/men/low-testosterone",
+    "https://theurologyplace.com/men/male-sexual-dysfunction",
+    "https://theurologyplace.com/men/male-sexual-dysfunction/gainswave",
+    "https://theurologyplace.com/men/male-sexual-dysfunction/peyronies",
+    "https://theurologyplace.com/men/male-sexual-dysfunction/varicocele",
+    "https://theurologyplace.com/men/mens-wellness",
+    "https://theurologyplace.com/men/prostate-cancer",
+    "https://theurologyplace.com/men/prostate-cancer/nuclear-medicine",
+    "https://theurologyplace.com/men/prostate-cancer/nuclear-medicine/contact-us",
+    "https://theurologyplace.com/men/prostate-cancer/psa-transperineal-prostate-biopsy",
+    "https://theurologyplace.com/men/prostate-cancer/radiation-treatments",
+    "https://theurologyplace.com/men/prostate-cancer/radiation-treatments/brachytherapy",
+    "https://theurologyplace.com/men/prostate-cancer/radiation-treatments/rectal-spacer",
+    "https://theurologyplace.com/men/prostate-cancer/robotic-prostatectomy",
+    "https://theurologyplace.com/men/prostate-cancer/tulsa-for-prostate",
+    "https://theurologyplace.com/men/prostate-cancer/tulsa-for-prostate/contact-us",
+    "https://theurologyplace.com/men/prostate-cancer/vanquish",
+    "https://theurologyplace.com/men/urinary-incontinence",
+    "https://theurologyplace.com/men/vasectomy",
+    "https://theurologyplace.com/patient-resources",
+    "https://theurologyplace.com/patient-resources/appointment-policy",
+    "https://theurologyplace.com/patient-resources/blog",
+    "https://theurologyplace.com/patient-resources/contact-us",
+    "https://theurologyplace.com/patient-resources/insurance",
+    "https://theurologyplace.com/patient-resources/out-of-town-patients",
+    "https://theurologyplace.com/patient-resources/patient-portal",
+    "https://theurologyplace.com/patient-resources/physician-referral",
+    "https://theurologyplace.com/patient-resources/privacy-policy-hipaa",
+    "https://theurologyplace.com/women",
+    "https://theurologyplace.com/women/bulkamid-for-stress-incontinence",
+    "https://theurologyplace.com/women/emsella-for-incontinence",
+    "https://theurologyplace.com/women/hematuria",
+    "https://theurologyplace.com/women/hormone-replacement-therapy",
+    "https://theurologyplace.com/women/hormone-replacement-therapy/post-insertion-instructions",
+    "https://theurologyplace.com/women/kidney-stones",
+    "https://theurologyplace.com/patient-resources/blog/meet-your-provider-chris-garcia-fnp",
+    "https://theurologyplace.com/patient-resources/blog/urolift-myths-and-misconceptions",
+    "https://theurologyplace.com/patient-resources/blog/movember-is-not-only-about-cancer",
+    "https://theurologyplace.com/patient-resources/blog/how-to-pick-an-expert-prostate-cancer-surgeon",
+    "https://theurologyplace.com/patient-resources/blog/testosterone-replacement-shown-to-benefit-young-male-cancer-survivors",
+    "https://theurologyplace.com/patient-resources/blog/meet-your-provider-sho-grant-pa"
+  ],
+  "robots_sitemap": [
+    "https://theurologyplace.com/sitemap.xml"
+  ],
+  "robots_has_studio": true,
+  "robots_has_photos": true,
+  "indexable_count": 68,
+  "indexable_paths": [
+    "/",
+    "/about-us",
+    "/clinical-research",
+    "/clinical-research/bladder-cancer-studies",
+    "/clinical-research/bph-studies",
+    "/clinical-research/hypertension-studies",
+    "/clinical-research/prostate-cancer-studies",
+    "/clinical-research/urinary-incontinence-studies",
+    "/financing",
+    "/in-office-anesthesia",
+    "/join-our-team",
+    "/men",
+    "/men/adult-circumcision",
+    "/men/bladder-cancer",
+    "/men/bladder-cancer/zusduri-bcg-en-block",
+    "/men/enlarged-prostate",
+    "/men/enlarged-prostate/itind",
+    "/men/enlarged-prostate/itind/contact-us",
+    "/men/enlarged-prostate/laser-treatment",
+    "/men/enlarged-prostate/laser-treatment/contact-us",
+    "/men/enlarged-prostate/prostatic-artery-embolization",
+    "/men/enlarged-prostate/rezum",
+    "/men/enlarged-prostate/rezum/contact-us",
+    "/men/enlarged-prostate/urolift",
+    "/men/enlarged-prostate/urolift/contact-us",
+    "/men/hematuria",
+    "/men/kidney-stones",
+    "/men/low-testosterone",
+    "/men/male-sexual-dysfunction",
+    "/men/male-sexual-dysfunction/gainswave",
+    "/men/male-sexual-dysfunction/peyronies",
+    "/men/male-sexual-dysfunction/varicocele",
+    "/men/mens-wellness",
+    "/men/prostate-cancer",
+    "/men/prostate-cancer/nuclear-medicine",
+    "/men/prostate-cancer/nuclear-medicine/contact-us",
+    "/men/prostate-cancer/psa-transperineal-prostate-biopsy",
+    "/men/prostate-cancer/radiation-treatments",
+    "/men/prostate-cancer/radiation-treatments/brachytherapy",
+    "/men/prostate-cancer/radiation-treatments/rectal-spacer",
+    "/men/prostate-cancer/robotic-prostatectomy",
+    "/men/prostate-cancer/tulsa-for-prostate",
+    "/men/prostate-cancer/tulsa-for-prostate/contact-us",
+    "/men/prostate-cancer/vanquish",
+    "/men/urinary-incontinence",
+    "/men/vasectomy",
+    "/patient-resources",
+    "/patient-resources/appointment-policy",
+    "/patient-resources/blog",
+    "/patient-resources/blog/how-to-pick-an-expert-prostate-cancer-surgeon",
+    "/patient-resources/blog/meet-your-provider-chris-garcia-fnp",
+    "/patient-resources/blog/meet-your-provider-sho-grant-pa",
+    "/patient-resources/blog/movember-is-not-only-about-cancer",
+    "/patient-resources/blog/testosterone-replacement-shown-to-benefit-young-male-cancer-survivors",
+    "/patient-resources/blog/urolift-myths-and-misconceptions",
+    "/patient-resources/contact-us",
+    "/patient-resources/insurance",
+    "/patient-resources/out-of-town-patients",
+    "/patient-resources/patient-portal",
+    "/patient-resources/physician-referral",
+    "/patient-resources/privacy-policy-hipaa",
+    "/women",
+    "/women/bulkamid-for-stress-incontinence",
+    "/women/emsella-for-incontinence",
+    "/women/hematuria",
+    "/women/hormone-replacement-therapy",
+    "/women/hormone-replacement-therapy/post-insertion-instructions",
+    "/women/kidney-stones"
+  ],
+  "shared_h1s": {},
+  "long_titles": [],
+  "missing_titles": [],
+  "duplicate_titles": {},
+  "long_descriptions": [],
+  "missing_descriptions": [],
+  "duplicate_descriptions": {},
+  "titles_missing_brand": [],
+  "og_title_mismatch": [],
+  "twitter_title_mismatch": [],
+  "og_description_mismatch": [],
+  "twitter_description_mismatch": [],
+  "indexable_with_ld": 68,
+  "ld_block_total": 136,
+  "faq_rows": [
+    {
+      "path": "/men/adult-circumcision",
+      "questions": 10,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_missing_from_html": []
+    },
+    {
+      "path": "/men/enlarged-prostate",
+      "questions": 3,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_missing_from_html": []
+    },
+    {
+      "path": "/men/enlarged-prostate/laser-treatment",
+      "questions": 7,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_missing_from_html": []
+    },
+    {
+      "path": "/men/enlarged-prostate/rezum",
+      "questions": 9,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_missing_from_html": []
+    },
+    {
+      "path": "/men/low-testosterone",
+      "questions": 8,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_missing_from_html": []
+    },
+    {
+      "path": "/men/male-sexual-dysfunction/gainswave",
+      "questions": 10,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_missing_from_html": []
+    },
+    {
+      "path": "/men/prostate-cancer/robotic-prostatectomy",
+      "questions": 8,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_missing_from_html": []
+    },
+    {
+      "path": "/men/prostate-cancer/tulsa-for-prostate",
+      "questions": 8,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_missing_from_html": []
+    },
+    {
+      "path": "/men/vasectomy",
+      "questions": 9,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_missing_from_html": []
+    },
+    {
+      "path": "/women/bulkamid-for-stress-incontinence",
+      "questions": 4,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_missing_from_html": []
+    },
+    {
+      "path": "/women/emsella-for-incontinence",
+      "questions": 6,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_missing_from_html": []
+    },
+    {
+      "path": "/women/hormone-replacement-therapy",
+      "questions": 8,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_missing_from_html": []
+    },
+    {
+      "path": "/men/enlarged-prostate/urolift",
+      "questions": 3,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_missing_from_html": []
+    },
+    {
+      "path": "/men/male-sexual-dysfunction/peyronies",
+      "questions": 3,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_missing_from_html": []
+    },
+    {
+      "path": "/men/prostate-cancer/nuclear-medicine",
+      "questions": 5,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_missing_from_html": []
+    },
+    {
+      "path": "/men/bladder-cancer",
+      "questions": 3,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_missing_from_html": []
+    }
+  ],
+  "faq_question_total": 104,
+  "orphans": [],
+  "developer_homepage_links": [],
+  "developer_links": [],
+  "redirecting_internal_links": [],
+  "broken_internal_links": [],
+  "inlink_scope": {
+    "pages_parsed": 68,
+    "rule": "server-rendered a[href] on indexable HTML",
+    "excluded": [
+      "fragment-only",
+      "mailto",
+      "tel",
+      "javascript",
+      "external hosts other than the apex and the developer domain",
+      "JavaScript-only links"
+    ]
+  },
+  "redirects": [
+    {
+      "source": "/men/enlarged-prostate/contact-us",
+      "destination": "/men/enlarged-prostate#contact-enlarged-prostate",
+      "status": 308,
+      "location": "/men/enlarged-prostate?utm_source=phase8b&utm_medium=local&utm_campaign=consolidation#contact-enlarged-prostate",
+      "final_status": 200,
+      "query_before_fragment": true,
+      "location_has_query_then_hash": true
+    },
+    {
+      "source": "/men/enlarged-prostate/prostatic-artery-embolization/contact-us",
+      "destination": "/men/enlarged-prostate/prostatic-artery-embolization#men-pae-contact",
+      "status": 308,
+      "location": "/men/enlarged-prostate/prostatic-artery-embolization?utm_source=phase8b&utm_medium=local&utm_campaign=consolidation#men-pae-contact",
+      "final_status": 200,
+      "query_before_fragment": true,
+      "location_has_query_then_hash": true
+    },
+    {
+      "source": "/men/male-sexual-dysfunction/contact-us",
+      "destination": "/men/male-sexual-dysfunction#contact-male-sexual-dysfunction",
+      "status": 308,
+      "location": "/men/male-sexual-dysfunction?utm_source=phase8b&utm_medium=local&utm_campaign=consolidation#contact-male-sexual-dysfunction",
+      "final_status": 200,
+      "query_before_fragment": true,
+      "location_has_query_then_hash": true
+    },
+    {
+      "source": "/men/male-sexual-dysfunction/gainswave/contact-us",
+      "destination": "/men/male-sexual-dysfunction/gainswave#contact-gainswave",
+      "status": 308,
+      "location": "/men/male-sexual-dysfunction/gainswave?utm_source=phase8b&utm_medium=local&utm_campaign=consolidation#contact-gainswave",
+      "final_status": 200,
+      "query_before_fragment": true,
+      "location_has_query_then_hash": true
+    },
+    {
+      "source": "/men/male-sexual-dysfunction/peyronies/contact-us",
+      "destination": "/men/male-sexual-dysfunction/peyronies#contact-peyronies",
+      "status": 308,
+      "location": "/men/male-sexual-dysfunction/peyronies?utm_source=phase8b&utm_medium=local&utm_campaign=consolidation#contact-peyronies",
+      "final_status": 200,
+      "query_before_fragment": true,
+      "location_has_query_then_hash": true
+    },
+    {
+      "source": "/men/male-sexual-dysfunction/varicocele/contact-us",
+      "destination": "/men/male-sexual-dysfunction/varicocele#men-varicocele-contact",
+      "status": 308,
+      "location": "/men/male-sexual-dysfunction/varicocele?utm_source=phase8b&utm_medium=local&utm_campaign=consolidation#men-varicocele-contact",
+      "final_status": 200,
+      "query_before_fragment": true,
+      "location_has_query_then_hash": true
+    },
+    {
+      "source": "/men/prostate-cancer/contact-us",
+      "destination": "/men/prostate-cancer#men-prostate-cancer-contact",
+      "status": 308,
+      "location": "/men/prostate-cancer?utm_source=phase8b&utm_medium=local&utm_campaign=consolidation#men-prostate-cancer-contact",
+      "final_status": 200,
+      "query_before_fragment": true,
+      "location_has_query_then_hash": true
+    },
+    {
+      "source": "/men/prostate-cancer/prostate-biopsies/contact-us",
+      "destination": "/men/prostate-cancer/psa-transperineal-prostate-biopsy#men-prostate-biopsy-contact",
+      "status": 308,
+      "location": "/men/prostate-cancer/psa-transperineal-prostate-biopsy?utm_source=phase8b&utm_medium=local&utm_campaign=consolidation#men-prostate-biopsy-contact",
+      "final_status": 200,
+      "query_before_fragment": true,
+      "location_has_query_then_hash": true
+    },
+    {
+      "source": "/men/prostate-cancer/robotic-prostatectomy/contact-us",
+      "destination": "/men/prostate-cancer/robotic-prostatectomy#men-robotic-prostatectomy-contact",
+      "status": 308,
+      "location": "/men/prostate-cancer/robotic-prostatectomy?utm_source=phase8b&utm_medium=local&utm_campaign=consolidation#men-robotic-prostatectomy-contact",
+      "final_status": 200,
+      "query_before_fragment": true,
+      "location_has_query_then_hash": true
+    }
+  ],
+  "legacy": [
+    {
+      "source": "/urolift",
+      "status": 308,
+      "location": "/men/enlarged-prostate/urolift?utm_source=phase8b&utm_medium=local&utm_campaign=consolidation",
+      "query_preserved": true,
+      "path": "/men/enlarged-prostate/urolift",
+      "expected_path": "/men/enlarged-prostate/urolift",
+      "final_status": 200
+    },
+    {
+      "source": "/low-testosterone",
+      "status": 308,
+      "location": "/men/low-testosterone?utm_source=phase8b&utm_medium=local&utm_campaign=consolidation",
+      "query_preserved": true,
+      "path": "/men/low-testosterone",
+      "expected_path": "/men/low-testosterone",
+      "final_status": 200
+    },
+    {
+      "source": "/privacy-policy",
+      "status": 307,
+      "location": "/patient-resources/privacy-policy-hipaa?utm_source=phase8b&utm_medium=local&utm_campaign=consolidation",
+      "query_preserved": true,
+      "path": "/patient-resources/privacy-policy-hipaa",
+      "expected_path": "/patient-resources/privacy-policy-hipaa",
+      "final_status": 200
+    }
+  ],
+  "reconciliation": [
+    {
+      "url": "https://theurologyplace.com/",
+      "path": "/",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/about-us",
+      "path": "/about-us",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/clinical-research",
+      "path": "/clinical-research",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/clinical-research/bladder-cancer-studies",
+      "path": "/clinical-research/bladder-cancer-studies",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/clinical-research/bph-studies",
+      "path": "/clinical-research/bph-studies",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/clinical-research/hypertension-studies",
+      "path": "/clinical-research/hypertension-studies",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/clinical-research/prostate-cancer-studies",
+      "path": "/clinical-research/prostate-cancer-studies",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/clinical-research/urinary-incontinence-studies",
+      "path": "/clinical-research/urinary-incontinence-studies",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/financing",
+      "path": "/financing",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/in-office-anesthesia",
+      "path": "/in-office-anesthesia",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/join-our-team",
+      "path": "/join-our-team",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men",
+      "path": "/men",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/adult-circumcision",
+      "path": "/men/adult-circumcision",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/bladder-cancer",
+      "path": "/men/bladder-cancer",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/bladder-cancer/zusduri-bcg-en-block",
+      "path": "/men/bladder-cancer/zusduri-bcg-en-block",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/enlarged-prostate",
+      "path": "/men/enlarged-prostate",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/enlarged-prostate/contact-us",
+      "path": "/men/enlarged-prostate/contact-us",
+      "class": "consolidated-308",
+      "status": 308,
+      "location": "/men/enlarged-prostate?utm_source=phase8b&utm_medium=local&utm_campaign=consolidation#contact-enlarged-prostate"
+    },
+    {
+      "url": "https://theurologyplace.com/men/enlarged-prostate/itind",
+      "path": "/men/enlarged-prostate/itind",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/enlarged-prostate/itind/contact-us",
+      "path": "/men/enlarged-prostate/itind/contact-us",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/enlarged-prostate/laser-treatment",
+      "path": "/men/enlarged-prostate/laser-treatment",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/enlarged-prostate/laser-treatment/contact-us",
+      "path": "/men/enlarged-prostate/laser-treatment/contact-us",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/enlarged-prostate/prostatic-artery-embolization",
+      "path": "/men/enlarged-prostate/prostatic-artery-embolization",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/enlarged-prostate/prostatic-artery-embolization/contact-us",
+      "path": "/men/enlarged-prostate/prostatic-artery-embolization/contact-us",
+      "class": "consolidated-308",
+      "status": 308,
+      "location": "/men/enlarged-prostate/prostatic-artery-embolization?utm_source=phase8b&utm_medium=local&utm_campaign=consolidation#men-pae-contact"
+    },
+    {
+      "url": "https://theurologyplace.com/men/enlarged-prostate/rezum",
+      "path": "/men/enlarged-prostate/rezum",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/enlarged-prostate/rezum/contact-us",
+      "path": "/men/enlarged-prostate/rezum/contact-us",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/enlarged-prostate/urolift",
+      "path": "/men/enlarged-prostate/urolift",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/enlarged-prostate/urolift/contact-us",
+      "path": "/men/enlarged-prostate/urolift/contact-us",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/hematuria",
+      "path": "/men/hematuria",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/kidney-stones",
+      "path": "/men/kidney-stones",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/low-testosterone",
+      "path": "/men/low-testosterone",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/male-sexual-dysfunction",
+      "path": "/men/male-sexual-dysfunction",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/male-sexual-dysfunction/contact-us",
+      "path": "/men/male-sexual-dysfunction/contact-us",
+      "class": "consolidated-308",
+      "status": 308,
+      "location": "/men/male-sexual-dysfunction?utm_source=phase8b&utm_medium=local&utm_campaign=consolidation#contact-male-sexual-dysfunction"
+    },
+    {
+      "url": "https://theurologyplace.com/men/male-sexual-dysfunction/gainswave",
+      "path": "/men/male-sexual-dysfunction/gainswave",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/male-sexual-dysfunction/gainswave/contact-us",
+      "path": "/men/male-sexual-dysfunction/gainswave/contact-us",
+      "class": "consolidated-308",
+      "status": 308,
+      "location": "/men/male-sexual-dysfunction/gainswave?utm_source=phase8b&utm_medium=local&utm_campaign=consolidation#contact-gainswave"
+    },
+    {
+      "url": "https://theurologyplace.com/men/male-sexual-dysfunction/peyronies",
+      "path": "/men/male-sexual-dysfunction/peyronies",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/male-sexual-dysfunction/peyronies/contact-us",
+      "path": "/men/male-sexual-dysfunction/peyronies/contact-us",
+      "class": "consolidated-308",
+      "status": 308,
+      "location": "/men/male-sexual-dysfunction/peyronies?utm_source=phase8b&utm_medium=local&utm_campaign=consolidation#contact-peyronies"
+    },
+    {
+      "url": "https://theurologyplace.com/men/male-sexual-dysfunction/varicocele",
+      "path": "/men/male-sexual-dysfunction/varicocele",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/male-sexual-dysfunction/varicocele/contact-us",
+      "path": "/men/male-sexual-dysfunction/varicocele/contact-us",
+      "class": "consolidated-308",
+      "status": 308,
+      "location": "/men/male-sexual-dysfunction/varicocele?utm_source=phase8b&utm_medium=local&utm_campaign=consolidation#men-varicocele-contact"
+    },
+    {
+      "url": "https://theurologyplace.com/men/mens-wellness",
+      "path": "/men/mens-wellness",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/prostate-cancer",
+      "path": "/men/prostate-cancer",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/prostate-cancer/contact-us",
+      "path": "/men/prostate-cancer/contact-us",
+      "class": "consolidated-308",
+      "status": 308,
+      "location": "/men/prostate-cancer?utm_source=phase8b&utm_medium=local&utm_campaign=consolidation#men-prostate-cancer-contact"
+    },
+    {
+      "url": "https://theurologyplace.com/men/prostate-cancer/nuclear-medicine",
+      "path": "/men/prostate-cancer/nuclear-medicine",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/prostate-cancer/nuclear-medicine/contact-us",
+      "path": "/men/prostate-cancer/nuclear-medicine/contact-us",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/prostate-cancer/prostate-biopsies/contact-us",
+      "path": "/men/prostate-cancer/prostate-biopsies/contact-us",
+      "class": "consolidated-308",
+      "status": 308,
+      "location": "/men/prostate-cancer/psa-transperineal-prostate-biopsy?utm_source=phase8b&utm_medium=local&utm_campaign=consolidation#men-prostate-biopsy-contact"
+    },
+    {
+      "url": "https://theurologyplace.com/men/prostate-cancer/psa-transperineal-prostate-biopsy",
+      "path": "/men/prostate-cancer/psa-transperineal-prostate-biopsy",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/prostate-cancer/radiation-treatments",
+      "path": "/men/prostate-cancer/radiation-treatments",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/prostate-cancer/radiation-treatments/brachytherapy",
+      "path": "/men/prostate-cancer/radiation-treatments/brachytherapy",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/prostate-cancer/radiation-treatments/rectal-spacer",
+      "path": "/men/prostate-cancer/radiation-treatments/rectal-spacer",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/prostate-cancer/robotic-prostatectomy",
+      "path": "/men/prostate-cancer/robotic-prostatectomy",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/prostate-cancer/robotic-prostatectomy/contact-us",
+      "path": "/men/prostate-cancer/robotic-prostatectomy/contact-us",
+      "class": "consolidated-308",
+      "status": 308,
+      "location": "/men/prostate-cancer/robotic-prostatectomy?utm_source=phase8b&utm_medium=local&utm_campaign=consolidation#men-robotic-prostatectomy-contact"
+    },
+    {
+      "url": "https://theurologyplace.com/men/prostate-cancer/tulsa-for-prostate",
+      "path": "/men/prostate-cancer/tulsa-for-prostate",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/prostate-cancer/tulsa-for-prostate/contact-us",
+      "path": "/men/prostate-cancer/tulsa-for-prostate/contact-us",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/prostate-cancer/vanquish",
+      "path": "/men/prostate-cancer/vanquish",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/urinary-incontinence",
+      "path": "/men/urinary-incontinence",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/men/vasectomy",
+      "path": "/men/vasectomy",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/patient-resources",
+      "path": "/patient-resources",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/patient-resources/appointment-policy",
+      "path": "/patient-resources/appointment-policy",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/patient-resources/blog",
+      "path": "/patient-resources/blog",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/patient-resources/blog/how-to-pick-an-expert-prostate-cancer-surgeon",
+      "path": "/patient-resources/blog/how-to-pick-an-expert-prostate-cancer-surgeon",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/patient-resources/blog/meet-your-provider-chris-garcia-fnp",
+      "path": "/patient-resources/blog/meet-your-provider-chris-garcia-fnp",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/patient-resources/blog/meet-your-provider-sho-grant-pa",
+      "path": "/patient-resources/blog/meet-your-provider-sho-grant-pa",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/patient-resources/blog/movember-is-not-only-about-cancer",
+      "path": "/patient-resources/blog/movember-is-not-only-about-cancer",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/patient-resources/blog/testosterone-replacement-shown-to-benefit-young-male-cancer-survivors",
+      "path": "/patient-resources/blog/testosterone-replacement-shown-to-benefit-young-male-cancer-survivors",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/patient-resources/blog/urolift-myths-and-misconceptions",
+      "path": "/patient-resources/blog/urolift-myths-and-misconceptions",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/patient-resources/contact-us",
+      "path": "/patient-resources/contact-us",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/patient-resources/insurance",
+      "path": "/patient-resources/insurance",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/patient-resources/out-of-town-patients",
+      "path": "/patient-resources/out-of-town-patients",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/patient-resources/patient-portal",
+      "path": "/patient-resources/patient-portal",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/patient-resources/physician-referral",
+      "path": "/patient-resources/physician-referral",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/patient-resources/privacy-policy-hipaa",
+      "path": "/patient-resources/privacy-policy-hipaa",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/women",
+      "path": "/women",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/women/bulkamid-for-stress-incontinence",
+      "path": "/women/bulkamid-for-stress-incontinence",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/women/emsella-for-incontinence",
+      "path": "/women/emsella-for-incontinence",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/women/hematuria",
+      "path": "/women/hematuria",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/women/hormone-replacement-therapy",
+      "path": "/women/hormone-replacement-therapy",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/women/hormone-replacement-therapy/post-insertion-instructions",
+      "path": "/women/hormone-replacement-therapy/post-insertion-instructions",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    },
+    {
+      "url": "https://theurologyplace.com/women/kidney-stones",
+      "path": "/women/kidney-stones",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "location": ""
+    }
+  ],
+  "reconciliation_counts": {
+    "original": 77,
+    "indexable_200": 68,
+    "consolidated_308": 9,
+    "unexpected": []
+  },
+  "privacy": {
+    "status": 200,
+    "canonical": "https://theurologyplace.com/patient-resources/privacy-policy-hipaa",
+    "ten_march": 4,
+    "twenty_nine_november": 4,
+    "march_23": 0,
+    "april_12": 0,
+    "sample_caption": 0,
+    "caption": true,
+    "alt": true,
+    "asset": true,
+    "in_sitemap": true,
+    "ld_count": 2,
+    "contact_privacy_hrefs": [
+      "/patient-resources/privacy-policy-hipaa"
+    ]
+  },
+  "consolidated_in_sitemap": [],
+  "tulsa_contact_linked": true,
+  "tulsa_out_of_town": true
+}

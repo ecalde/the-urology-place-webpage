@@ -292,12 +292,12 @@ export function TulsaForProstatePageContent() {
               coordinate surgery. After the surgery, you will be able to travel home the next day and you will
               follow-up with a local urologist to remove the catheter.
             </p>
-            <span
-              className="mt-8 inline-block cursor-default select-none rounded-full bg-slate-500 px-6 py-3 text-base font-semibold text-white shadow-sm"
-              aria-hidden
+            <Link
+              href="/patient-resources/out-of-town-patients"
+              className="mt-8 inline-block rounded-full bg-slate-500 px-6 py-3 text-base font-semibold text-white shadow-sm focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2"
             >
               Learn More Here
-            </span>
+            </Link>
           </div>
         </section>
 

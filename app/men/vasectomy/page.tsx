@@ -1,6 +1,7 @@
 import { VasectomyPageContent } from "@/app/components/vasectomy-page-content";
 import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
+import { FAQ_ENTRIES } from "@/app/lib/faq/vasectomy";
 
 const pageStructuredData = {
   path: "/men/vasectomy",
@@ -18,6 +19,7 @@ export default function VasectomyPage() {
       path={pageStructuredData.path}
       title={pageStructuredData.title}
       description={pageStructuredData.description}
+      faqs={FAQ_ENTRIES}
     />
     <VasectomyPageContent />
     </>

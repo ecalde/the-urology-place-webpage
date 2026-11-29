@@ -1,5 +1,6 @@
 import { BladderCancerPageContent } from "@/app/components/bladder-cancer-page-content";
 import { PageJsonLd } from "@/app/components/page-json-ld";
+import { FAQ_ENTRIES } from "@/app/lib/faq/bladder-cancer-diagnosis";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
 const pageStructuredData = {
@@ -18,6 +19,7 @@ export default function BladderCancerMenPage() {
       path={pageStructuredData.path}
       title={pageStructuredData.title}
       description={pageStructuredData.description}
+      faqs={FAQ_ENTRIES}
     />
     <BladderCancerPageContent
       category="Men"

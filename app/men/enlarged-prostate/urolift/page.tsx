@@ -1,5 +1,6 @@
 import { UroliftPageContent } from "@/app/components/urolift-page-content";
 import { PageJsonLd } from "@/app/components/page-json-ld";
+import { FAQ_ENTRIES } from "@/app/lib/faq/urolift";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
 const pageStructuredData = {
@@ -18,6 +19,7 @@ export default function UroliftPage() {
       path={pageStructuredData.path}
       title={pageStructuredData.title}
       description={pageStructuredData.description}
+      faqs={FAQ_ENTRIES}
     />
     <UroliftPageContent />
     </>

@@ -24,6 +24,7 @@
     "test:treatment-nav": "node --import tsx scripts/treatment-nav.test.ts",
     "test:nav-internal-links": "node --import tsx scripts/nav-internal-links.test.tsx",
     "test:structured-data": "node --import tsx scripts/structured-data.test.ts",
+    "test:appointment-consolidation": "node --import tsx scripts/appointment-consolidation.test.ts",
     "test:privacy-policy-dates": "node --import tsx scripts/privacy-policy-dates.test.ts",
     "test:contact-crm:dev": "node scripts/contact-crm-dev-check.mjs",
     "test:contact-crm:prod-smoke": "node scripts/contact-crm-prod-smoke.mjs --self-test"
