@@ -17,6 +17,8 @@ import {
   HERO_TITLE_ON_IMAGE,
 } from "./lib/hero";
 import { loadPublishedPhysicians } from "@/app/lib/structured-data/physicians";
+import { heroCoverStyle } from "@/app/lib/hero-covers";
+import { buildSanityImage } from "@/app/lib/sanity-image";
 import { client, homeAnnouncementsQuery, urlFor } from "@/lib/sanity";
 import {
   DEFAULT_DESCRIPTION,
@@ -65,7 +67,12 @@ function toHomeAnnouncementCard(
   ) {
     return null;
   }
-  const imageUrl = urlFor(row.image).width(1200).height(750).url();
+  const image = buildSanityImage(row.image, {
+    maxWidth: 960,
+    maxHeight: 600,
+    fit: "crop",
+  });
+  if (!image) return null;
   const altField =
     typeof row.image === "object" &&
     row.image !== null &&
@@ -77,7 +84,7 @@ function toHomeAnnouncementCard(
     _id: row._id,
     title: row.title.trim(),
     body: row.body.trim(),
-    imageUrl,
+    imageUrl: image.src,
     imageAlt: altField || row.title.trim(),
     linkUrl: row.linkUrl.trim(),
     linkLabel: row.linkLabel?.trim() || "Learn more",
@@ -102,15 +109,7 @@ export default async function HomePage() {
       />
       <HomePrivacyBanner />
       {/* Hero: fixed building background + grey overlay; smaller vertical window */}
-      <section
-        className={HERO_IMAGE_SECTION}
-        style={{
-          backgroundImage: "url(/images/branding/TheUrologyPlaceBuilding.png)",
-          backgroundAttachment: "fixed",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
+      <section className={HERO_IMAGE_SECTION} style={heroCoverStyle.building}>
         {/* Grey opacity overlay */}
         <div
           className="absolute inset-0 bg-slate-900/50"
@@ -167,15 +166,7 @@ export default async function HomePage() {
       </section>
 
       {/* Patient reviews: fixed Building2 background + white overlay; cards scroll with page */}
-      <section
-        className={HERO_IMAGE_SECTION}
-        style={{
-          backgroundImage: "url(/images/branding/TheUrologyPlaceBuilding2.png)",
-          backgroundAttachment: "fixed",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
+      <section className={HERO_IMAGE_SECTION} style={heroCoverStyle.building2}>
         {/* White opacity overlay */}
         <div
           className="absolute inset-0 bg-white/70"

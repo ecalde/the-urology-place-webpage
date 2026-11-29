@@ -9,6 +9,7 @@ import {
   HERO_TITLE_ON_IMAGE,
 } from "@/app/lib/hero";
 import { PageJsonLd } from "@/app/components/page-json-ld";
+import { heroCoverStyle } from "@/app/lib/hero-covers";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
 const pageStructuredData = {
@@ -107,15 +108,7 @@ export default async function MenPage() {
       description={pageStructuredData.description}
     />
     <div className="min-h-screen bg-white text-slate-900">
-      <section
-        className={HERO_IMAGE_SECTION}
-        style={{
-          backgroundImage: "url(/images/branding/TheUrologyPlaceBuilding.png)",
-          backgroundAttachment: "fixed",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
+      <section className={HERO_IMAGE_SECTION} style={heroCoverStyle.building}>
         <div className="absolute inset-0 bg-slate-900/50" aria-hidden />
         <div className="relative z-10 mx-auto max-w-3xl text-center">
           <h1 className={HERO_TITLE_ON_IMAGE}>Men&apos;s Urologic Care</h1>

@@ -1,5 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
+import { SanityCdnImage } from "@/app/components/sanity-cdn-image";
+import { buildSanityImage } from "@/app/lib/sanity-image";
 import { BTN_PRIMARY } from "@/app/lib/button-styles";
 import {
   BLOG_CATEGORY_LABELS,
@@ -53,14 +54,16 @@ function BlogPostCard({
         day: "numeric",
       })
     : null;
-  const imageUrl =
-    post.mainImage != null
-      ? urlFor(post.mainImage).width(800).height(600).url()
-      : null;
-  const authorAvatarUrl =
-    post.author?.image != null
-      ? urlFor(post.author.image).width(96).height(96).url()
-      : null;
+  const image = buildSanityImage(post.mainImage, {
+    maxWidth: 800,
+    maxHeight: 600,
+    fit: "crop",
+  });
+  const authorAvatar = buildSanityImage(post.author?.image, {
+    maxWidth: 96,
+    maxHeight: 96,
+    fit: "crop",
+  });
   const categoryLabel = blogCategoryLabel(post.category ?? undefined);
 
   return (
@@ -77,14 +80,13 @@ function BlogPostCard({
             Featured
           </span>
         ) : null}
-        {imageUrl ? (
-          <Image
-            src={imageUrl}
+        {image ? (
+          <SanityCdnImage
+            src={image.src}
             alt={post.title ?? "Blog post"}
             fill
             className="object-cover"
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            unoptimized
           />
         ) : null}
       </div>
@@ -101,15 +103,15 @@ function BlogPostCard({
         </div>
         {(dateLabel || post.author?.name) && (
           <p className="mt-2 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
-            {authorAvatarUrl ? (
+            {authorAvatar ? (
               <span className="relative h-7 w-7 shrink-0 overflow-hidden rounded-full bg-slate-200 ring-1 ring-slate-200/80">
-                <Image
-                  src={authorAvatarUrl}
+                <SanityCdnImage
+                  src={authorAvatar.src}
                   alt=""
                   width={28}
                   height={28}
                   className="h-full w-full object-cover"
-                  unoptimized
+                  sizes="28px"
                 />
               </span>
             ) : null}

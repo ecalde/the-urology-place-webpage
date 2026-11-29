@@ -4,6 +4,7 @@ import { ContactFormTemplate } from "@/app/components/contact-form-template";
 import { BTN_MAKE_APPOINTMENT_HERO } from "@/app/lib/button-styles";
 import { EnlargedProstateFaqAccordion } from "@/app/components/enlarged-prostate-faq-accordion";
 import { BPH_STAGE_ILLUSTRATIONS } from "@/app/data/bph-stage-illustrations";
+import { heroCoverStyle } from "@/app/lib/hero-covers";
 import {
   HERO_AFTER_SLIDE_BASE,
   HERO_FIXED_BACKDROP,
@@ -13,8 +14,6 @@ import {
 } from "@/app/lib/hero";
 
 const IMG = (name: string) => encodeURI(`/images/enlarged prostate/${name}`).replace(/\+/g, "%2B");
-
-const HERO_BG = IMG("sunset.jpg");
 
 const MARBLE_SECTION =
   "bg-gradient-to-br from-stone-100 via-white to-stone-200 bg-[length:100%_100%]";
@@ -76,12 +75,7 @@ export function EnlargedProstatePageContent() {
       <div
         className={HERO_FIXED_BACKDROP}
         aria-hidden
-        style={{
-          backgroundImage: `url('${HERO_BG}')`,
-          backgroundAttachment: "fixed",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
+        style={heroCoverStyle.sunset}
       />
 
       <div className="relative z-10">

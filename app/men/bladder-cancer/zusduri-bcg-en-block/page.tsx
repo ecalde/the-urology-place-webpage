@@ -1,4 +1,4 @@
-import { ZusduriBcgPageContent } from "@/app/men/bladder-cancer/zusduri-bcg/page";
+import { ZusduriBcgPageContent } from "@/app/components/zusduri-bcg-page-content";
 import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
 

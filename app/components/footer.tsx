@@ -43,7 +43,7 @@ export function Footer() {
               </a>
             </div>
             <p className="mt-1.5 text-sm text-slate-600">{CLINIC_ADDRESS_SINGLE_LINE}</p>
-            <p className="mt-0.5 text-xs text-slate-500">
+            <p className="mt-0.5 text-xs text-slate-600">
               Referral Fax: {CLINIC_REFERRAL_FAX} · Office Fax: {CLINIC_OFFICE_FAX}
             </p>
             <ClinicMapEmbed
@@ -55,7 +55,7 @@ export function Footer() {
           {/* Site links + hours */}
           <div className="lg:col-span-3 flex flex-col gap-6 sm:flex-row lg:flex-col lg:gap-6">
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-600">
                 Site Links
               </h3>
               <ul className="mt-2 space-y-1.5">
@@ -72,7 +72,7 @@ export function Footer() {
               </ul>
             </div>
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-600">
                 Hours
               </h3>
               <dl className="mt-2 space-y-0.5 text-sm text-slate-700">
@@ -93,7 +93,7 @@ export function Footer() {
           <div className="lg:col-span-4">
             <div>
               <p>
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-600">
                   Follow Us
                 </span>
                 <span className="text-sm font-normal normal-case tracking-normal text-slate-700">

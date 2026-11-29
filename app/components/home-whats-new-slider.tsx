@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { SanityCdnImage } from "@/app/components/sanity-cdn-image";
 import { BTN_ICON_SECONDARY, BTN_PRIMARY } from "@/app/lib/button-styles";
 
 export type HomeAnnouncementCard = {
@@ -22,8 +22,18 @@ function isExternalUrl(url: string) {
   return /^https?:\/\//i.test(url);
 }
 
-function CardCta({ href, label }: { href: string; label: string }) {
+function CardCta({
+  href,
+  label,
+  title,
+}: {
+  href: string;
+  label: string;
+  title: string;
+}) {
   const className = `inline-block ${BTN_PRIMARY}`;
+  /** Visible wording stays in the accessible name (WCAG 2.5.3); title disambiguates. */
+  const accessibleName = `${label}: ${title}`;
   if (isExternalUrl(href)) {
     return (
       <a
@@ -31,13 +41,14 @@ function CardCta({ href, label }: { href: string; label: string }) {
         className={className}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label={accessibleName}
       >
         {label}
       </a>
     );
   }
   return (
-    <Link href={href} className={className}>
+    <Link href={href} className={className} aria-label={accessibleName}>
       {label}
     </Link>
   );
@@ -58,6 +69,9 @@ export function HomeWhatsNewSlider({
   const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   /** Latest auto-advance chain starter (avoids recursive useCallback). */
   const scheduleNextAutoRef = useRef<() => void>(() => {});
+  const [armedIds, setArmedIds] = useState<ReadonlySet<string>>(
+    () => new Set(cards[0] ? [cards[0]._id] : []),
+  );
 
   function clearAutoTimer() {
     if (autoTimerRef.current) {
@@ -90,6 +104,17 @@ export function HomeWhatsNewSlider({
       }
     };
   }, [n]);
+
+  useEffect(() => {
+    const armAll = () => setArmedIds(new Set(cards.map((card) => card._id)));
+    const idleId = window.requestIdleCallback?.(armAll, { timeout: 5000 });
+    const timerId =
+      idleId === undefined ? window.setTimeout(armAll, 2500) : undefined;
+    return () => {
+      if (idleId !== undefined) window.cancelIdleCallback(idleId);
+      if (timerId !== undefined) window.clearTimeout(timerId);
+    };
+  }, [cards]);
 
   function armResumeAutoChain() {
     if (resumeTimerRef.current) {
@@ -167,23 +192,29 @@ export function HomeWhatsNewSlider({
             className="flex transition-transform duration-500 ease-out motion-reduce:transition-none"
             style={{ transform: `translateX(-${activeIndex * 100}%)` }}
           >
-            {cards.map((card) => (
+            {cards.map((card) => {
+              const isActive = card._id === current._id;
+              const loadImage = isActive || armedIds.has(card._id);
+              return (
               <article
                 key={card._id}
                 className="w-full shrink-0 basis-full px-0.5"
-                aria-hidden={card._id !== current._id}
+                aria-hidden={isActive ? undefined : true}
+                inert={isActive ? undefined : true}
               >
                 <div className="overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-slate-200/80 md:flex md:min-h-[260px]">
                   <div className="relative aspect-[16/10] w-full bg-slate-100 md:aspect-auto md:h-auto md:w-[42%] md:min-h-[220px] md:max-w-md md:self-stretch">
-                    <Image
-                      src={card.imageUrl}
-                      alt={card.imageAlt}
-                      fill
-                      className="object-cover"
-                      sizes="(min-width: 768px) 40vw, 100vw"
-                      unoptimized
-                      priority={card._id === cards[0]._id}
-                    />
+                    {loadImage ? (
+                      <SanityCdnImage
+                        src={card.imageUrl}
+                        alt={card.imageAlt}
+                        fill
+                        className="object-cover"
+                        sizes="(min-width: 768px) 40vw, 100vw"
+                        loading="lazy"
+                        fetchPriority={isActive ? "auto" : "low"}
+                      />
+                    ) : null}
                   </div>
                   <div className="flex flex-1 flex-col justify-center p-6 md:p-8">
                     <h3 className="text-xl font-bold tracking-tight text-blue-700 md:text-2xl">
@@ -193,12 +224,17 @@ export function HomeWhatsNewSlider({
                       {card.body}
                     </p>
                     <div className="mt-6">
-                      <CardCta href={card.linkUrl} label={card.linkLabel} />
+                      <CardCta
+                        href={card.linkUrl}
+                        label={card.linkLabel}
+                        title={card.title}
+                      />
                     </div>
                   </div>
                 </div>
               </article>
-            ))}
+              );
+            })}
           </div>
         </div>
 
@@ -243,12 +279,19 @@ export function HomeWhatsNewSlider({
               aria-selected={i === activeIndex}
               aria-label={`Go to announcement ${i + 1}: ${card.title}`}
               onClick={() => onManualInteraction(i)}
-              className={`h-2.5 rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
-                i === activeIndex
-                  ? "w-8 bg-blue-600"
-                  : "w-2.5 bg-slate-300 hover:bg-slate-400"
+              className={`inline-flex h-6 min-w-6 items-center justify-center focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
+                i === activeIndex ? "px-0" : ""
               }`}
-            />
+            >
+              <span
+                aria-hidden
+                className={`block rounded-full transition-all duration-300 ${
+                  i === activeIndex
+                    ? "h-2.5 w-8 bg-blue-600"
+                    : "h-2.5 w-2.5 bg-slate-300 hover:bg-slate-400"
+                }`}
+              />
+            </button>
           ))}
         </div>
       ) : null}

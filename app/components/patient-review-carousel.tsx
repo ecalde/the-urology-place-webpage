@@ -61,7 +61,7 @@ export function PatientReviewCarousel() {
         style={{ transitionDuration: `${FADE_DURATION_MS}ms` }}
       >
         <blockquote className="text-center">
-          <p className="mx-auto max-w-3xl text-lg text-white md:text-xl">
+          <p className="mx-auto max-w-3xl text-lg text-slate-900 md:text-xl">
             &ldquo;{review.quote}&rdquo;
           </p>
           <footer className="mt-6 font-semibold text-black">

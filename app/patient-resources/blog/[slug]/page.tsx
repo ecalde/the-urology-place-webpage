@@ -1,5 +1,6 @@
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
-import Image from "next/image";
+import { SanityCdnImage } from "@/app/components/sanity-cdn-image";
+import { buildSanityImage } from "@/app/lib/sanity-image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type {
@@ -111,11 +112,17 @@ function blogShareImage(
       typeof (image as { sourceName?: unknown }).sourceName === "string"
         ? (image as { sourceName: string }).sourceName
         : undefined;
+    const built = buildSanityImage(image, {
+      maxWidth: 1200,
+      maxHeight: 630,
+      fit: "crop",
+    });
+    if (!built) return undefined;
     return {
-      url: urlFor(image).width(1200).height(630).fit("crop").url(),
+      url: built.src,
       alt: imageAlt || alt,
-      width: 1200,
-      height: 630,
+      width: built.width,
+      height: built.height,
       sourceName,
     };
   } catch {
@@ -340,8 +347,9 @@ const portableTextComponents: PortableTextComponents = {
   },
   types: {
     image: ({ value }) => {
-      if (!value?.asset) return null;
-      const src = urlFor(value).width(1200).url();
+      const built = buildSanityImage(value, { maxWidth: 1200, fit: "max" });
+      if (!built) return null;
+      const src = built.src;
       const alt =
         typeof value.alt === "string" && value.alt.trim() !== ""
           ? value.alt
@@ -353,14 +361,13 @@ const portableTextComponents: PortableTextComponents = {
       return (
         <figure className="my-8">
           <div className="relative w-full overflow-hidden rounded-xl bg-slate-100 ring-1 ring-slate-200/80">
-            <Image
+            <SanityCdnImage
               src={src}
               alt={alt}
-              width={1200}
-              height={675}
+              width={built.width}
+              height={built.height}
               className="h-auto w-full object-cover"
               sizes="(min-width: 768px) 48rem, 100vw"
-              unoptimized
             />
           </div>
           {caption ? (
@@ -437,10 +444,11 @@ export default async function BlogPostPage({
       })
     : null;
 
-  const imageUrl =
-    post.mainImage != null
-      ? urlFor(post.mainImage).width(1200).height(675).url()
-      : null;
+  const mainImage = buildSanityImage(post.mainImage, {
+    maxWidth: 1200,
+    maxHeight: 675,
+    fit: "crop",
+  });
 
   const relatedPosts = normalizeRelatedPosts(post._id, post.relatedPosts);
 
@@ -453,10 +461,11 @@ export default async function BlogPostPage({
         day: "numeric",
       })
     : null;
-  const authorAvatarUrl =
-    post.author?.image != null
-      ? urlFor(post.author.image).width(128).height(128).url()
-      : null;
+  const authorAvatar = buildSanityImage(post.author?.image, {
+    maxWidth: 96,
+    maxHeight: 96,
+    fit: "crop",
+  });
   const headline = post.title?.trim() || "";
   const listing = blogListingCopy({
     title: headline || "Untitled",
@@ -468,7 +477,9 @@ export default async function BlogPostPage({
       "",
   });
   const articleImageUrl =
-    imageUrl && !isClinicalPatientPhoto(imageUrl, headline) ? imageUrl : undefined;
+    mainImage && !isClinicalPatientPhoto(mainImage.src, headline)
+      ? mainImage.src
+      : undefined;
 
   return (
     <main className="min-h-screen bg-white text-slate-900">
@@ -526,22 +537,22 @@ export default async function BlogPostPage({
           >
             {post.title ?? "Untitled"}
           </h1>
-          {(authorAvatarUrl ||
+          {(authorAvatar ||
             dateLabel ||
             post.author?.name ||
             (typeof post.readTime === "number" && post.readTime > 0) ||
             updatedLabel) && (
             <div className="mt-4 flex flex-col gap-2 text-sm font-medium text-slate-500 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3">
               <span className="flex flex-wrap items-center gap-2">
-                {authorAvatarUrl ? (
+                {authorAvatar ? (
                   <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full bg-slate-200 ring-1 ring-slate-200/80">
-                    <Image
-                      src={authorAvatarUrl}
+                    <SanityCdnImage
+                      src={authorAvatar.src}
                       alt=""
                       width={36}
                       height={36}
                       className="h-full w-full object-cover"
-                      unoptimized
+                      sizes="36px"
                     />
                   </span>
                 ) : null}
@@ -585,16 +596,15 @@ export default async function BlogPostPage({
           )}
         </header>
 
-        {imageUrl ? (
+        {mainImage ? (
           <div className="relative mt-10 aspect-[16/9] w-full overflow-hidden rounded-2xl bg-slate-100 ring-1 ring-slate-200/80">
-            <Image
-              src={imageUrl}
+            <SanityCdnImage
+              src={mainImage.src}
               alt={post.title ?? "Blog post"}
               fill
               priority
               className="object-cover"
               sizes="(min-width: 768px) 48rem, 100vw"
-              unoptimized
             />
           </div>
         ) : null}
@@ -628,10 +638,11 @@ export default async function BlogPostPage({
             <ul className="mt-6 flex flex-col gap-4">
               {relatedPosts.map((related) => {
                 const href = `/patient-resources/blog/${related.slug?.current ?? ""}`;
-                const thumbUrl =
-                  related.mainImage != null
-                    ? urlFor(related.mainImage).width(400).height(300).url()
-                    : null;
+                const thumb = buildSanityImage(related.mainImage, {
+                  maxWidth: 400,
+                  maxHeight: 300,
+                  fit: "crop",
+                });
                 return (
                   <li key={related._id}>
                     <Link
@@ -639,14 +650,15 @@ export default async function BlogPostPage({
                       className="group flex gap-4 overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-sm ring-1 ring-slate-200/80 transition hover:shadow-md"
                     >
                       <div className="relative aspect-[4/3] w-28 shrink-0 bg-slate-100 sm:w-36">
-                        {thumbUrl ? (
-                          <Image
-                            src={thumbUrl}
+                        {thumb ? (
+                          <SanityCdnImage
+                            src={thumb.src}
                             alt={related.title ?? ""}
                             fill
                             className="object-cover transition group-hover:opacity-95"
                             sizes="144px"
-                            unoptimized
+                            loading="lazy"
+                            fetchPriority="low"
                           />
                         ) : null}
                       </div>

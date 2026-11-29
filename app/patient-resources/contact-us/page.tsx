@@ -13,6 +13,7 @@ import {
   clinicPhoneTelHref,
 } from "@/app/lib/clinic-info";
 import { loadPublishedPhysicians } from "@/app/lib/structured-data/physicians";
+import { heroCoverStyle } from "@/app/lib/hero-covers";
 import {
   HERO_AFTER_SLIDE_BASE,
   HERO_IMAGE_SECTION,
@@ -61,15 +62,7 @@ export default async function ContactUsPage() {
     <main className="min-h-screen bg-white text-slate-900">
       <PageJsonLd {...pageStructuredData} physicians={physicians} />
       {/* Hero window: static background per PROJECT_RULES.md */}
-      <section
-        className={HERO_IMAGE_SECTION}
-        style={{
-          backgroundImage: "url(/images/branding/TheUrologyPlaceBuilding.png)",
-          backgroundAttachment: "fixed",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
+      <section className={HERO_IMAGE_SECTION} style={heroCoverStyle.building}>
         <div className="absolute inset-0 bg-slate-900/50" aria-hidden />
         <div className="relative z-10 mx-auto w-full max-w-4xl text-center">
           <h1 className={HERO_TITLE_ON_IMAGE}>

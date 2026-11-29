@@ -12,6 +12,7 @@ import {
   HERO_TITLE_ON_IMAGE,
 } from "@/app/lib/hero";
 import { PageJsonLd } from "@/app/components/page-json-ld";
+import { heroCoverStyle } from "@/app/lib/hero-covers";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
 const pageStructuredData = {
@@ -22,13 +23,6 @@ const pageStructuredData = {
 } as const;
 
 export const metadata = pageMetadata(pageStructuredData);
-
-/**
- * Placeholder until official Bulkamid photos arrive.
- * Replace this path only. Keep it a clinic-branded or neutral image —
- * not a patient, treatment, or circumcision photo, and not the share image.
- */
-const HERO_BG = "/images/branding/TheUrologyPlaceBuilding.png";
 
 /** Published About Us portraits. Remote so this page stays off the circumcision gallery. */
 const TEAM_PORTRAITS = [
@@ -177,15 +171,7 @@ export default function BulkamidForStressIncontinencePage() {
       description={pageStructuredData.description}
     />
     <main className="min-h-screen bg-white text-slate-900">
-      <section
-        className={HERO_IMAGE_SECTION}
-        style={{
-          backgroundImage: `url(${HERO_BG})`,
-          backgroundAttachment: "fixed",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
+      <section className={HERO_IMAGE_SECTION} style={heroCoverStyle.building}>
         <div className="absolute inset-0 bg-slate-900/50" aria-hidden />
         <div className="relative z-10 mx-auto max-w-4xl text-center">
           <h1 className={HERO_TITLE_ON_IMAGE}>

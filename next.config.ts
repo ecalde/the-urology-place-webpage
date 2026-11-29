@@ -48,6 +48,20 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
+    const optimizedHero = [
+      "/images/branding/TheUrologyPlaceBuilding.avif",
+      "/images/branding/TheUrologyPlaceBuilding2.avif",
+      "/images/enlarged prostate/sunset.avif",
+      "/images/enlarged%20prostate/sunset.avif",
+    ].map((source) => ({
+      source,
+      headers: [
+        {
+          key: "Cache-Control",
+          value: "public, max-age=604800, stale-while-revalidate=86400",
+        },
+      ],
+    }));
     return [
       {
         source: "/studio",
@@ -57,7 +71,12 @@ const nextConfig: NextConfig = {
         source: "/studio/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
+      ...optimizedHero,
     ];
+  },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    qualities: [75, 80],
   },
   compiler: {
     // Lets Next compile styled-components the same way for app + transpiled Sanity packages,
