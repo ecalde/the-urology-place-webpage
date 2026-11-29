@@ -1,0 +1,40 @@
+{
+  "verifiedOn": "2026-11-29",
+  "timezone": "America/Chicago",
+  "productionRepository": "https://github.com/theurologyplace/theurologyplace-website.git",
+  "productionBranch": "main",
+  "vercelProject": "ecaldes-projects/theurologyplace",
+  "rollback": {
+    "deploymentId": "dpl_HVhh7vn5aysvoJ9snTDH81ABBiZz",
+    "deploymentUrl": "https://theurologyplace-knlopljom-ecaldes-projects.vercel.app",
+    "gitCommit": "916b5c6d7aa79f464cd603d4e93b9bc07fccda3c",
+    "buildLog": "Cloning github.com/theurologyplace/theurologyplace-website (Branch: main, Commit: 916b5c6)",
+    "created": "2026-11-29T10:22:53-06:00",
+    "aliasAtPreDeployCheck": "https://theurologyplace.com"
+  },
+  "deployed": {
+    "deploymentId": "dpl_BHJkpUw7J971UmvJgncv7EQt8cC2",
+    "deploymentUrl": "https://theurologyplace-8w197a5d0-ecaldes-projects.vercel.app",
+    "gitCommit": "44adcad349a1b82666e9a509f6026482d945753f",
+    "gitCommitShortFromBuildLog": "44adcad",
+    "created": "2026-11-29T14:25:21-06:00",
+    "status": "Ready",
+    "target": "production",
+    "aliases": [
+      "https://theurologyplace.com",
+      "https://www.theurologyplace.com",
+      "https://theurologyplace.vercel.app",
+      "https://theurologyplace-ecaldes-projects.vercel.app",
+      "https://theurologyplace-git-main-ecaldes-projects.vercel.app"
+    ],
+    "buildLogMarkers": [
+      "Cloning github.com/theurologyplace/theurologyplace-website (Branch: main, Commit: 44adcad)",
+      "Route inventory is up to date.",
+      "Compiled successfully in 40s",
+      "Generating static pages using 3 workers (79/79)",
+      "Build Completed in /vercel/output [1m]",
+      "The default export of @sanity/image-url has been deprecated."
+    ],
+    "liveHtmlDeploymentId": "dpl_BHJkpUw7J971UmvJgncv7EQt8cC2"
+  }
+}
