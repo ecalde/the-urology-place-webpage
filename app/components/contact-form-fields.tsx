@@ -19,6 +19,7 @@ import {
   type RawContactBody,
 } from "@/app/lib/contact-validation";
 import { executeRecaptchaV3Token } from "@/app/lib/recaptcha-v3-client";
+import { canonicalUrl } from "@/app/lib/site-metadata";
 
 const inputClass =
   "mt-1 block w-full rounded-lg border border-slate-300 bg-slate-50/80 px-3 py-2 text-slate-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500";
@@ -27,6 +28,7 @@ const inputErrorRing =
   "border-red-400 bg-red-50/40 ring-1 ring-red-400/90 focus:border-red-500 focus:ring-red-500";
 
 const PHONE = "210-617-3670";
+const PRIVACY_POLICY_PATH = "/patient-resources/privacy-policy-hipaa";
 
 type SubmitStatus = "idle" | "loading" | "success" | "error";
 
@@ -717,10 +719,10 @@ export function ContactFormFields({
               information by replying HELP. Message frequency may vary. Message
               and data rates may apply. You may review our Privacy Policy here:{" "}
               <Link
-                href="/privacy-policy"
+                href={PRIVACY_POLICY_PATH}
                 className="font-medium text-blue-600 underline decoration-blue-600/40 underline-offset-2 break-all hover:text-blue-700"
               >
-                https://www.theurologyplace.com/privacy-policy
+                {canonicalUrl(PRIVACY_POLICY_PATH)}
               </Link>{" "}
               to learn how your data is used.
             </p>
