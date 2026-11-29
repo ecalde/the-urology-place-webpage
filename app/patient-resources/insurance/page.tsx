@@ -1,12 +1,15 @@
 import { HERO_IMAGE_SECTION, HERO_TITLE_ON_IMAGE } from "@/app/lib/hero";
+import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
-export const metadata = pageMetadata({
+const pageStructuredData = {
   path: "/patient-resources/insurance",
   title: "Urology Insurance in San Antonio",
   description:
     "Insurance plans accepted at The Urology Place in San Antonio, including major PPO, HMO, Medicare, and Tricare options.",
-});
+} as const;
+
+export const metadata = pageMetadata(pageStructuredData);
 
 type InNetworkItem = {
   label: string;
@@ -80,6 +83,12 @@ const OUT_OF_NETWORK_ITEMS = [
 
 export default function InsurancePage() {
   return (
+    <>
+    <PageJsonLd
+      path={pageStructuredData.path}
+      title={pageStructuredData.title}
+      description={pageStructuredData.description}
+    />
     <main className="min-h-screen bg-white text-slate-900">
       {/* Hero window: static background per PROJECT_RULES.md */}
       <section
@@ -160,6 +169,7 @@ export default function InsurancePage() {
         </section>
       </section>
     </main>
+    </>
   );
 }
 

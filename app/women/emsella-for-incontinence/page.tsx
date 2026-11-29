@@ -9,14 +9,17 @@ import {
   HERO_SUBTITLE_ON_IMAGE,
   HERO_TITLE_ON_IMAGE,
 } from "@/app/lib/hero";
+import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
-export const metadata = pageMetadata({
+const pageStructuredData = {
   path: "/women/emsella-for-incontinence",
   title: "Emsella for Incontinence in San Antonio",
   description:
     "Emsella chair treatment for urinary incontinence at The Urology Place in San Antonio, using high-intensity focused electromagnetic pelvic floor therapy.",
-});
+} as const;
+
+export const metadata = pageMetadata(pageStructuredData);
 
 const HERO_BG =
   "/images/emsella%20for%20incontinence/photo-1488778578932-0f84d315fcae-2880w.jpg";
@@ -106,6 +109,12 @@ const WHY_POINTS = [
 
 export default function EmsellaForIncontinencePage() {
   return (
+    <>
+    <PageJsonLd
+      path={pageStructuredData.path}
+      title={pageStructuredData.title}
+      description={pageStructuredData.description}
+    />
     <main className="min-h-screen bg-white text-slate-900">
       {/* Hero: fixed background (PROJECT_RULES.md) */}
       <section
@@ -387,5 +396,6 @@ export default function EmsellaForIncontinencePage() {
         </div>
       </section>
     </main>
+    </>
   );
 }

@@ -1,13 +1,25 @@
 import { LaserTreatmentPageContent } from "@/app/components/laser-treatment-page-content";
+import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
-export const metadata = pageMetadata({
+const pageStructuredData = {
   path: "/men/enlarged-prostate/laser-treatment",
   title: "Laser Treatment for BPH in San Antonio",
   description:
     "Greenlight and Thulium laser photoselective vaporization for BPH at The Urology Place in San Antonio. Symptom relief, safety, and how laser compares to TURP and other options.",
-});
+} as const;
+
+export const metadata = pageMetadata(pageStructuredData);
 
 export default function LaserTreatmentPage() {
-  return <LaserTreatmentPageContent />;
+  return (
+    <>
+    <PageJsonLd
+      path={pageStructuredData.path}
+      title={pageStructuredData.title}
+      description={pageStructuredData.description}
+    />
+    <LaserTreatmentPageContent />
+    </>
+  );
 }

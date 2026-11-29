@@ -4,6 +4,7 @@ import {
   HERO_IMAGE_SECTION,
   HERO_TITLE_ON_IMAGE,
 } from "@/app/lib/hero";
+import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
 const HERO_BG = encodeURI("/images/join our team/team-hands-in-middle-white-background.jpg").replace(
@@ -11,15 +12,23 @@ const HERO_BG = encodeURI("/images/join our team/team-hands-in-middle-white-back
   "%2B",
 );
 
-export const metadata = pageMetadata({
+const pageStructuredData = {
   path: "/join-our-team",
   title: "Urology Jobs in San Antonio",
   description:
     "Urology careers at The Urology Place in San Antonio. See open roles and how to join the clinical team.",
-});
+} as const;
+
+export const metadata = pageMetadata(pageStructuredData);
 
 export default function JoinOurTeamPage() {
   return (
+    <>
+    <PageJsonLd
+      path={pageStructuredData.path}
+      title={pageStructuredData.title}
+      description={pageStructuredData.description}
+    />
     <div className="relative isolate min-h-screen text-slate-900">
       <div
         className={HERO_FIXED_BACKDROP}
@@ -210,5 +219,6 @@ export default function JoinOurTeamPage() {
         </section>
       </div>
     </div>
+    </>
   );
 }

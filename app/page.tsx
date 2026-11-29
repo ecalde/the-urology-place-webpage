@@ -8,12 +8,14 @@ import { HomePrivacyBanner } from "./components/home-privacy-banner";
 import { PatientReviewCarousel } from "./components/patient-review-carousel";
 import { HomeContactSection } from "./components/home-contact-section";
 import { FeaturedSanAntonioMedicineArticle } from "./components/featured-san-antonio-medicine-article";
+import { PageJsonLd } from "./components/page-json-ld";
 import { BTN_MAKE_APPOINTMENT_HERO, BTN_PRIMARY } from "./lib/button-styles";
 import {
   HERO_IMAGE_SECTION,
   HERO_SUBTITLE_ON_IMAGE,
   HERO_TITLE_ON_IMAGE,
 } from "./lib/hero";
+import { loadPublishedPhysicians } from "@/app/lib/structured-data/physicians";
 import { client, homeAnnouncementsQuery, urlFor } from "@/lib/sanity";
 import {
   DEFAULT_DESCRIPTION,
@@ -82,14 +84,21 @@ function toHomeAnnouncementCard(
 }
 
 export default async function HomePage() {
-  const rawAnnouncements = await client.fetch<RawHomeAnnouncement[]>(
-    homeAnnouncementsQuery,
-  );
+  const [rawAnnouncements, physicians] = await Promise.all([
+    client.fetch<RawHomeAnnouncement[]>(homeAnnouncementsQuery),
+    loadPublishedPhysicians(),
+  ]);
   const whatsNewCards = rawAnnouncements
     .map(toHomeAnnouncementCard)
     .filter((c): c is HomeAnnouncementCard => c !== null);
   return (
     <main className="min-h-screen bg-white text-slate-900">
+      <PageJsonLd
+        path="/"
+        title={DEFAULT_TITLE}
+        description={DEFAULT_DESCRIPTION}
+        physicians={physicians}
+      />
       <HomePrivacyBanner />
       {/* Hero: fixed building background + grey overlay; smaller vertical window */}
       <section

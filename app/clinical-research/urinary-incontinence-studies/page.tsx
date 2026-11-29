@@ -4,20 +4,29 @@ import { UrinaryIncontinenceStudiesSupplementary } from "@/app/components/urinar
 import { URINARY_INCONTINENCE_STUDY_ELIGIBILITY } from "@/app/data/clinical-study-eligibility";
 import { URINARY_INCONTINENCE_STUDIES } from "@/app/data/urinary-incontinence-studies";
 import { HERO_IMAGE_SECTION, HERO_TITLE_ON_IMAGE } from "@/app/lib/hero";
+import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
 const HERO_BG =
   "/images/overactive%20bladder%20studies/pexels-photo-1705093-2880w.jpeg";
 
-export const metadata = pageMetadata({
+const pageStructuredData = {
   path: "/clinical-research/urinary-incontinence-studies",
   title: "Urinary Incontinence Clinical Trials in San Antonio",
   description:
     "Urge incontinence and bladder-control research at The Urology Place in San Antonio, including a study of the Revi ankle implant.",
-});
+} as const;
+
+export const metadata = pageMetadata(pageStructuredData);
 
 export default function UrinaryIncontinenceStudiesPage() {
   return (
+    <>
+    <PageJsonLd
+      path={pageStructuredData.path}
+      title={pageStructuredData.title}
+      description={pageStructuredData.description}
+    />
     <main className="min-h-screen bg-white text-slate-900">
       <section
         className={HERO_IMAGE_SECTION}
@@ -51,5 +60,6 @@ export default function UrinaryIncontinenceStudiesPage() {
         </div>
       </section>
     </main>
+    </>
   );
 }

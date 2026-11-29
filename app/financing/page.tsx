@@ -4,17 +4,26 @@ import {
   HERO_SUBTITLE_ON_IMAGE,
   HERO_TITLE_ON_IMAGE,
 } from "@/app/lib/hero";
+import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
-export const metadata = pageMetadata({
+const pageStructuredData = {
   path: "/financing",
   title: "Urology Patient Financing in San Antonio",
   description:
     "Explore flexible payment options for care at The Urology Place with Cherry patient financing.",
-});
+} as const;
+
+export const metadata = pageMetadata(pageStructuredData);
 
 export default function FinancingPage() {
   return (
+    <>
+    <PageJsonLd
+      path={pageStructuredData.path}
+      title={pageStructuredData.title}
+      description={pageStructuredData.description}
+    />
     <div className="min-h-screen bg-white text-slate-900">
       <section
         className={HERO_IMAGE_SECTION}
@@ -40,5 +49,6 @@ export default function FinancingPage() {
         </div>
       </section>
     </div>
+    </>
   );
 }

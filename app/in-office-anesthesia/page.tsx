@@ -5,17 +5,26 @@ import {
   HERO_SUBTITLE_ON_IMAGE,
   HERO_TITLE_ON_IMAGE,
 } from "@/app/lib/hero";
+import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
-export const metadata = pageMetadata({
+const pageStructuredData = {
   path: "/in-office-anesthesia",
   title: "In-Office Anesthesia in San Antonio",
   description:
     "In-office anesthesia for urologic procedures at The Urology Place in San Antonio, planned around comfort and safety for each treatment.",
-});
+} as const;
+
+export const metadata = pageMetadata(pageStructuredData);
 
 export default function InOfficeAnesthesiaPage() {
   return (
+    <>
+    <PageJsonLd
+      path={pageStructuredData.path}
+      title={pageStructuredData.title}
+      description={pageStructuredData.description}
+    />
     <main className="min-h-screen bg-white text-slate-900">
       {/* Hero: fixed background; content scrolls over (see PROJECT_RULES.md) */}
       <section
@@ -88,5 +97,6 @@ export default function InOfficeAnesthesiaPage() {
         </section>
       </section>
     </main>
+    </>
   );
 }

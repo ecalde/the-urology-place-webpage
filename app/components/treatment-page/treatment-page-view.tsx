@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { PageJsonLd } from "@/app/components/page-json-ld";
 import { ContactFormTemplate } from "@/app/components/contact-form-template";
 import { TreatmentBlocks } from "@/app/components/treatment-page/treatment-blocks";
 import {
@@ -18,6 +19,7 @@ import {
   treatmentHeroPosition,
   treatmentImageUrl,
 } from "@/app/lib/treatment-images";
+import { treatmentPageSeo } from "@/app/lib/treatment-page-metadata";
 import {
   resolveTreatmentAppointmentReason,
   treatmentContactCategory,
@@ -43,9 +45,13 @@ export function TreatmentPageView({ page }: { page: TreatmentPage }) {
   const formId = `${formPrefix}-contact`;
   const reason = resolveTreatmentAppointmentReason(title, page.defaultAppointmentReason);
   const blocks = page.body ?? [];
+  const seo = treatmentPageSeo(page);
 
   return (
     <div className="min-h-screen bg-white text-slate-900" data-treatment-page="cms">
+      {seo ? (
+        <PageJsonLd path={seo.path} title={seo.title} description={seo.description} />
+      ) : null}
       <section
         className={HERO_IMAGE_SECTION}
         style={{

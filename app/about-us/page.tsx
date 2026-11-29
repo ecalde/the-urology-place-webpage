@@ -1,3 +1,4 @@
+import { PageJsonLd } from "@/app/components/page-json-ld";
 import { YouTubeEmbed } from "@/app/components/youtube-embed";
 import {
   AboutUsTeamFromSanity,
@@ -11,14 +12,17 @@ import {
   HERO_TITLE_ON_IMAGE,
 } from "@/app/lib/hero";
 import { client, teamMembersQuery } from "@/lib/sanity";
+import { physiciansFromTeam } from "@/app/lib/structured-data/physicians";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
-export const metadata = pageMetadata({
+const pageStructuredData = {
   path: "/about-us",
   title: "About Our Urologists in San Antonio",
   description:
     "Meet Dr. Naveen Kella and the board-certified urology team at The Urology Place in San Antonio.",
-});
+} as const;
+
+export const metadata = pageMetadata(pageStructuredData);
 
 /** Refresh team content periodically without a full redeploy. */
 export const revalidate = 300;
@@ -28,6 +32,10 @@ export default async function AboutUsPage() {
 
   return (
     <main className="min-h-screen bg-white text-slate-900">
+      <PageJsonLd
+        {...pageStructuredData}
+        physicians={physiciansFromTeam(teamMembers)}
+      />
       <section
         className={HERO_IMAGE_SECTION}
         style={{

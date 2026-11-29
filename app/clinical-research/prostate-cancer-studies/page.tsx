@@ -4,17 +4,26 @@ import {
   HERO_SUBTITLE_ON_IMAGE,
   HERO_TITLE_ON_IMAGE,
 } from "@/app/lib/hero";
+import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
-export const metadata = pageMetadata({
+const pageStructuredData = {
   path: "/clinical-research/prostate-cancer-studies",
   title: "Prostate Cancer Clinical Trials in San Antonio",
   description:
     "Prostate cancer clinical trials in San Antonio, including TULSA-PRO, PSMA PET scans, PYLARIFY, and water vapor ablation. Ask which studies are enrolling.",
-});
+} as const;
+
+export const metadata = pageMetadata(pageStructuredData);
 
 export default function ProstateCancerStudiesPage() {
   return (
+    <>
+    <PageJsonLd
+      path={pageStructuredData.path}
+      title={pageStructuredData.title}
+      description={pageStructuredData.description}
+    />
     <main className="min-h-screen bg-white text-slate-900">
       <section
         className={HERO_IMAGE_SECTION}
@@ -39,5 +48,6 @@ export default function ProstateCancerStudiesPage() {
         <ProstateCancerStudiesList />
       </section>
     </main>
+    </>
   );
 }

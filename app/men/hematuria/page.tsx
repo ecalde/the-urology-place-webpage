@@ -1,16 +1,25 @@
 import { ContactFormTemplate } from "@/app/components/contact-form-template";
 import { HematuriaPageContent } from "@/app/components/hematuria-page";
+import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
-export const metadata = pageMetadata({
+const pageStructuredData = {
   path: "/men/hematuria",
   title: "Hematuria Evaluation for Men in San Antonio",
   description:
     "Blood in the urine evaluation for men at The Urology Place in San Antonio, from testing through a clear follow-up plan.",
-});
+} as const;
+
+export const metadata = pageMetadata(pageStructuredData);
 
 export default function HematuriaMenPage() {
   return (
+    <>
+    <PageJsonLd
+      path={pageStructuredData.path}
+      title={pageStructuredData.title}
+      description={pageStructuredData.description}
+    />
     <main className="min-h-screen bg-white text-slate-900">
       <HematuriaPageContent contactSectionId="men-hematuria-contact" />
       <section
@@ -29,6 +38,7 @@ export default function HematuriaMenPage() {
         </div>
       </section>
     </main>
+    </>
   );
 }
 

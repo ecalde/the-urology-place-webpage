@@ -5,11 +5,12 @@ import {
   HERO_SUBTITLE_ON_IMAGE,
   HERO_TITLE_ON_IMAGE,
 } from "@/app/lib/hero";
+import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
 const HERO_BG = "/images/medical-educational-purpose/Marble+2-2880w.png";
 
-export const metadata = pageMetadata({
+const pageStructuredData = {
   path: "/circumcision-photos",
   title: "Adult Circumcision Photos in San Antonio",
   description:
@@ -18,10 +19,18 @@ export const metadata = pageMetadata({
     index: false,
     follow: false,
   },
-});
+} as const;
+
+export const metadata = pageMetadata(pageStructuredData);
 
 export default function CircumcisionPhotosPage() {
   return (
+    <>
+    <PageJsonLd
+      path={pageStructuredData.path}
+      title={pageStructuredData.title}
+      description={pageStructuredData.description}
+    />
     <main className="min-h-screen bg-white text-slate-900 antialiased">
       <section
         className={HERO_IMAGE_SECTION}
@@ -51,5 +60,6 @@ export default function CircumcisionPhotosPage() {
         <CircumcisionPhotosGate />
       </section>
     </main>
+    </>
   );
 }

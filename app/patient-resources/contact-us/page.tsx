@@ -1,11 +1,18 @@
 import { ClinicMapEmbed } from "@/app/components/clinic-map-embed";
 import { ContactFormTemplate } from "@/app/components/contact-form-template";
+import { PageJsonLd } from "@/app/components/page-json-ld";
 import { YouTubeEmbed } from "@/app/components/youtube-embed";
 import {
   CLINIC_BUSINESS_HOURS_ROWS,
+  CLINIC_CITY_LINE,
+  CLINIC_EMAIL,
+  CLINIC_OFFICE_FAX,
   CLINIC_PHONE,
+  CLINIC_REFERRAL_FAX,
+  CLINIC_STREET_ADDRESS,
   clinicPhoneTelHref,
 } from "@/app/lib/clinic-info";
+import { loadPublishedPhysicians } from "@/app/lib/structured-data/physicians";
 import {
   HERO_AFTER_SLIDE_BASE,
   HERO_IMAGE_SECTION,
@@ -13,10 +20,8 @@ import {
 } from "@/app/lib/hero";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
-const EMAIL = "messages@theupi.com";
 const RESEARCH_EMAIL = "research@theupi.com";
 const BILLING_EMAIL = "billing@theupi.com";
-const NEW_PATIENT_REFERRAL_FAX = "(210) 761-8851";
 
 const DEPARTMENT_EMAIL_CONTACTS = [
   {
@@ -26,7 +31,7 @@ const DEPARTMENT_EMAIL_CONTACTS = [
   },
   {
     department: "Patient Messages",
-    email: EMAIL,
+    email: CLINIC_EMAIL,
     description: "Scheduling, general inquiries, and other non-urgent messages.",
   },
   {
@@ -35,24 +40,26 @@ const DEPARTMENT_EMAIL_CONTACTS = [
     description: "Itemized statements, account balances, and insurance or billing questions.",
   },
 ] as const;
-const ADDRESS_LINES = [
-  "9618 Huebner Road, Suite 120",
-  "San Antonio, TX 78240",
-] as const;
+const ADDRESS_LINES = [CLINIC_STREET_ADDRESS, CLINIC_CITY_LINE] as const;
 
 const MAPS_DIRECTIONS_URL =
   "https://www.google.com/maps/search/?api=1&query=9618+Huebner+Road+Suite+120+San+Antonio+TX+78240";
 
-export const metadata = pageMetadata({
+const pageStructuredData = {
   path: "/patient-resources/contact-us",
   title: "Contact Our San Antonio Urologist",
   description:
     "Call or message The Urology Place in San Antonio to schedule a urology appointment or ask a question about care.",
-});
+} as const;
 
-export default function ContactUsPage() {
+export const metadata = pageMetadata(pageStructuredData);
+
+export default async function ContactUsPage() {
+  const physicians = await loadPublishedPhysicians({ revalidate: false });
+
   return (
     <main className="min-h-screen bg-white text-slate-900">
+      <PageJsonLd {...pageStructuredData} physicians={physicians} />
       {/* Hero window: static background per PROJECT_RULES.md */}
       <section
         className={HERO_IMAGE_SECTION}
@@ -187,14 +194,14 @@ export default function ContactUsPage() {
                     href="tel:2107618851"
                     className="mt-1 inline-block text-sm text-blue-700 underline decoration-blue-300 underline-offset-4 transition hover:text-blue-800"
                   >
-                    {NEW_PATIENT_REFERRAL_FAX}
+                    {CLINIC_REFERRAL_FAX}
                   </a>
                 </div>
                 <div className="rounded-xl bg-slate-50/80 p-4 ring-1 ring-slate-200 sm:col-span-2 lg:col-span-1">
                   <p className="text-sm font-semibold text-slate-900">
                     Office Fax
                   </p>
-                  <p className="mt-1 text-sm text-slate-700">(888) 316-9464</p>
+                  <p className="mt-1 text-sm text-slate-700">{CLINIC_OFFICE_FAX}</p>
                 </div>
               </div>
               <div className="mt-6 rounded-xl bg-slate-50/80 p-4 ring-1 ring-slate-200">

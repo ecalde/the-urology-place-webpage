@@ -1,16 +1,25 @@
 import { BTN_PRIMARY_LARGE } from "@/app/lib/button-styles";
 import { HERO_IMAGE_SECTION, HERO_TITLE_ON_IMAGE } from "@/app/lib/hero";
+import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
-export const metadata = pageMetadata({
+const pageStructuredData = {
   path: "/patient-resources/physician-referral",
   title: "Physician Referral in San Antonio",
   description:
     "Referring offices can send a patient referral or procedure authorization to The Urology Place in San Antonio.",
-});
+} as const;
+
+export const metadata = pageMetadata(pageStructuredData);
 
 export default function PhysicianReferralPage() {
   return (
+    <>
+    <PageJsonLd
+      path={pageStructuredData.path}
+      title={pageStructuredData.title}
+      description={pageStructuredData.description}
+    />
     <main className="min-h-screen bg-white text-slate-900">
       {/* Hero window: static background per PROJECT_RULES.md */}
       <section
@@ -91,6 +100,7 @@ export default function PhysicianReferralPage() {
         </section>
       </section>
     </main>
+    </>
   );
 }
 

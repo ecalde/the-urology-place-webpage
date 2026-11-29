@@ -1,13 +1,25 @@
 import { VasectomyPageContent } from "@/app/components/vasectomy-page-content";
+import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
-export const metadata = pageMetadata({
+const pageStructuredData = {
   path: "/men/vasectomy",
   title: "No-Scalpel Vasectomy in San Antonio",
   description:
     "No-scalpel, no-needle vasectomy in the office at The Urology Place in San Antonio, with nitrous oxide available for comfort.",
-});
+} as const;
+
+export const metadata = pageMetadata(pageStructuredData);
 
 export default function VasectomyPage() {
-  return <VasectomyPageContent />;
+  return (
+    <>
+    <PageJsonLd
+      path={pageStructuredData.path}
+      title={pageStructuredData.title}
+      description={pageStructuredData.description}
+    />
+    <VasectomyPageContent />
+    </>
+  );
 }

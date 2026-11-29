@@ -7,14 +7,17 @@ import {
   HERO_SUBTITLE_ON_IMAGE,
   HERO_TITLE_ON_IMAGE,
 } from "@/app/lib/hero";
+import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
-export const metadata = pageMetadata({
+const pageStructuredData = {
   path: "/men/mens-wellness",
   title: "Men's Wellness in San Antonio",
   description:
     "Men's wellness care at The Urology Place in San Antonio, including sexual function and hormone optimization with board-certified urologists.",
-});
+} as const;
+
+export const metadata = pageMetadata(pageStructuredData);
 
 const DIFFERENTIATORS = [
   { text: "Experienced\nBoard Certified\nUrologists" },
@@ -35,6 +38,12 @@ function CheckIcon() {
 
 export default function MensWellnessPage() {
   return (
+    <>
+    <PageJsonLd
+      path={pageStructuredData.path}
+      title={pageStructuredData.title}
+      description={pageStructuredData.description}
+    />
     <main className="min-h-screen bg-white text-slate-900">
       {/* Hero: static background per PROJECT_RULES.md */}
       <section
@@ -126,5 +135,6 @@ export default function MensWellnessPage() {
         </section>
       </section>
     </main>
+    </>
   );
 }

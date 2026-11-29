@@ -10,6 +10,7 @@ import {
   HERO_SUBTITLE_ON_IMAGE,
   HERO_TITLE_ON_IMAGE,
 } from "@/app/lib/hero";
+import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
 const HERO_BG = "/images/brachytherapy/hipxray.jpg";
@@ -22,15 +23,23 @@ const BULLET =
 const CONTENT_CARD =
   "rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm ring-1 ring-slate-200/60 md:p-8";
 
-export const metadata = pageMetadata({
+const pageStructuredData = {
   path: "/men/prostate-cancer/radiation-treatments/brachytherapy",
   title: "Prostate Brachytherapy in San Antonio",
   description:
     "Interventional radiotherapy and LDR brachytherapy for prostate cancer at The Urology Place in San Antonio.",
-});
+} as const;
+
+export const metadata = pageMetadata(pageStructuredData);
 
 export default function BrachytherapyPage() {
   return (
+    <>
+    <PageJsonLd
+      path={pageStructuredData.path}
+      title={pageStructuredData.title}
+      description={pageStructuredData.description}
+    />
     <div className="relative isolate min-h-screen text-slate-900">
       <div
         className={HERO_FIXED_BACKDROP}
@@ -403,5 +412,6 @@ export default function BrachytherapyPage() {
         </section>
       </div>
     </div>
+    </>
   );
 }

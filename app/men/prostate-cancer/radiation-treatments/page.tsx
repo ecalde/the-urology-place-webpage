@@ -1,19 +1,28 @@
 import { CancerTreatmentDetailPage } from "@/app/components/cancer-treatment-detail-page";
+import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
 const HERO_BG = encodeURI(
   "/images/radiation treatments/Medical-examination-using-modern-CT-scanner-scaled-e1601502017995-2048x1059.jpeg",
 );
 
-export const metadata = pageMetadata({
+const pageStructuredData = {
   path: "/men/prostate-cancer/radiation-treatments",
   title: "Prostate Radiation Treatment in San Antonio",
   description:
     "Radiation treatment planning for prostate cancer at The Urology Place in San Antonio, including guidance on brachytherapy and rectal spacer options.",
-});
+} as const;
+
+export const metadata = pageMetadata(pageStructuredData);
 
 export default function RadiationTreatmentsPage() {
   return (
+    <>
+    <PageJsonLd
+      path={pageStructuredData.path}
+      title={pageStructuredData.title}
+      description={pageStructuredData.description}
+    />
     <CancerTreatmentDetailPage
       title="Radiation Treatments"
       subtitle="Prostate cancer treatment planning at The Urology Place"
@@ -60,5 +69,6 @@ export default function RadiationTreatmentsPage() {
       pageName="Radiation Treatments"
       idPrefix="men-radiation-treatments"
     />
+    </>
   );
 }

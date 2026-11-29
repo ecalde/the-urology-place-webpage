@@ -11,14 +11,17 @@ import {
   HERO_SUBTITLE_ON_IMAGE,
   HERO_TITLE_ON_IMAGE,
 } from "@/app/lib/hero";
+import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
-export const metadata = pageMetadata({
+const pageStructuredData = {
   path: "/women/bulkamid-for-stress-incontinence",
   title: "Bulkamid for Stress Incontinence in San Antonio",
   description:
     "Bulkamid is a one-time, 10–15 minute in-office procedure for stress urinary incontinence — no surgery, no mesh, no incisions. Now offered at The Urology Place in San Antonio.",
-});
+} as const;
+
+export const metadata = pageMetadata(pageStructuredData);
 
 /**
  * Placeholder until official Bulkamid photos arrive.
@@ -167,6 +170,12 @@ function Section({
 
 export default function BulkamidForStressIncontinencePage() {
   return (
+    <>
+    <PageJsonLd
+      path={pageStructuredData.path}
+      title={pageStructuredData.title}
+      description={pageStructuredData.description}
+    />
     <main className="min-h-screen bg-white text-slate-900">
       <section
         className={HERO_IMAGE_SECTION}
@@ -506,5 +515,6 @@ export default function BulkamidForStressIncontinencePage() {
         </div>
       </section>
     </main>
+    </>
   );
 }

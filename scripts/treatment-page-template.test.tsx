@@ -499,21 +499,39 @@ test("the fixture page renders the shared blocks and the configured form", () =>
       /name="sourcePath" value="\/men\/male-sexual-dysfunction\/erectile-dysfunction-options"/,
     );
 
+    const attack =
+      '</script><script type="application/ld+json">{"@type":"FAQPage"}alert(1)</script><script>alert(1)</script>';
     const poisoned: TreatmentPage = {
       ...fixture,
       _id: "fixture-poisoned",
+      seoDescription: attack,
       body: [
         ...(fixture.body ?? []),
         {
           _key: "bad",
           _type: "treatmentHtml",
-          label: "<script>alert(1)</script>",
+          label: attack,
         },
       ],
     };
     const poisonedLogs = withConsole(() => {
       const poisonedHtml = render(<TreatmentPageView page={poisoned} />);
-      assert.doesNotMatch(poisonedHtml, /<script|alert\(1\)/);
+      assert.equal(poisonedHtml.match(/<script\b/gi)?.length, 1);
+      assert.equal(poisonedHtml.match(/<\/script>/gi)?.length, 1);
+      const jsonLd = poisonedHtml.match(
+        /<script type="application\/ld\+json">([\s\S]*)<\/script>/,
+      )?.[1];
+      assert.ok(jsonLd);
+      assert.equal(jsonLd.includes("<"), false);
+      const parsed = JSON.parse(jsonLd) as {
+        "@graph": Array<{ "@type"?: string; description?: string }>;
+      };
+      assert.deepEqual(
+        parsed["@graph"].map((node) => node["@type"]),
+        ["BreadcrumbList", "MedicalWebPage"],
+      );
+      assert.equal(parsed["@graph"][1]?.description, attack);
+      assert.equal(parsed["@graph"].some((node) => node["@type"] === "FAQPage"), false);
     });
     assert.match(poisonedLogs.warnings.join("\n"), /treatmentHtml/);
     assert.doesNotMatch(poisonedLogs.warnings.join("\n"), /alert\(1\)/);
@@ -631,9 +649,10 @@ test("hardcoded treatment routes stay on their files and ahead of the catch-all"
 
   const sitemap = readFileSync(path.join(root, "app/sitemap.ts"), "utf8");
   const navbar = readFileSync(path.join(root, "app/components/navbar.tsx"), "utf8");
+  const siteNav = readFileSync(path.join(root, "app/lib/site-nav.ts"), "utf8");
   const layout = readFileSync(path.join(root, "app/layout.tsx"), "utf8");
-  assert.match(navbar, /href: "\/men\/vasectomy"/);
-  assert.match(navbar, /href: "\/women\/bulkamid-for-stress-incontinence"/);
+  assert.match(siteNav, /href: "\/men\/vasectomy"/);
+  assert.match(siteNav, /href: "\/women\/bulkamid-for-stress-incontinence"/);
   assert.doesNotMatch(navbar, /client\.fetch|force-dynamic/);
   assert.doesNotMatch(layout, /force-dynamic|cookies\(|headers\(|searchParams|client\.fetch/);
   assert.match(sitemap, /export const revalidate = 3600/);

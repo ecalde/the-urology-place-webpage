@@ -2,24 +2,19 @@ import Link from "next/link";
 import { ClinicMapEmbed } from "@/app/components/clinic-map-embed";
 import { BTN_ICON_PRIMARY } from "@/app/lib/button-styles";
 import {
+  CLINIC_ADDRESS_SINGLE_LINE,
   CLINIC_BUSINESS_HOURS_ROWS,
+  CLINIC_EMAIL,
+  CLINIC_OFFICE_FAX,
   CLINIC_PHONE,
+  CLINIC_REFERRAL_FAX,
+  CLINIC_SOCIAL_PROFILES,
   clinicPhoneTelHref,
 } from "@/app/lib/clinic-info";
-const EMAIL = "messages@theupi.com";
-const ADDRESS = "9618 Huebner Road, Suite 120 San Antonio, TX 78240";
 
 const SITE_LINKS = [
   { label: "Contact Us", href: "/patient-resources/contact-us" },
   { label: "Patient Portal", href: "/patient-resources/patient-portal" },
-] as const;
-
-const SOCIAL = [
-  { label: "Facebook", href: "https://www.facebook.com/UrologyPlace" },
-  { label: "YouTube", href: "https://www.youtube.com/channel/UCB2d_EhaltoTvQeVTKibmJQ" },
-  { label: "X", href: "https://x.com/theurologyplace" },
-  { label: "Instagram", href: "https://www.instagram.com/theurologyplace/" },
-  { label: "TikTok", href: "https://www.tiktok.com/@theurology.place?_r=1&_t=ZT-96Ab08kzP93" },
 ] as const;
 
 export function Footer() {
@@ -41,15 +36,15 @@ export function Footer() {
               </a>
               <span className="text-slate-400" aria-hidden>|</span>
               <a
-                href={`mailto:${EMAIL}`}
+                href={`mailto:${CLINIC_EMAIL}`}
                 className="font-medium text-blue-600 hover:text-blue-700"
               >
-                {EMAIL}
+                {CLINIC_EMAIL}
               </a>
             </div>
-            <p className="mt-1.5 text-sm text-slate-600">{ADDRESS}</p>
+            <p className="mt-1.5 text-sm text-slate-600">{CLINIC_ADDRESS_SINGLE_LINE}</p>
             <p className="mt-0.5 text-xs text-slate-500">
-              Referral Fax: (210) 761-8851 · Office Fax: (888) 316-9464
+              Referral Fax: {CLINIC_REFERRAL_FAX} · Office Fax: {CLINIC_OFFICE_FAX}
             </p>
             <ClinicMapEmbed
               height={140}
@@ -107,7 +102,7 @@ export function Footer() {
                 </span>
               </p>
               <div className="mt-2 flex gap-2">
-                {SOCIAL.map(({ label, href }) => (
+                {CLINIC_SOCIAL_PROFILES.map(({ label, href }) => (
                   <a
                     key={label}
                     href={href}

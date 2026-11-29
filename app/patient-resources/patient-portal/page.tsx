@@ -5,6 +5,7 @@ import {
   HERO_IMAGE_SECTION,
   HERO_TITLE_ON_IMAGE,
 } from "@/app/lib/hero";
+import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
 const PATIENT_PORTAL_HREF = "https://app.elationpassport.com/passport/login/";
@@ -14,15 +15,23 @@ const SUPPORT_HREF = "https://app.elationemr.com/support/";
 const TROUBLESHOOTING_HREF =
   "https://help.elationhealth.com/articles/User-Accounts-Guide-Troubleshooting-account-login-issues";
 
-export const metadata = pageMetadata({
+const pageStructuredData = {
   path: "/patient-resources/patient-portal",
   title: "Patient Portal in San Antonio",
   description:
     "Sign in to the Elation Patient Passport to message The Urology Place, review records, and manage your San Antonio urology care.",
-});
+} as const;
+
+export const metadata = pageMetadata(pageStructuredData);
 
 export default function PatientPortalPage() {
   return (
+    <>
+    <PageJsonLd
+      path={pageStructuredData.path}
+      title={pageStructuredData.title}
+      description={pageStructuredData.description}
+    />
     <main className="min-h-screen bg-white text-slate-900">
       {/* Hero window: static background per PROJECT_RULES.md */}
       <section
@@ -183,6 +192,7 @@ export default function PatientPortalPage() {
         </section>
       </section>
     </main>
+    </>
   );
 }
 

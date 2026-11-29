@@ -6,6 +6,7 @@ import {
   HERO_SUBTITLE_ON_IMAGE,
   HERO_TITLE_ON_IMAGE,
 } from "@/app/lib/hero";
+import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
 const HERO_BG = encodeURI(
@@ -48,15 +49,23 @@ const INSTRUCTIONS = [
   },
 ] as const;
 
-export const metadata = pageMetadata({
+const pageStructuredData = {
   path: "/women/hormone-replacement-therapy/post-insertion-instructions",
   title: "Hormone Pellet Aftercare in San Antonio",
   description:
     "Post-insertion instructions for female hormone replacement therapy pellet treatment at The Urology Place.",
-});
+} as const;
+
+export const metadata = pageMetadata(pageStructuredData);
 
 export default function PostInsertionInstructionsPage() {
   return (
+    <>
+    <PageJsonLd
+      path={pageStructuredData.path}
+      title={pageStructuredData.title}
+      description={pageStructuredData.description}
+    />
     <main className="relative isolate min-h-screen bg-white text-slate-900">
       <div
         className={HERO_FIXED_BACKDROP}
@@ -127,5 +136,6 @@ export default function PostInsertionInstructionsPage() {
         </section>
       </div>
     </main>
+    </>
   );
 }

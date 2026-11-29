@@ -3,6 +3,7 @@ import {
   HERO_IMAGE_SECTION,
   HERO_TITLE_ON_IMAGE,
 } from "@/app/lib/hero";
+import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
 const IMG_DIR = "/images/privacy policy hippa";
@@ -23,15 +24,23 @@ const FEE_ITEMS = [
   },
 ] as const;
 
-export const metadata = pageMetadata({
+const pageStructuredData = {
   path: "/patient-resources/appointment-policy",
   title: "Appointment Policy in San Antonio",
   description:
     "Missed appointment and late cancellation policy for The Urology Place, including notice requirements and applicable fees.",
-});
+} as const;
+
+export const metadata = pageMetadata(pageStructuredData);
 
 export default function AppointmentPolicyPage() {
   return (
+    <>
+    <PageJsonLd
+      path={pageStructuredData.path}
+      title={pageStructuredData.title}
+      description={pageStructuredData.description}
+    />
     <main className="min-h-screen bg-white text-slate-900 antialiased">
       <section
         className={HERO_IMAGE_SECTION}
@@ -102,5 +111,6 @@ export default function AppointmentPolicyPage() {
         </div>
       </section>
     </main>
+    </>
   );
 }

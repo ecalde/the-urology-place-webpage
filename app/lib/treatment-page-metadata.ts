@@ -20,12 +20,27 @@ function treatmentShareImage(page: TreatmentPage): ShareImage | null {
   };
 }
 
-export function treatmentPageMetadata(page: TreatmentPage): Metadata {
-  const path = treatmentPublicPath(page) ?? "/";
+export function treatmentPageSeo(page: TreatmentPage): {
+  path: string;
+  title: string;
+  description: string;
+} | null {
+  const path = treatmentPublicPath(page);
+  if (!path) return null;
   const title = page.seoTitle?.trim() || page.title.trim();
   const description =
     page.seoDescription?.trim() ||
     page.cardDescription?.trim() ||
+    `${page.title.trim()} at The Urology Place in San Antonio.`;
+  return { path, title, description };
+}
+
+export function treatmentPageMetadata(page: TreatmentPage): Metadata {
+  const seo = treatmentPageSeo(page);
+  const path = seo?.path ?? "/";
+  const title = seo?.title ?? page.title.trim();
+  const description =
+    seo?.description ??
     `${page.title.trim()} at The Urology Place in San Antonio.`;
   return pageMetadata({
     path,

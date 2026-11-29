@@ -6,14 +6,17 @@ import { BPH_STUDIES } from "@/app/data/bph-studies";
 import { BPH_STAGE_ILLUSTRATIONS } from "@/app/data/bph-stage-illustrations";
 import { BPH_STUDY_ELIGIBILITY } from "@/app/data/clinical-study-eligibility";
 import { HERO_IMAGE_SECTION, HERO_TITLE_BPH_TRIALS } from "@/app/lib/hero";
+import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
-export const metadata = pageMetadata({
+const pageStructuredData = {
   path: "/clinical-research/bph-studies",
   title: "BPH Clinical Trials in San Antonio",
   description:
     "Enlarged prostate (BPH) clinical trials in San Antonio, including a study comparing iTind and UroLift for urinary symptoms and research on pulsed field ablation.",
-});
+} as const;
+
+export const metadata = pageMetadata(pageStructuredData);
 
 const HERO_BG = "/images/bph%20studies/pexels-photo-4194857-2880w.jpeg";
 
@@ -31,6 +34,12 @@ function bphStageImageSrc(path: string) {
 
 export default function BphStudiesPage() {
   return (
+    <>
+    <PageJsonLd
+      path={pageStructuredData.path}
+      title={pageStructuredData.title}
+      description={pageStructuredData.description}
+    />
     <main className="min-h-screen bg-white text-slate-900">
       <section
         className={HERO_IMAGE_SECTION}
@@ -124,5 +133,6 @@ export default function BphStudiesPage() {
         </div>
       </section>
     </main>
+    </>
   );
 }

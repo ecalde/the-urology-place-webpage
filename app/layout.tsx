@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteNavbar } from "./components/site-navbar";
 import { Footer } from "./components/footer";
+import { JsonLd } from "./components/json-ld";
+import { siteGraph } from "./lib/structured-data/graph";
 import {
   DEFAULT_DESCRIPTION,
   DEFAULT_SHARE_IMAGE,
@@ -62,6 +64,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} min-h-screen bg-white text-slate-900 antialiased`}
       >
+        <JsonLd data={siteGraph()} />
         <SiteNavbar />
         {/* bg-white comes from body; omit here so page-level fixed backgrounds (e.g. Robotic Prostatectomy) are visible */}
         <main className="min-h-screen">{children}</main>

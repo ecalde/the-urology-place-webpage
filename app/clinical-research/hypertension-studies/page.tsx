@@ -6,21 +6,30 @@ import {
   HERO_SUBTITLE_ON_IMAGE,
   HERO_TITLE_ON_IMAGE,
 } from "@/app/lib/hero";
+import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
 const HERO_BG = encodeURI(
   "/images/kidney stones/photo-1512615199361-5c7a110a8d11-2880w.jpg",
 );
 
-export const metadata = pageMetadata({
+const pageStructuredData = {
   path: "/clinical-research/hypertension-studies",
   title: "Hypertension Clinical Trials in San Antonio",
   description:
     "High blood pressure clinical trials at The Urology Place in San Antonio for adults whose hypertension stays high despite blood pressure medication.",
-});
+} as const;
+
+export const metadata = pageMetadata(pageStructuredData);
 
 export default function HypertensionStudiesPage() {
   return (
+    <>
+    <PageJsonLd
+      path={pageStructuredData.path}
+      title={pageStructuredData.title}
+      description={pageStructuredData.description}
+    />
     <main className="min-h-screen bg-white text-slate-900">
       <section
         className={HERO_IMAGE_SECTION}
@@ -51,5 +60,6 @@ export default function HypertensionStudiesPage() {
         />
       </section>
     </main>
+    </>
   );
 }

@@ -11,14 +11,17 @@ import {
   HERO_SUBTITLE_ON_IMAGE,
   HERO_TITLE_ON_IMAGE,
 } from "@/app/lib/hero";
+import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
-export const metadata = pageMetadata({
+const pageStructuredData = {
   path: "/women/hormone-replacement-therapy",
   title: "Hormone Replacement Therapy in San Antonio",
   description:
     "Hormone replacement therapy for women at The Urology Place in San Antonio, including pellet treatment, symptoms, and follow-up care.",
-});
+} as const;
+
+export const metadata = pageMetadata(pageStructuredData);
 
 const HERO_BG = encodeURI(
   "/images/hormone replacement therapy/photo-1491582990992-68ec88e070a3-2880w.jpg",
@@ -91,6 +94,12 @@ function IconTarget() {
 
 export default function HormoneReplacementTherapyPage() {
   return (
+    <>
+    <PageJsonLd
+      path={pageStructuredData.path}
+      title={pageStructuredData.title}
+      description={pageStructuredData.description}
+    />
     <main className="min-h-screen bg-white text-slate-900">
       {/* Hero: static background + overlay (PROJECT_RULES.md) */}
       <section
@@ -332,5 +341,6 @@ export default function HormoneReplacementTherapyPage() {
         </section>
       </section>
     </main>
+    </>
   );
 }

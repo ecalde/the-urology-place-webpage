@@ -6,8 +6,9 @@ import type {
   ArbitraryTypedObject,
   PortableTextBlock,
 } from "@portabletext/types";
+import { PageJsonLd } from "@/app/components/page-json-ld";
 import { BTN_PRIMARY } from "@/app/lib/button-styles";
-import { pageMetadata, type ShareImage } from "@/app/lib/site-metadata";
+import { isClinicalPatientPhoto, pageMetadata, type ShareImage } from "@/app/lib/site-metadata";
 import { blogCategoryLabel, client, urlFor } from "@/lib/sanity";
 
 /** Fetches published post fields. Editors must Publish in Studio for changes to appear on the site; production static pages update on the next deploy unless revalidation is configured. */
@@ -28,6 +29,7 @@ const postBySlugQuery = `*[_type == "post" && slug.current == $slug][0] {
   seoDescription,
   ctaText,
   ctaLink,
+  "plainText": pt::text(body),
   relatedPosts[]->{
     _id,
     title,
@@ -135,6 +137,24 @@ function clampMetaDescription(text: string): string {
 }
 
 /** Prefer an editor summary. Otherwise use the first substantial paragraph. */
+function blogListingCopy(input: {
+  title: string;
+  seoTitle?: string | null;
+  metaDescription?: string | null;
+}): { title: string; description: string; absoluteTitle: boolean } {
+  const raw = (input.seoTitle?.trim() || input.title).trim();
+  const absoluteTitle = /the urology place/i.test(raw);
+  const title = absoluteTitle
+    ? raw
+    : /san antonio/i.test(raw)
+      ? raw
+      : `${raw} in San Antonio`;
+  const description = input.metaDescription?.trim()
+    ? summarizePostDescription(input.metaDescription)
+    : `${raw} — an article from The Urology Place in San Antonio.`;
+  return { title, description, absoluteTitle };
+}
+
 function summarizePostDescription(text: string): string {
   const paragraphs = text
     .split(/\n+/)
@@ -200,6 +220,7 @@ type BlogPost = {
   body: Array<PortableTextBlock | ArbitraryTypedObject> | null;
   ctaText: string | null;
   ctaLink: string | null;
+  plainText: string | null;
   relatedPosts: (RelatedPostProjection | null)[] | null;
   author: Author | null;
 };
@@ -356,22 +377,20 @@ export async function generateMetadata({
         "A urology article from the physicians at The Urology Place in San Antonio.",
     });
   }
-  const raw = (post.seoTitle?.trim() || post.title).trim();
-  const absoluteTitle = /the urology place/i.test(raw);
-  const title = absoluteTitle
-    ? raw
-    : /san antonio/i.test(raw)
-      ? raw
-      : `${raw} in San Antonio`;
-  const description = post.metaDescription?.trim()
-    ? summarizePostDescription(post.metaDescription)
-    : `${raw} — an article from The Urology Place in San Antonio.`;
+  const listing = blogListingCopy({
+    title: post.title,
+    seoTitle: post.seoTitle,
+    metaDescription: post.metaDescription,
+  });
   return pageMetadata({
     path,
-    title,
-    description,
-    absoluteTitle,
-    image: blogShareImage(post.mainImage, raw),
+    title: listing.title,
+    description: listing.description,
+    absoluteTitle: listing.absoluteTitle,
+    image: blogShareImage(
+      post.mainImage,
+      (post.seoTitle?.trim() || post.title).trim(),
+    ),
     openGraphType: "article",
     publishedTime: isoTimestamp(post.publishedAt),
     modifiedTime: isoTimestamp(post.updatedAt || post.publishedAt),
@@ -418,9 +437,37 @@ export default async function BlogPostPage({
     post.author?.image != null
       ? urlFor(post.author.image).width(128).height(128).url()
       : null;
+  const headline = post.title?.trim() || "";
+  const listing = blogListingCopy({
+    title: headline || "Untitled",
+    seoTitle: post.seoTitle,
+    metaDescription:
+      post.seoDescription?.trim() ||
+      post.excerpt?.trim() ||
+      post.plainText?.trim() ||
+      "",
+  });
+  const articleImageUrl =
+    imageUrl && !isClinicalPatientPhoto(imageUrl, headline) ? imageUrl : undefined;
 
   return (
     <main className="min-h-screen bg-white text-slate-900">
+      {headline ? (
+        <PageJsonLd
+          path={`/patient-resources/blog/${slug}`}
+          title={headline}
+          description={listing.description}
+          article={{
+            path: `/patient-resources/blog/${slug}`,
+            headline,
+            description: listing.description,
+            datePublished: isoTimestamp(post.publishedAt),
+            dateModified: isoTimestamp(post.updatedAt),
+            imageUrl: articleImageUrl,
+            authorName: post.author?.name?.trim() || undefined,
+          }}
+        />
+      ) : null}
       <article className="mx-auto max-w-3xl px-6 py-16 md:py-24">
         <p className="text-sm">
           <Link

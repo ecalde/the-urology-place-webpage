@@ -127,6 +127,7 @@ test("the nav query is a small cached public projection", () => {
 
   const layout = read("app/layout.tsx");
   const navbar = read("app/components/navbar.tsx");
+  const siteNav = read("app/lib/site-nav.ts");
   const sitemap = read("app/sitemap.ts");
   const loader = read("app/lib/treatment-nav-load.ts");
   assert.match(layout, /SiteNavbar/);
@@ -135,8 +136,8 @@ test("the nav query is a small cached public projection", () => {
     /force-dynamic|cookies\(|headers\(|searchParams|client\.fetch|treatment-page-load/,
   );
   assert.doesNotMatch(navbar, /client\.fetch|getTreatmentNav|force-dynamic/);
-  assert.match(navbar, /href: "\/men\/vasectomy"/);
-  assert.match(navbar, /href: "\/women\/bulkamid-for-stress-incontinence"/);
+  assert.match(siteNav, /href: "\/men\/vasectomy"/);
+  assert.match(siteNav, /href: "\/women\/bulkamid-for-stress-incontinence"/);
   assert.match(navbar, /mergeTreatmentNav\(NAV_ITEMS_SORTED, treatmentLinks\)/);
   assert.match(sitemap, /canonicalUrl/);
   assert.match(sitemap, /@\/app\/lib\/site-metadata/);

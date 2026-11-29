@@ -8,14 +8,17 @@ import {
   HERO_SUBTITLE_ON_IMAGE,
   HERO_TITLE_ON_IMAGE,
 } from "@/app/lib/hero";
+import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
-export const metadata = pageMetadata({
+const pageStructuredData = {
   path: "/women",
   title: "Women's Urology in San Antonio",
   description:
     "Women's urologic and pelvic health care at The Urology Place in San Antonio, including hematuria, Emsella and Bulkamid for incontinence, hormone replacement therapy, and kidney stones.",
-});
+} as const;
+
+export const metadata = pageMetadata(pageStructuredData);
 
 const SERVICES = [
   {
@@ -61,6 +64,12 @@ export default async function WomenPage() {
   ];
 
   return (
+    <>
+    <PageJsonLd
+      path={pageStructuredData.path}
+      title={pageStructuredData.title}
+      description={pageStructuredData.description}
+    />
     <div className="min-h-screen bg-white text-slate-900">
       <section
         className={HERO_IMAGE_SECTION}
@@ -130,5 +139,6 @@ export default async function WomenPage() {
         </div>
       </section>
     </div>
+    </>
   );
 }
