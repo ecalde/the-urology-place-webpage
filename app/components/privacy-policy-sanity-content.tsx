@@ -5,64 +5,31 @@ import type {
   ArbitraryTypedObject,
   PortableTextBlock,
 } from "@portabletext/types";
+import {
+  buildPrivacyPolicyBodyItems,
+  formatPrivacyPolicyDisplayDate,
+  resolveLeadImageCaption,
+} from "@/app/lib/privacy-policy-dates";
 import { urlFor } from "@/lib/sanity";
 
 export type PrivacyPolicySanityData = {
   _id: string;
   _updatedAt: string;
   internalTitle: string | null;
+  policyEffectiveDate: string | null;
   leadImage: Parameters<typeof urlFor>[0] | null;
+  leadImageCaption: string | null;
+  /** @deprecated Legacy Portable Text that incorrectly stored the image caption. */
   effectiveDate: Array<PortableTextBlock | ArbitraryTypedObject> | null;
   body: Array<PortableTextBlock | ArbitraryTypedObject> | null;
 };
 
-/** Matches prior hardcoded line: "24 March 2026" */
-export function formatPrivacyPolicyLastUpdated(iso: string): string {
-  const d = new Date(iso);
-  return d.toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-}
-
-const effectiveDateCaptionComponents: PortableTextComponents = {
-  block: {
-    normal: ({ children }) => (
-      <p className="mt-3 font-normal leading-relaxed first:mt-0">{children}</p>
-    ),
-  },
-  marks: {
-    strong: ({ children }) => (
-      <span className="font-normal">{children}</span>
-    ),
-    em: ({ children }) => <em>{children}</em>,
-    link: ({ value, children }) => {
-      const href = value?.href ?? "#";
-      const external =
-        href.startsWith("http://") || href.startsWith("https://");
-      const className =
-        "font-normal text-blue-600 underline decoration-blue-600/35 underline-offset-2 hover:text-blue-700";
-      if (external) {
-        return (
-          <a
-            href={href}
-            className={className}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {children}
-          </a>
-        );
-      }
-      return (
-        <Link href={href} className={className}>
-          {children}
-        </Link>
-      );
-    },
-  },
-};
+/** Shared last-updated / effective-date display — re-export for callers. */
+export {
+  buildPrivacyPolicyBodyItems,
+  formatPrivacyPolicyDisplayDate,
+  formatPrivacyPolicyLastUpdated,
+} from "@/app/lib/privacy-policy-dates";
 
 const policyBodyComponents: PortableTextComponents = {
   block: {
@@ -179,11 +146,30 @@ const policyBodyComponents: PortableTextComponents = {
   },
 };
 
+function LastUpdatedLine({
+  updatedAt,
+  className,
+}: {
+  updatedAt: string;
+  className?: string;
+}) {
+  return (
+    <p className={className}>
+      Last Updated: {formatPrivacyPolicyDisplayDate(updatedAt)}
+    </p>
+  );
+}
+
 export function PrivacyPolicySanityContent({
   data,
 }: {
   data: PrivacyPolicySanityData;
 }) {
+  const lastUpdatedLabel = formatPrivacyPolicyDisplayDate(data._updatedAt);
+  const effectiveDateLabel = data.policyEffectiveDate
+    ? formatPrivacyPolicyDisplayDate(data.policyEffectiveDate)
+    : null;
+
   const leadUrl =
     data.leadImage != null
       ? urlFor(data.leadImage).width(1600).quality(90).url()
@@ -191,9 +177,13 @@ export function PrivacyPolicySanityContent({
   const leadAlt =
     (data.leadImage as { alt?: string } | null)?.alt?.trim() ?? "";
 
-  const hasEffective =
-    data.effectiveDate != null && data.effectiveDate.length > 0;
-  const hasBody = data.body != null && data.body.length > 0;
+  const caption = resolveLeadImageCaption({
+    leadImageCaption: data.leadImageCaption,
+    legacyEffectiveDateBlocks: data.effectiveDate,
+  });
+
+  const bodyItems = buildPrivacyPolicyBodyItems(data.body);
+  const hasBodyBlocks = bodyItems.some((item) => item.kind === "block");
 
   return (
     <div className="space-y-10">
@@ -202,15 +192,18 @@ export function PrivacyPolicySanityContent({
           Last updated
         </p>
         <p className="mt-2 text-xl font-semibold tracking-tight text-slate-900 md:text-2xl">
-          {formatPrivacyPolicyLastUpdated(data._updatedAt)}
+          {lastUpdatedLabel}
         </p>
-        {!leadUrl && hasEffective ? (
-          <div className="policy-effective-date mt-5 border-t border-slate-200/70 pt-5 text-sm font-normal leading-relaxed text-slate-600">
-            <PortableText
-              value={data.effectiveDate!}
-              components={effectiveDateCaptionComponents}
-            />
-          </div>
+        {effectiveDateLabel ? (
+          <p className="policy-effective-date mt-5 border-t border-slate-200/70 pt-5 text-sm font-normal leading-relaxed text-slate-600">
+            <span className="font-semibold text-slate-800">Effective Date:</span>{" "}
+            {effectiveDateLabel}
+          </p>
+        ) : null}
+        {!leadUrl && caption ? (
+          <p className="mt-5 border-t border-slate-200/70 pt-5 text-sm font-normal leading-relaxed text-slate-600">
+            {caption}
+          </p>
         ) : null}
       </div>
 
@@ -228,22 +221,38 @@ export function PrivacyPolicySanityContent({
               unoptimized
             />
           </div>
-          {hasEffective ? (
-            <figcaption className="policy-effective-date mt-4 text-center text-sm font-normal text-slate-600">
-              <PortableText
-                value={data.effectiveDate!}
-                components={effectiveDateCaptionComponents}
-              />
+          {caption ? (
+            <figcaption className="mt-4 text-center text-sm font-normal text-slate-600">
+              {caption}
             </figcaption>
           ) : null}
         </figure>
       ) : null}
 
-      {hasBody ? (
+      {hasBodyBlocks ? (
         <div className="prose-policy max-w-none border-t border-slate-200/80 pt-10">
-          <PortableText value={data.body!} components={policyBodyComponents} />
+          {bodyItems.map((item, index) =>
+            item.kind === "lastUpdated" ? (
+              <LastUpdatedLine
+                key={`last-updated-${index}`}
+                updatedAt={data._updatedAt}
+                className="mb-4 text-base font-medium leading-relaxed text-slate-600"
+              />
+            ) : (
+              <PortableText
+                key={item.key}
+                value={[item.block]}
+                components={policyBodyComponents}
+              />
+            ),
+          )}
         </div>
-      ) : null}
+      ) : (
+        <LastUpdatedLine
+          updatedAt={data._updatedAt}
+          className="text-base font-medium leading-relaxed text-slate-600"
+        />
+      )}
     </div>
   );
 }

@@ -24,7 +24,9 @@ export const privacyPolicyQuery = `
     _id,
     _updatedAt,
     internalTitle,
+    policyEffectiveDate,
     leadImage,
+    leadImageCaption,
     effectiveDate,
     body
   }

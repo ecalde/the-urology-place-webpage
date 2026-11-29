@@ -68,8 +68,8 @@ export default async function PrivacyPolicyHipaaPage() {
               <strong className="font-semibold text-slate-800">
                 Privacy Policy (HIPAA page)
               </strong>{" "}
-              document in Sanity Studio to show policy content, lead image, and
-              effective date on this page.
+              document in Sanity Studio to show policy content, lead image,
+              caption, and dates on this page.
             </p>
           )}
         </div>

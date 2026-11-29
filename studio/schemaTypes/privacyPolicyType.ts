@@ -14,11 +14,21 @@ export default defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'policyEffectiveDate',
+      title: 'Privacy policy effective date',
+      type: 'date',
+      description:
+        'Legal effective date of this privacy policy. Set manually; it does not change when the document is edited. Leave empty until confirmed.',
+      options: {
+        dateFormat: 'D MMMM YYYY',
+      },
+    }),
+    defineField({
       name: 'leadImage',
-      title: 'Lead image',
+      title: 'HIPAA consent form image',
       type: 'image',
       description:
-        'Large image below the page titles (e.g. HIPAA consent / communication screenshot).',
+        'Consent / communication form shown below the last-updated banner. Replace this image in Studio when ready; do not delete the asset from code.',
       options: {hotspot: true},
       fields: [
         defineField({
@@ -30,11 +40,23 @@ export default defineType({
       ],
     }),
     defineField({
+      name: 'leadImageCaption',
+      title: 'HIPAA consent form image caption',
+      type: 'string',
+      description:
+        'Caption shown under the HIPAA consent form image (for example, whether the form is a sample or the clinic’s form).',
+    }),
+    defineField({
       name: 'effectiveDate',
-      title: 'Effective date section',
+      title: 'Legacy caption field (deprecated)',
       type: 'array',
       description:
-        'Intro text for the Effective Date block. Use bold for “Effective Date:” if you want it to stand out.',
+        'Deprecated. Previously misused to store the image caption as Portable Text. After migration, caption lives in “HIPAA consent form image caption”; this field can be cleared and ignored.',
+      readOnly: true,
+      hidden: ({document}) => {
+        const blocks = document?.effectiveDate
+        return !Array.isArray(blocks) || blocks.length === 0
+      },
       of: [defineArrayMember({type: 'block'})],
     }),
     defineField({
@@ -42,7 +64,7 @@ export default defineType({
       title: 'Policy sections',
       type: 'array',
       description:
-        'Headings, paragraphs, bullet lists, and inline images for the rest of the policy.',
+        'Headings, paragraphs, bullet lists, and inline images for the rest of the policy. Do not hardcode “Last Updated” calendar dates here — the page renders those from the document’s last published update.',
       of: [
         defineArrayMember({type: 'block'}),
         defineArrayMember({
@@ -69,6 +91,16 @@ export default defineType({
     select: {
       title: 'internalTitle',
       media: 'leadImage',
+      effective: 'policyEffectiveDate',
+    },
+    prepare({title, media, effective}) {
+      return {
+        title: title || 'Privacy Policy',
+        subtitle: effective
+          ? `Effective ${effective}`
+          : 'Effective date not set',
+        media,
+      }
     },
   },
 })
