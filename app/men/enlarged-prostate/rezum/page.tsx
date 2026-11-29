@@ -6,7 +6,7 @@ const pageStructuredData = {
   path: "/men/enlarged-prostate/rezum",
   title: "Rezūm for Enlarged Prostate in San Antonio",
   description:
-    "Rezūm water vapor therapy for BPH at The Urology Place in San Antonio. Center of Excellence, in-office treatment, and lasting symptom relief with Dr. Naveen Kella.",
+    "Rezūm water vapor therapy for enlarged prostate (BPH) at The Urology Place in San Antonio. Center of Excellence and in-office care with Dr. Naveen Kella.",
 } as const;
 
 export const metadata = pageMetadata(pageStructuredData);

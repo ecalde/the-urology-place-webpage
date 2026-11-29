@@ -8,12 +8,19 @@
 
 // --- Typography (dark image hero — white/cream text) ---
 
-/** Shared title scale (matches Home h1). Pair with `text-white` or another color. */
+/** Shared scale for the primary hero line. Pair with `text-white` or another color. */
 export const HERO_TITLE_SIZE =
   "text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl";
 
-/** Main title on photo + dark overlay (matches Home h1). */
+/** Primary line on a photo with a dark overlay. */
 export const HERO_TITLE_ON_IMAGE = `${HERO_TITLE_SIZE} text-white`;
+
+/**
+ * Smaller visible heading above the primary hero line.
+ * Same weight, tracking, and white as the primary line.
+ */
+export const HERO_LEAD_ON_IMAGE =
+  "text-xl font-bold tracking-tight text-white md:text-2xl lg:text-3xl";
 
 /** BPH clinical trials hero — same scale, `text-sky-100` for contrast on this art. */
 export const HERO_TITLE_BPH_TRIALS = `${HERO_TITLE_SIZE} text-sky-100`;

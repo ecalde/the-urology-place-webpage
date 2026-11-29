@@ -71,7 +71,7 @@ export function KidneyStonesPageContent({
             Kidney care
           </p>
           <h1 className={`mt-4 ${HERO_TITLE_ON_IMAGE}`}>
-            Kidney Stone Treatment in San Antonio
+            Kidney Stone Treatment for {category} in San&nbsp;Antonio
           </h1>
           <p className={`mx-auto mt-8 max-w-2xl leading-relaxed ${HERO_SUBTITLE_ON_IMAGE}`}>
             Almost half of people who have had a kidney stone will experience a

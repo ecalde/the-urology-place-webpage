@@ -6,7 +6,7 @@ const pageStructuredData = {
   path: "/men/prostate-cancer/psa-transperineal-prostate-biopsy",
   title: "Transperineal Prostate Biopsy in San Antonio",
   description:
-    "PSA screening and transperineal prostate biopsy with Navigo at The Urology Place in San Antonio — MRI fusion targeting, office-based care, and experienced ultrasound support.",
+    "PSA screening and transperineal prostate biopsy with Navigo at The Urology Place in San Antonio, including MRI fusion targeting.",
 } as const;
 
 export const metadata = pageMetadata(pageStructuredData);

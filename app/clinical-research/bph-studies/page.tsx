@@ -13,7 +13,7 @@ const pageStructuredData = {
   path: "/clinical-research/bph-studies",
   title: "BPH Clinical Trials in San Antonio",
   description:
-    "Enlarged prostate (BPH) clinical trials in San Antonio, including a study comparing iTind and UroLift for urinary symptoms and research on pulsed field ablation.",
+    "Enlarged prostate (BPH) clinical trials in San Antonio, including a study comparing iTind and UroLift and research on pulsed field ablation.",
 } as const;
 
 export const metadata = pageMetadata(pageStructuredData);

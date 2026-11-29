@@ -4,9 +4,9 @@ import { pageMetadata } from "@/app/lib/site-metadata";
 
 const pageStructuredData = {
   path: "/men/enlarged-prostate/prostatic-artery-embolization",
-  title: "Prostate Artery Embolization (PAE) in San Antonio, TX",
+  title: "Prostate Artery Embolization in San Antonio",
   description:
-    "Prostate artery embolization (PAE) for enlarged prostate (BPH) at The Urology Place in San Antonio. Advanced, minimally invasive outpatient treatment without traditional surgery.",
+    "Prostate artery embolization (PAE) for enlarged prostate (BPH) at The Urology Place in San Antonio, without traditional surgery.",
 } as const;
 
 export const metadata = pageMetadata(pageStructuredData);

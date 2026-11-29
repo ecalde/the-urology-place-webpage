@@ -49,9 +49,14 @@ const WHEN_TO_SEE_DOCTOR = [
 type HematuriaPageContentProps = {
   /** When set, shows a hero CTA that scrolls to the embedded contact section with this id */
   contactSectionId?: string;
+  /** Visible H1. Men's and women's pages name their audience; the shared default stays generic. */
+  heading?: string;
 };
 
-export function HematuriaPageContent({ contactSectionId }: HematuriaPageContentProps) {
+export function HematuriaPageContent({
+  contactSectionId,
+  heading = "HEMATURIA",
+}: HematuriaPageContentProps) {
   return (
     <>
       {/* Hero window: fixed background per PROJECT_RULES.md */}
@@ -67,7 +72,7 @@ export function HematuriaPageContent({ contactSectionId }: HematuriaPageContentP
         <div className="absolute inset-0 bg-slate-900/45" aria-hidden />
         <div className="relative z-10 mx-auto w-full max-w-4xl text-center">
           <h1 className={HERO_TITLE_ON_IMAGE}>
-            HEMATURIA
+            {heading}
           </h1>
           <p className={`mx-auto mt-4 max-w-2xl ${HERO_SUBTITLE_ON_IMAGE}`}>
             Microscopic hematuria is found in up to 21% of adults during routine

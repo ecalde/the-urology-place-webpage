@@ -4,7 +4,7 @@ import { pageMetadata } from "@/app/lib/site-metadata";
 
 const pageStructuredData = {
   path: "/men/enlarged-prostate/laser-treatment/contact-us",
-  title: "Schedule Prostate Laser Treatment in San Antonio",
+  title: "Enlarged Prostate Laser Care in San Antonio",
   description:
     "Request a GreenLight or thulium laser prostate treatment appointment at The Urology Place in San Antonio.",
 } as const;

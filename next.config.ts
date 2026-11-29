@@ -35,6 +35,16 @@ const nextConfig: NextConfig = {
         destination: "/men/enlarged-prostate/prostatic-artery-embolization",
         permanent: true,
       },
+      {
+        source: "/urolift",
+        destination: "/men/enlarged-prostate/urolift",
+        permanent: true,
+      },
+      {
+        source: "/low-testosterone",
+        destination: "/men/low-testosterone",
+        permanent: true,
+      },
     ];
   },
   async headers() {

@@ -12,7 +12,7 @@ const HERO_BG =
 
 const pageStructuredData = {
   path: "/clinical-research/urinary-incontinence-studies",
-  title: "Urinary Incontinence Clinical Trials in San Antonio",
+  title: "Urinary Incontinence Trials in San Antonio",
   description:
     "Urge incontinence and bladder-control research at The Urology Place in San Antonio, including a study of the Revi ankle implant.",
 } as const;

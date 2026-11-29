@@ -15,7 +15,7 @@ const pageStructuredData = {
   path: "/women",
   title: "Women's Urology in San Antonio",
   description:
-    "Women's urologic and pelvic health care at The Urology Place in San Antonio, including hematuria, Emsella and Bulkamid for incontinence, hormone replacement therapy, and kidney stones.",
+    "Women's pelvic and urologic care at The Urology Place in San Antonio: hematuria, Emsella, Bulkamid, hormone therapy, and kidney stones.",
 } as const;
 
 export const metadata = pageMetadata(pageStructuredData);

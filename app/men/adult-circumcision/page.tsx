@@ -6,7 +6,7 @@ const pageStructuredData = {
   path: "/men/adult-circumcision",
   title: "Adult Circumcision in San Antonio",
   description:
-    "Board-certified urologists in San Antonio perform in-office adult circumcision with local anesthesia and nitrous oxide. Telemedicine for out-of-town patients. The Urology Place.",
+    "Board-certified urologists perform in-office adult circumcision in San Antonio, with local anesthesia, nitrous oxide, and telemedicine for out-of-town patients.",
 } as const;
 
 export const metadata = pageMetadata(pageStructuredData);

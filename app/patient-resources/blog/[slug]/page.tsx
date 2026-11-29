@@ -8,7 +8,13 @@ import type {
 } from "@portabletext/types";
 import { PageJsonLd } from "@/app/components/page-json-ld";
 import { BTN_PRIMARY } from "@/app/lib/button-styles";
-import { isClinicalPatientPhoto, pageMetadata, type ShareImage } from "@/app/lib/site-metadata";
+import {
+  DOCUMENT_TITLE_LIMIT,
+  isClinicalPatientPhoto,
+  pageMetadata,
+  renderedDocumentTitle,
+  type ShareImage,
+} from "@/app/lib/site-metadata";
 import { blogCategoryLabel, client, urlFor } from "@/lib/sanity";
 
 /** Fetches published post fields. Editors must Publish in Studio for changes to appear on the site; production static pages update on the next deploy unless revalidation is configured. */
@@ -136,22 +142,36 @@ function clampMetaDescription(text: string): string {
   return `${base}…`;
 }
 
+/**
+ * Article headlines that stay on the H1 and BlogPosting headline, with a
+ * shorter document title. An editor seoTitle replaces this map.
+ */
+const COMPACT_ARTICLE_TITLES: Record<string, string> = {
+  "Testosterone Replacement Shown to Benefit Young Male Cancer Survivors":
+    "Testosterone for Young Male Cancer Survivors",
+};
+
 /** Prefer an editor summary. Otherwise use the first substantial paragraph. */
 function blogListingCopy(input: {
   title: string;
   seoTitle?: string | null;
   metaDescription?: string | null;
 }): { title: string; description: string; absoluteTitle: boolean } {
-  const raw = (input.seoTitle?.trim() || input.title).trim();
+  const articleTitle = input.title.trim();
+  const explicitSeoTitle = input.seoTitle?.trim() ?? "";
+  const raw =
+    explicitSeoTitle || COMPACT_ARTICLE_TITLES[articleTitle] || articleTitle;
   const absoluteTitle = /the urology place/i.test(raw);
-  const title = absoluteTitle
-    ? raw
-    : /san antonio/i.test(raw)
-      ? raw
-      : `${raw} in San Antonio`;
+  let title = raw;
+  if (!absoluteTitle && !/san antonio/i.test(raw)) {
+    const withCity = `${raw} in San Antonio`;
+    if (renderedDocumentTitle(withCity).length <= DOCUMENT_TITLE_LIMIT) {
+      title = withCity;
+    }
+  }
   const description = input.metaDescription?.trim()
     ? summarizePostDescription(input.metaDescription)
-    : `${raw} — an article from The Urology Place in San Antonio.`;
+    : `${articleTitle} — an article from The Urology Place in San Antonio.`;
   return { title, description, absoluteTitle };
 }
 

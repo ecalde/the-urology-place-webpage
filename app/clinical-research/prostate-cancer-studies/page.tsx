@@ -9,7 +9,7 @@ import { pageMetadata } from "@/app/lib/site-metadata";
 
 const pageStructuredData = {
   path: "/clinical-research/prostate-cancer-studies",
-  title: "Prostate Cancer Clinical Trials in San Antonio",
+  title: "Prostate Cancer Trials in San Antonio",
   description:
     "Prostate cancer clinical trials in San Antonio, including TULSA-PRO, PSMA PET scans, PYLARIFY, and water vapor ablation. Ask which studies are enrolling.",
 } as const;

@@ -12,6 +12,7 @@ import { PageJsonLd } from "./components/page-json-ld";
 import { BTN_MAKE_APPOINTMENT_HERO, BTN_PRIMARY } from "./lib/button-styles";
 import {
   HERO_IMAGE_SECTION,
+  HERO_LEAD_ON_IMAGE,
   HERO_SUBTITLE_ON_IMAGE,
   HERO_TITLE_ON_IMAGE,
 } from "./lib/hero";
@@ -118,9 +119,12 @@ export default async function HomePage() {
 
         {/* Scrolling content (not part of background) */}
         <div className="relative z-10 mx-auto max-w-3xl text-center">
-          <h1 className={HERO_TITLE_ON_IMAGE}>
-            Experience Matters
+          <h1 className={HERO_LEAD_ON_IMAGE}>
+            Urology Care in San Antonio
           </h1>
+          <p className={`mt-3 ${HERO_TITLE_ON_IMAGE}`}>
+            Experience Matters
+          </p>
           <p className={`mt-4 ${HERO_SUBTITLE_ON_IMAGE}`}>
             Get the care you need from providers who are experts in their fields.
           </p>

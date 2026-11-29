@@ -6,7 +6,7 @@ const pageStructuredData = {
   path: "/men/prostate-cancer",
   title: "Prostate Cancer Treatment in San Antonio",
   description:
-    "Prostate cancer treatment at The Urology Place in San Antonio — robotic surgery, radiation perspectives, active surveillance, and second opinions with Dr. Naveen Kella.",
+    "Prostate cancer treatment with Dr. Naveen Kella in San Antonio: robotic surgery, radiation perspectives, active surveillance, and second opinions.",
 } as const;
 
 export const metadata = pageMetadata(pageStructuredData);

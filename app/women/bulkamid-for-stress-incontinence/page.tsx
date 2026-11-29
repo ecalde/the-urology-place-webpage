@@ -16,9 +16,9 @@ import { pageMetadata } from "@/app/lib/site-metadata";
 
 const pageStructuredData = {
   path: "/women/bulkamid-for-stress-incontinence",
-  title: "Bulkamid for Stress Incontinence in San Antonio",
+  title: "Bulkamid Stress Incontinence in San Antonio",
   description:
-    "Bulkamid is a one-time, 10–15 minute in-office procedure for stress urinary incontinence — no surgery, no mesh, no incisions. Now offered at The Urology Place in San Antonio.",
+    "Bulkamid is a one-time, 10–15 minute in-office procedure for stress urinary incontinence, with no mesh, at The Urology Place in San Antonio.",
 } as const;
 
 export const metadata = pageMetadata(pageStructuredData);

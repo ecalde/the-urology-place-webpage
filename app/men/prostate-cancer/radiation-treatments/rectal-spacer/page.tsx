@@ -16,7 +16,7 @@ const PROCESS_IMG = encodeURI("/images/brachytherapy/rectal spacer process.png")
 
 const pageStructuredData = {
   path: "/men/prostate-cancer/radiation-treatments/rectal-spacer",
-  title: "Rectal Spacer for Prostate Radiation in San Antonio",
+  title: "Prostate Rectal Spacer in San Antonio",
   description:
     "Rectal spacer information for prostate radiation treatment at The Urology Place in San Antonio.",
 } as const;

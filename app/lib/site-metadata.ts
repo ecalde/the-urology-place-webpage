@@ -6,6 +6,11 @@ export const SITE_URL = "https://theurologyplace.com";
 /** Root layout title template. Social titles use the same suffix. */
 export const TITLE_TEMPLATE = `%s | ${SITE_NAME}`;
 const TITLE_SUFFIX = ` | ${SITE_NAME}`;
+/**
+ * Frozen audit warning threshold for the rendered document title.
+ * Longer titles are reviewed individually. They are not automatic errors.
+ */
+export const DOCUMENT_TITLE_LIMIT = 65;
 export const DEFAULT_TITLE = "Urologist in San Antonio | The Urology Place";
 export const DEFAULT_DESCRIPTION =
   "Board-certified urologists in San Antonio for prostate cancer, enlarged prostate, kidney stones, sexual health, and women's urologic care at The Urology Place.";
@@ -100,6 +105,14 @@ export function clinicShareImage(image?: ShareImage | null): {
   };
 }
 
+/** Title string search engines see, including the clinic suffix when the template adds it. */
+export function renderedDocumentTitle(title: string, absoluteTitle = false): string {
+  const trimmedTitle = title.trim();
+  const alreadyBranded = trimmedTitle.toLowerCase().endsWith(TITLE_SUFFIX.toLowerCase());
+  if (absoluteTitle || alreadyBranded) return trimmedTitle;
+  return `${trimmedTitle}${TITLE_SUFFIX}`;
+}
+
 type PageMetadataInput = {
   path: string;
   title: string;
@@ -126,15 +139,8 @@ export function pageMetadata({
 }: PageMetadataInput): Metadata {
   const url = canonicalUrl(path);
   const trimmedTitle = title.trim();
-  const alreadyBranded = trimmedTitle
-    .toLowerCase()
-    .endsWith(TITLE_SUFFIX.toLowerCase());
-  const socialTitle = {
-    absolute:
-      absoluteTitle || alreadyBranded
-        ? trimmedTitle
-        : `${trimmedTitle}${TITLE_SUFFIX}`,
-  };
+  const documentTitle = renderedDocumentTitle(trimmedTitle, absoluteTitle);
+  const socialTitle = { absolute: documentTitle };
   const shareImage = clinicShareImage(image);
 
   const openGraph: Metadata["openGraph"] =
@@ -161,8 +167,7 @@ export function pageMetadata({
         };
 
   return {
-    title:
-      absoluteTitle || alreadyBranded ? { absolute: trimmedTitle } : trimmedTitle,
+    title: documentTitle === trimmedTitle ? { absolute: documentTitle } : trimmedTitle,
     description,
     alternates: { canonical: url },
     ...(robots ? { robots } : {}),

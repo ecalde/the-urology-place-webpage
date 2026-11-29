@@ -4,9 +4,9 @@ import { pageMetadata } from "@/app/lib/site-metadata";
 
 const pageStructuredData = {
   path: "/men/prostate-cancer/vanquish",
-  title: "Vanquish Water Vapor Therapy in San Antonio, TX",
+  title: "Vanquish Water Vapor in San Antonio",
   description:
-    "Vanquish Water Vapor Therapy at The Urology Place in San Antonio — minimally invasive prostate tissue ablation using water vapor. VAPOR-2 trial site; consultations and scheduling information.",
+    "Minimally invasive Vanquish water vapor therapy for prostate tissue ablation at The Urology Place in San Antonio, a VAPOR-2 trial site.",
 } as const;
 
 export const metadata = pageMetadata(pageStructuredData);

@@ -4,7 +4,7 @@ import { pageMetadata } from "@/app/lib/site-metadata";
 
 const pageStructuredData = {
   path: "/women/kidney-stones",
-  title: "Kidney Stone Treatment for Women in San Antonio",
+  title: "Women's Kidney Stone Treatment in San Antonio",
   description:
     "Kidney stone diagnosis and treatment for women at The Urology Place in San Antonio, including prevention and procedure options.",
 } as const;

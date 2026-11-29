@@ -6,7 +6,7 @@ const pageStructuredData = {
   path: "/men/enlarged-prostate/laser-treatment",
   title: "Laser Treatment for BPH in San Antonio",
   description:
-    "Greenlight and Thulium laser photoselective vaporization for BPH at The Urology Place in San Antonio. Symptom relief, safety, and how laser compares to TURP and other options.",
+    "Greenlight and Thulium laser photoselective vaporization for enlarged prostate (BPH) at The Urology Place in San Antonio, compared with TURP.",
 } as const;
 
 export const metadata = pageMetadata(pageStructuredData);

@@ -4,7 +4,7 @@ import { pageMetadata } from "@/app/lib/site-metadata";
 
 const pageStructuredData = {
   path: "/men/urinary-incontinence",
-  title: "Male Urinary Incontinence Treatment in San Antonio",
+  title: "Male Incontinence Treatment in San Antonio",
   description:
     "Male urinary incontinence treatment at The Urology Place in San Antonio, including evaluation and options to improve bladder control.",
 } as const;

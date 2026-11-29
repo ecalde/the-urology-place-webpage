@@ -6,7 +6,7 @@ const pageStructuredData = {
   path: "/men/enlarged-prostate/itind",
   title: "iTind for Enlarged Prostate in San Antonio",
   description:
-    "iTind reshapes the prostatic urethra to improve urine flow—no burning, cutting, or permanent implant. Outpatient procedure with Dr. Naveen Kella at The Urology Place in San Antonio.",
+    "iTind reshapes the prostatic urethra to improve urine flow, with no cutting, burning, or permanent implant. Outpatient care in San Antonio.",
 } as const;
 
 export const metadata = pageMetadata(pageStructuredData);

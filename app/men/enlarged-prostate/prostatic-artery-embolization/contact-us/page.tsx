@@ -4,7 +4,7 @@ import { pageMetadata } from "@/app/lib/site-metadata";
 
 const pageStructuredData = {
   path: "/men/enlarged-prostate/prostatic-artery-embolization/contact-us",
-  title: "Schedule Prostate Artery Embolization in San Antonio",
+  title: "Schedule PAE Treatment in San Antonio",
   description:
     "Request a prostatic artery embolization appointment for BPH at The Urology Place in San Antonio.",
 } as const;

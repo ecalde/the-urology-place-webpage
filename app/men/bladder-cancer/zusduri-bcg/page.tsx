@@ -16,7 +16,7 @@ const TEAM_IMG = encodeURI("/images/zusduri/zusduri group.png");
 
 const pageStructuredData = {
   path: "/men/bladder-cancer/zusduri-bcg",
-  title: "Zusduri & BCG Bladder Cancer Treatment in San Antonio",
+  title: "Zusduri & BCG for Bladder Cancer in San Antonio",
   description:
     "Advanced bladder cancer treatment options including Zusduri and BCG at The Urology Place in San Antonio.",
 } as const;

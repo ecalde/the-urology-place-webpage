@@ -21,7 +21,10 @@ export default function HematuriaMenPage() {
       description={pageStructuredData.description}
     />
     <main className="min-h-screen bg-white text-slate-900">
-      <HematuriaPageContent contactSectionId="men-hematuria-contact" />
+      <HematuriaPageContent
+        contactSectionId="men-hematuria-contact"
+        heading="HEMATURIA IN MEN"
+      />
       <section
         id="men-hematuria-contact"
         className="scroll-mt-28 border-t border-slate-200 bg-slate-50/50"

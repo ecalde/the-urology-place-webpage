@@ -6,7 +6,7 @@ const pageStructuredData = {
   path: "/men/enlarged-prostate/urolift",
   title: "UroLift for Enlarged Prostate in San Antonio",
   description:
-    "UroLift System for BPH at The Urology Place in San Antonio. Minimally invasive implants, preserved sexual function, and how UroLift compares to other treatment options.",
+    "UroLift for enlarged prostate (BPH) at The Urology Place in San Antonio. Minimally invasive implants, preserved sexual function, compared with other options.",
 } as const;
 
 export const metadata = pageMetadata(pageStructuredData);

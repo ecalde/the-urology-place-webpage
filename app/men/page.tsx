@@ -15,7 +15,7 @@ const pageStructuredData = {
   path: "/men",
   title: "Men's Urology in San Antonio",
   description:
-    "Men's urologic care at The Urology Place in San Antonio and Austin, including prostate cancer, enlarged prostate, sexual health, vasectomy, bladder cancer, and kidney stones.",
+    "Men's urologic care in San Antonio and Austin, including prostate cancer, enlarged prostate, sexual health, vasectomy, bladder cancer, and kidney stones.",
 } as const;
 
 export const metadata = pageMetadata(pageStructuredData);
