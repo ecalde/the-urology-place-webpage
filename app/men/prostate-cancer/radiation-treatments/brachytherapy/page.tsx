@@ -142,6 +142,33 @@ export default function BrachytherapyPage() {
                 className="rounded-none shadow-none ring-0"
               />
             </div>
+
+            <div className="mx-auto mt-14 max-w-4xl border-t border-slate-300/80 pt-14 md:mt-16 md:pt-16">
+              <h2 className="text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">
+                Watch: Brachytherapy vs. Other Prostate Cancer Treatments
+              </h2>
+              <div className="mt-5 space-y-5 text-[15px] leading-relaxed text-slate-800 md:text-base">
+                <p>
+                  In this 34-minute discussion, Dr. Naveen Kella sits down with a radiation
+                  oncologist to talk through where brachytherapy - prostate seed implants - fits
+                  among today&apos;s prostate cancer treatments, including surgery and external beam
+                  radiation.
+                </p>
+                <p>
+                  They cover who is a good candidate, side effects and quality of life, the
+                  ASCENDE-RT trial, rectal spacers, the difference between LDR and HDR
+                  brachytherapy, and what recovery really looks like. If you are weighing your
+                  options, this is a good place to start.
+                </p>
+              </div>
+              <div className="mt-8 overflow-hidden rounded-2xl shadow-md ring-1 ring-slate-200">
+                <YouTubeEmbed
+                  videoId="YiP8wDohEc0"
+                  title="Brachytherapy vs Other Prostate Cancer Treatments"
+                  className="rounded-none shadow-none ring-0"
+                />
+              </div>
+            </div>
           </div>
         </section>
 
