@@ -1,0 +1,314 @@
+{
+  "lighthouse": "12.8.2",
+  "throttling": "simulate",
+  "deployment": "dpl_4De8awbPmQmrbYGSy7Eh13GjCMdm",
+  "commit": "e3df3db8788d2ca9e248eb7fe138e0a92b682bd0",
+  "pages": {
+    "clinical-desktop": [
+      {
+        "file": "clinical-desktop-1.json",
+        "fetchTime": "2026-11-30T04:09:43.801Z",
+        "finalUrl": "https://theurologyplace.com/clinical-research",
+        "formFactor": "desktop",
+        "performance": 100,
+        "accessibility": 100,
+        "lcp_ms": 638.9750000000001,
+        "tbt_ms": 0,
+        "cls": 0,
+        "image_transfer_bytes": 148648,
+        "total_transfer_bytes": 951790
+      }
+    ],
+    "clinical-mobile": [
+      {
+        "file": "clinical-mobile-1.json",
+        "fetchTime": "2026-11-30T04:08:57.065Z",
+        "finalUrl": "https://theurologyplace.com/clinical-research",
+        "formFactor": "mobile",
+        "performance": 96,
+        "accessibility": 100,
+        "lcp_ms": 2616.5304999999994,
+        "tbt_ms": 87,
+        "cls": 0,
+        "image_transfer_bytes": 194572,
+        "total_transfer_bytes": 981622
+      },
+      {
+        "file": "clinical-mobile-2.json",
+        "fetchTime": "2026-11-30T04:09:12.293Z",
+        "finalUrl": "https://theurologyplace.com/clinical-research",
+        "formFactor": "mobile",
+        "performance": 96,
+        "accessibility": 100,
+        "lcp_ms": 2678.776,
+        "tbt_ms": 70,
+        "cls": 0,
+        "image_transfer_bytes": 194467,
+        "total_transfer_bytes": 981441
+      },
+      {
+        "file": "clinical-mobile-3.json",
+        "fetchTime": "2026-11-30T04:09:28.173Z",
+        "finalUrl": "https://theurologyplace.com/clinical-research",
+        "formFactor": "mobile",
+        "performance": 97,
+        "accessibility": 100,
+        "lcp_ms": 2628.7870000000003,
+        "tbt_ms": 16,
+        "cls": 0,
+        "image_transfer_bytes": 194475,
+        "total_transfer_bytes": 981632
+      }
+    ],
+    "home-desktop": [
+      {
+        "file": "home-desktop-1.json",
+        "fetchTime": "2026-11-30T04:06:06.562Z",
+        "finalUrl": "https://theurologyplace.com/",
+        "formFactor": "desktop",
+        "performance": 100,
+        "accessibility": 100,
+        "lcp_ms": 571.162,
+        "tbt_ms": 0,
+        "cls": 0,
+        "image_transfer_bytes": 260828,
+        "total_transfer_bytes": 604068
+      },
+      {
+        "file": "home-desktop-2.json",
+        "fetchTime": "2026-11-30T04:06:22.395Z",
+        "finalUrl": "https://theurologyplace.com/",
+        "formFactor": "desktop",
+        "performance": 100,
+        "accessibility": 100,
+        "lcp_ms": 579.969,
+        "tbt_ms": 0,
+        "cls": 0,
+        "image_transfer_bytes": 260843,
+        "total_transfer_bytes": 604301
+      },
+      {
+        "file": "home-desktop-3.json",
+        "fetchTime": "2026-11-30T04:06:38.129Z",
+        "finalUrl": "https://theurologyplace.com/",
+        "formFactor": "desktop",
+        "performance": 100,
+        "accessibility": 100,
+        "lcp_ms": 563.818,
+        "tbt_ms": 0,
+        "cls": 0,
+        "image_transfer_bytes": 260859,
+        "total_transfer_bytes": 604159
+      }
+    ],
+    "home-mobile": [
+      {
+        "file": "home-mobile-1.json",
+        "fetchTime": "2026-11-30T04:05:19.948Z",
+        "finalUrl": "https://theurologyplace.com/",
+        "formFactor": "mobile",
+        "performance": 97,
+        "accessibility": 100,
+        "lcp_ms": 2595.7200000000003,
+        "tbt_ms": 10.5,
+        "cls": 0,
+        "image_transfer_bytes": 386064,
+        "total_transfer_bytes": 729333
+      },
+      {
+        "file": "home-mobile-2.json",
+        "fetchTime": "2026-11-30T04:05:35.413Z",
+        "finalUrl": "https://theurologyplace.com/",
+        "formFactor": "mobile",
+        "performance": 97,
+        "accessibility": 100,
+        "lcp_ms": 2597.262,
+        "tbt_ms": 17.000000000000114,
+        "cls": 0,
+        "image_transfer_bytes": 386020,
+        "total_transfer_bytes": 729413
+      },
+      {
+        "file": "home-mobile-3.json",
+        "fetchTime": "2026-11-30T04:05:50.898Z",
+        "finalUrl": "https://theurologyplace.com/",
+        "formFactor": "mobile",
+        "performance": 96,
+        "accessibility": 100,
+        "lcp_ms": 2754.523,
+        "tbt_ms": 12,
+        "cls": 0,
+        "image_transfer_bytes": 385962,
+        "total_transfer_bytes": 729252
+      }
+    ],
+    "men-desktop": [
+      {
+        "file": "men-desktop-1.json",
+        "fetchTime": "2026-11-30T04:07:40.515Z",
+        "finalUrl": "https://theurologyplace.com/men",
+        "formFactor": "desktop",
+        "performance": 99,
+        "accessibility": 100,
+        "lcp_ms": 960.5094999999998,
+        "tbt_ms": 0,
+        "cls": 0,
+        "image_transfer_bytes": 318640,
+        "total_transfer_bytes": 1147599
+      }
+    ],
+    "men-mobile": [
+      {
+        "file": "men-mobile-1.json",
+        "fetchTime": "2026-11-30T04:06:53.756Z",
+        "finalUrl": "https://theurologyplace.com/men",
+        "formFactor": "mobile",
+        "performance": 96,
+        "accessibility": 100,
+        "lcp_ms": 2743.999,
+        "tbt_ms": 7,
+        "cls": 0,
+        "image_transfer_bytes": 347071,
+        "total_transfer_bytes": 689062
+      },
+      {
+        "file": "men-mobile-2.json",
+        "fetchTime": "2026-11-30T04:07:09.069Z",
+        "finalUrl": "https://theurologyplace.com/men",
+        "formFactor": "mobile",
+        "performance": 97,
+        "accessibility": 100,
+        "lcp_ms": 2664.999,
+        "tbt_ms": 43,
+        "cls": 0,
+        "image_transfer_bytes": 347077,
+        "total_transfer_bytes": 689177
+      },
+      {
+        "file": "men-mobile-3.json",
+        "fetchTime": "2026-11-30T04:07:24.720Z",
+        "finalUrl": "https://theurologyplace.com/men",
+        "formFactor": "mobile",
+        "performance": 98,
+        "accessibility": 100,
+        "lcp_ms": 2445.627,
+        "tbt_ms": 58,
+        "cls": 0,
+        "image_transfer_bytes": 347070,
+        "total_transfer_bytes": 689014
+      }
+    ],
+    "resources-desktop": [
+      {
+        "file": "resources-desktop-1.json",
+        "fetchTime": "2026-11-30T04:10:44.457Z",
+        "finalUrl": "https://theurologyplace.com/patient-resources",
+        "formFactor": "desktop",
+        "performance": 99,
+        "accessibility": 100,
+        "lcp_ms": 897.1150000000001,
+        "tbt_ms": 0,
+        "cls": 0,
+        "image_transfer_bytes": 247088,
+        "total_transfer_bytes": 1034462
+      }
+    ],
+    "resources-mobile": [
+      {
+        "file": "resources-mobile-1.json",
+        "fetchTime": "2026-11-30T04:09:59.021Z",
+        "finalUrl": "https://theurologyplace.com/patient-resources",
+        "formFactor": "mobile",
+        "performance": 92,
+        "accessibility": 100,
+        "lcp_ms": 3345.698,
+        "tbt_ms": 32.999999999999886,
+        "cls": 0,
+        "image_transfer_bytes": 261469,
+        "total_transfer_bytes": 588579
+      },
+      {
+        "file": "resources-mobile-2.json",
+        "fetchTime": "2026-11-30T04:10:14.050Z",
+        "finalUrl": "https://theurologyplace.com/patient-resources",
+        "formFactor": "mobile",
+        "performance": 96,
+        "accessibility": 100,
+        "lcp_ms": 2603.7635,
+        "tbt_ms": 78,
+        "cls": 0,
+        "image_transfer_bytes": 261520,
+        "total_transfer_bytes": 588649
+      },
+      {
+        "file": "resources-mobile-3.json",
+        "fetchTime": "2026-11-30T04:10:29.227Z",
+        "finalUrl": "https://theurologyplace.com/patient-resources",
+        "formFactor": "mobile",
+        "performance": 97,
+        "accessibility": 100,
+        "lcp_ms": 2454.9135,
+        "tbt_ms": 87.00000000000011,
+        "cls": 0,
+        "image_transfer_bytes": 261578,
+        "total_transfer_bytes": 588715
+      }
+    ],
+    "women-desktop": [
+      {
+        "file": "women-desktop-1.json",
+        "fetchTime": "2026-11-30T04:08:42.183Z",
+        "finalUrl": "https://theurologyplace.com/women",
+        "formFactor": "desktop",
+        "performance": 100,
+        "accessibility": 100,
+        "lcp_ms": 658.1430000000001,
+        "tbt_ms": 0,
+        "cls": 0,
+        "image_transfer_bytes": 255863,
+        "total_transfer_bytes": 1077289
+      }
+    ],
+    "women-mobile": [
+      {
+        "file": "women-mobile-1.json",
+        "fetchTime": "2026-11-30T04:07:56.921Z",
+        "finalUrl": "https://theurologyplace.com/women",
+        "formFactor": "mobile",
+        "performance": 96,
+        "accessibility": 100,
+        "lcp_ms": 2709.7429999999995,
+        "tbt_ms": 67.5,
+        "cls": 0,
+        "image_transfer_bytes": 310111,
+        "total_transfer_bytes": 1093703
+      },
+      {
+        "file": "women-mobile-2.json",
+        "fetchTime": "2026-11-30T04:08:12.959Z",
+        "finalUrl": "https://theurologyplace.com/women",
+        "formFactor": "mobile",
+        "performance": 96,
+        "accessibility": 100,
+        "lcp_ms": 2710.8245,
+        "tbt_ms": 15,
+        "cls": 0,
+        "image_transfer_bytes": 310108,
+        "total_transfer_bytes": 1093599
+      },
+      {
+        "file": "women-mobile-3.json",
+        "fetchTime": "2026-11-30T04:08:27.518Z",
+        "finalUrl": "https://theurologyplace.com/women",
+        "formFactor": "mobile",
+        "performance": 97,
+        "accessibility": 100,
+        "lcp_ms": 2605.8455,
+        "tbt_ms": 13,
+        "cls": 0,
+        "image_transfer_bytes": 310184,
+        "total_transfer_bytes": 1093960
+      }
+    ]
+  }
+}
