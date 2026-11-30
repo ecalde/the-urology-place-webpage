@@ -1,5 +1,7 @@
-import { HERO_SUBTITLE_ON_LIGHT, HERO_TITLE_ON_LIGHT } from "@/app/lib/hero";
+import { CategoryOverview } from "@/app/components/category-overview";
 import { PageJsonLd } from "@/app/components/page-json-ld";
+import { categoryOverviewCards } from "@/app/lib/category-cards";
+import { heroCoverStyle } from "@/app/lib/hero-covers";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
 const pageStructuredData = {
@@ -14,23 +16,19 @@ export const metadata = pageMetadata(pageStructuredData);
 export default function PatientResourcesPage() {
   return (
     <>
-    <PageJsonLd
-      path={pageStructuredData.path}
-      title={pageStructuredData.title}
-      description={pageStructuredData.description}
-    />
-    <main className="min-h-screen bg-white text-slate-900">
-      <section className="mx-auto max-w-6xl px-6 py-24">
-        <h1 className={HERO_TITLE_ON_LIGHT}>
-          Patient Resources
-        </h1>
-        <p className={`mt-6 max-w-2xl ${HERO_SUBTITLE_ON_LIGHT}`}>
-          Placeholder overview for patient resources, including contact
-          information, forms, portal access, and more.
-        </p>
-      </section>
-    </main>
+      <PageJsonLd
+        path={pageStructuredData.path}
+        title={pageStructuredData.title}
+        description={pageStructuredData.description}
+      />
+      <CategoryOverview
+        heroStyle={heroCoverStyle.building}
+        title="Patient Resources"
+        subtitle="Contact, insurance, the patient portal, referrals, and policies."
+        sectionTitle="Resources"
+        intro="Find contact information, insurance, the patient portal, referrals, policies, and help planning a visit from out of town."
+        cards={categoryOverviewCards("/patient-resources")}
+      />
     </>
   );
 }
-

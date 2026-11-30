@@ -1,5 +1,7 @@
-import { HERO_SUBTITLE_ON_LIGHT, HERO_TITLE_ON_LIGHT } from "@/app/lib/hero";
+import { CategoryOverview } from "@/app/components/category-overview";
 import { PageJsonLd } from "@/app/components/page-json-ld";
+import { categoryOverviewCards } from "@/app/lib/category-cards";
+import { heroCoverStyle } from "@/app/lib/hero-covers";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
 const pageStructuredData = {
@@ -14,23 +16,19 @@ export const metadata = pageMetadata(pageStructuredData);
 export default function ClinicalResearchPage() {
   return (
     <>
-    <PageJsonLd
-      path={pageStructuredData.path}
-      title={pageStructuredData.title}
-      description={pageStructuredData.description}
-    />
-    <main className="min-h-screen bg-white text-slate-900">
-      <section className="mx-auto max-w-6xl px-6 py-24">
-        <h1 className={HERO_TITLE_ON_LIGHT}>
-          Clinical Research
-        </h1>
-        <p className={`mt-6 max-w-2xl ${HERO_SUBTITLE_ON_LIGHT}`}>
-          Placeholder overview for clinical research opportunities and ongoing
-          studies available through the clinic.
-        </p>
-      </section>
-    </main>
+      <PageJsonLd
+        path={pageStructuredData.path}
+        title={pageStructuredData.title}
+        description={pageStructuredData.description}
+      />
+      <CategoryOverview
+        heroStyle={heroCoverStyle.building}
+        title="Clinical Research"
+        subtitle="Studies in prostate cancer, enlarged prostate, bladder cancer, urinary incontinence, and high blood pressure."
+        sectionTitle="Study areas"
+        intro="Clinical research at The Urology Place includes studies in prostate cancer, BPH, bladder cancer, high blood pressure, and urinary incontinence. Choose a topic to see what is listed and how to ask about enrollment."
+        cards={categoryOverviewCards("/clinical-research")}
+      />
     </>
   );
 }
-

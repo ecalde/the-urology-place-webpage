@@ -190,11 +190,13 @@ test("TULSA appointment page stays and the out-of-town control is a link", () =>
     tulsa,
     /<Link\s+href="\/patient-resources\/out-of-town-patients"[\s\S]*?>\s*Learn More Here\s*<\/Link>/,
   );
-  assert.equal(tulsa.includes('aria-hidden'), true);
+  assert.equal(tulsa.includes("aria-hidden"), true);
   const control = tulsa.slice(tulsa.indexOf('href="/patient-resources/out-of-town-patients"'));
   assert.equal(control.slice(0, 500).includes("aria-hidden"), false);
   assert.equal(control.slice(0, 500).includes("cursor-default"), false);
+  assert.match(control.slice(0, 500), /focus:ring-2/);
   assert.match(tulsa, /href="\/men\/prostate-cancer\/tulsa-for-prostate\/contact-us"/);
+  assert.equal(existsSync(path.join(root, "app/men/prostate-cancer/tulsa-for-prostate/contact-us/page.tsx")), true);
 });
 
 test("generated inventory lists the nine URLs as redirects and not as pages", () => {

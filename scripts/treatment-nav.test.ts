@@ -153,9 +153,9 @@ test("the nav query is a small cached public projection", () => {
   assert.match(read("app/lib/treatment-page-metadata.ts"), /pageMetadata\(/);
   assert.doesNotMatch(read("app/components/contact-form-template.tsx"), /treatment-nav/);
   assert.doesNotMatch(read("app/api/contact/route.ts"), /treatment-nav/);
-  assert.match(read("app/men/page.tsx"), /href: "\/men\/vasectomy"/);
+  assert.match(read("app/men/page.tsx"), /categoryOverviewCards\("\/men"\)/);
   assert.match(read("app/men/page.tsx"), /treatmentServiceCards\(\s*"men"/);
-  assert.match(read("app/women/page.tsx"), /href: "\/women\/bulkamid-for-stress-incontinence"/);
+  assert.match(read("app/women/page.tsx"), /categoryOverviewCards\("\/women"\)/);
   assert.match(read("app/women/page.tsx"), /treatmentServiceCards\(\s*"women"/);
   assert.doesNotMatch(read("app/men/[...slug]/page.tsx"), /force-dynamic/);
   assert.doesNotMatch(read("app/women/[...slug]/page.tsx"), /force-dynamic/);

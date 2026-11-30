@@ -10,10 +10,17 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { Navbar } from "../app/components/navbar";
 
 const CATEGORY_LINKS = [
-  ["/men", "All men's services"],
-  ["/women", "All women's services"],
-  ["/clinical-research", "Research overview"],
-  ["/patient-resources", "Resources overview"],
+  ["/men", "Men", "men", "Men"],
+  ["/women", "Women", "women", "Women"],
+  ["/clinical-research", "Clinical Research", "clinical-research", "Clinical-Research"],
+  ["/patient-resources", "Patient Resources", "patient-resources", "Patient-Resources"],
+] as const;
+
+const REMOVED_OVERVIEW_LABELS = [
+  "All men's services",
+  "All women's services",
+  "Research overview",
+  "Resources overview",
 ] as const;
 
 const NESTED_TREATMENTS = [
@@ -59,21 +66,43 @@ function concealedAt(html: string, index: number): boolean {
   return stack.some((tag) => tag.concealed);
 }
 
-test("category and nested treatment links are in the initial navbar HTML", () => {
-  const html = renderToStaticMarkup(React.createElement(Navbar, {}));
+function buttonAfterCategoryLink(html: string, href: string, label: string): string[] {
+  const needle = `href="${href}"`;
+  const buttons: string[] = [];
+  let index = html.indexOf(needle);
+  while (index >= 0) {
+    const openEnd = html.indexOf(">", index);
+    const close = html.indexOf("</a>", openEnd);
+    assert.equal(html.slice(openEnd + 1, close), label, href);
+    assert.ok(html.startsWith("</a><button", close), `${label} link is not followed by its menu button`);
+    const buttonEnd = html.indexOf("</button>", close);
+    buttons.push(html.slice(close + "</a>".length, buttonEnd));
+    index = html.indexOf(needle, close);
+  }
+  return buttons;
+}
 
+test("category names are crawlable links and menu arrows are separate buttons", () => {
+  const html = renderToStaticMarkup(React.createElement(Navbar, {}));
   const text = html.replace(/&#x27;/g, "'");
 
-  for (const [href, label] of CATEGORY_LINKS) {
-    const needle = `href="${href}"`;
-    assert.ok(html.includes(needle), href);
-    assert.ok(text.includes(label), label);
-    let index = html.indexOf(needle);
-    assert.ok(index >= 0);
-    while (index >= 0) {
-      assert.equal(concealedAt(html, index), true, `${href} at ${index} is exposed while closed`);
-      index = html.indexOf(needle, index + needle.length);
-    }
+  for (const label of REMOVED_OVERVIEW_LABELS) {
+    assert.equal(text.includes(label), false, label);
+  }
+
+  for (const [href, label, desktopSlug, mobileSlug] of CATEGORY_LINKS) {
+    const buttons = buttonAfterCategoryLink(html, href, label);
+    assert.equal(buttons.length, 2, `${label} should have a desktop link and a mobile link`);
+    assert.match(buttons[0], new RegExp(`aria-controls="desktop-nav-panel-${desktopSlug}"`));
+    assert.match(buttons[0], /aria-expanded="false"/);
+    assert.match(buttons[0], /aria-haspopup="true"/);
+    assert.match(buttons[0], new RegExp(`aria-label="${label} menu"`));
+    assert.match(buttons[0], /type="button"/);
+    assert.match(buttons[1], new RegExp(`aria-controls="mobile-nav-${mobileSlug}"`));
+    assert.match(buttons[1], /aria-expanded="false"/);
+    assert.match(buttons[1], new RegExp(`aria-label="${label} menu"`));
+    assert.match(buttons[1], /type="button"/);
+    assert.doesNotMatch(buttons[0] + buttons[1], /<a\b/);
   }
 
   for (const href of NESTED_TREATMENTS) {
@@ -86,11 +115,9 @@ test("category and nested treatment links are in the initial navbar HTML", () =>
     }
   }
 
-  assert.match(html, /<button[^>]*aria-haspopup="true"[^>]*>[\s\S]*?Men/);
-  assert.match(html, /<button[^>]*aria-expanded="false"[^>]*>[\s\S]*?Men/);
-  assert.match(html, /<button[^>]*aria-expanded="false"[^>]*>[\s\S]*?Women/);
-  assert.match(html, /<button[^>]*aria-expanded="false"[^>]*>[\s\S]*?Clinical Research/);
-  assert.match(html, /<button[^>]*aria-expanded="false"[^>]*>[\s\S]*?Patient Resources/);
   assert.match(html, /<aside[^>]*inert=""/);
+  assert.doesNotMatch(html, /href="#"/);
   assert.doesNotMatch(html, /href="[^"]*vercel\.app/);
+  assert.doesNotMatch(html, /<a\b[^>]*>\s*<button/);
+  assert.doesNotMatch(html, /<button\b[^>]*>\s*<a\b/);
 });

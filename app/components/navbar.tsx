@@ -40,7 +40,6 @@ function renderNavLabel(label: string, badgeLabel?: string) {
   );
 }
 
-/** Visible menu label for a category landing page. Null for every other href. */
 function navSlug(label: string): string {
   return label
     .toLowerCase()
@@ -54,23 +53,6 @@ function linksOwnedBy(panel: HTMLElement): HTMLAnchorElement[] {
       anchor instanceof HTMLAnchorElement && anchor.closest("[data-nav-panel]") === panel,
   );
 }
-
-function categoryOverviewLabel(href: string): string | null {
-  switch (href) {
-    case "/men":
-      return "All men's services";
-    case "/women":
-      return "All women's services";
-    case "/clinical-research":
-      return "Research overview";
-    case "/patient-resources":
-      return "Resources overview";
-    default:
-      return null;
-  }
-}
-
-
 
 function prioritizeNewChildren(items: readonly NavNode[]): NavNode[] {
   const withNew = items.filter((i) => Boolean(i.badgeLabel));
@@ -150,6 +132,27 @@ export function Navbar({
     if (restoreFocus) {
       document.getElementById(`desktop-nav-trigger-${navSlug(label)}`)?.focus();
     }
+  };
+
+  const toggleDesktopMenu = (label: string) => {
+    setOpenDesktopMenu((current) => (current === label ? null : label));
+    setActiveDesktopFlyout((current) => (current?.parentLabel === label ? null : current));
+    setActiveDesktopNestedFlyout((current) =>
+      current?.parentLabel === label ? null : current,
+    );
+  };
+
+  const openDesktopMenuAndFocus = (label: string) => {
+    const panelId = `desktop-nav-panel-${navSlug(label)}`;
+    flushSync(() => {
+      setOpenDesktopMenu(label);
+      setActiveDesktopFlyout((current) => (current?.parentLabel === label ? null : current));
+      setActiveDesktopNestedFlyout((current) =>
+        current?.parentLabel === label ? null : current,
+      );
+    });
+    const panel = document.getElementById(panelId);
+    if (panel) linksOwnedBy(panel)[0]?.focus();
   };
 
   const onDesktopPanelKeyDown = (event: KeyboardEvent<HTMLDivElement>, label: string) => {
@@ -258,7 +261,7 @@ export function Navbar({
         </div>
 
         {/* Desktop Nav */}
-        <nav className="hidden h-10 flex-nowrap items-center gap-3 text-sm font-medium text-slate-700 lg:ml-6 lg:mr-6 lg:flex xl:gap-4">
+        <nav className="hidden h-10 flex-nowrap items-center gap-2 text-sm font-medium text-slate-700 lg:ml-6 lg:mr-6 lg:flex xl:gap-3">
           {navItems.map((item) =>
             item.children ? (
               <div
@@ -289,50 +292,54 @@ export function Navbar({
                   );
                 }}
               >
-                <button
-                  type="button"
-                  id={`desktop-nav-trigger-${navSlug(item.label)}`}
-                  aria-haspopup="true"
-                  aria-expanded={openDesktopMenu === item.label}
-                  aria-controls={`desktop-nav-panel-${navSlug(item.label)}`}
-                  className={`flex h-10 items-center gap-1 whitespace-nowrap border-b-2 pb-0 pt-0.5 transition ${
+                <div
+                  className={`flex h-10 items-center border-b-2 pb-0 pt-0.5 transition ${
                     isActive(item.href)
                       ? "border-blue-600 text-slate-900"
                       : "border-transparent text-slate-700 hover:border-slate-300 hover:text-slate-900"
                   }`}
-                  onClick={() => {
-                    setOpenDesktopMenu((current) => (current === item.label ? null : item.label));
-                    setActiveDesktopFlyout((current) =>
-                      current?.parentLabel === item.label ? null : current,
-                    );
-                    setActiveDesktopNestedFlyout((current) =>
-                      current?.parentLabel === item.label ? null : current,
-                    );
-                  }}
-                  onKeyDown={(event) => {
-                    if (event.key !== "ArrowDown" && event.key !== "Escape") return;
-                    event.preventDefault();
-                    if (event.key === "Escape") {
-                      closeDesktopMenu(item.label, false);
-                      return;
-                    }
-                    const panelId = `desktop-nav-panel-${navSlug(item.label)}`;
-                    flushSync(() => {
-                      setOpenDesktopMenu(item.label);
-                      setActiveDesktopFlyout((current) =>
-                        current?.parentLabel === item.label ? null : current,
-                      );
-                      setActiveDesktopNestedFlyout((current) =>
-                        current?.parentLabel === item.label ? null : current,
-                      );
-                    });
-                    const panel = document.getElementById(panelId);
-                    if (panel) linksOwnedBy(panel)[0]?.focus();
-                  }}
                 >
-                  <span>{item.label}</span>
-                  <span className="text-xs text-slate-500">▾</span>
-                </button>
+                  <Link
+                    href={item.href || "#"}
+                    className="flex h-10 items-center whitespace-nowrap rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                    onKeyDown={(event) => {
+                      if (event.key !== "ArrowDown" && event.key !== "Escape") return;
+                      event.preventDefault();
+                      if (event.key === "Escape") {
+                        closeDesktopMenu(item.label, false);
+                        return;
+                      }
+                      openDesktopMenuAndFocus(item.label);
+                    }}
+                  >
+                    {item.label}
+                  </Link>
+                  <button
+                    type="button"
+                    id={`desktop-nav-trigger-${navSlug(item.label)}`}
+                    aria-haspopup="true"
+                    aria-expanded={openDesktopMenu === item.label}
+                    aria-controls={`desktop-nav-panel-${navSlug(item.label)}`}
+                    aria-label={`${item.label} menu`}
+                    className="inline-flex h-10 w-6 shrink-0 items-center justify-center rounded-sm text-xs text-slate-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      toggleDesktopMenu(item.label);
+                    }}
+                    onKeyDown={(event) => {
+                      if (event.key !== "ArrowDown" && event.key !== "Escape") return;
+                      event.preventDefault();
+                      if (event.key === "Escape") {
+                        closeDesktopMenu(item.label, false);
+                        return;
+                      }
+                      openDesktopMenuAndFocus(item.label);
+                    }}
+                  >
+                    <span aria-hidden>▾</span>
+                  </button>
+                </div>
                 <div
                   id={`desktop-nav-panel-${navSlug(item.label)}`}
                   data-nav-panel="category"
@@ -342,20 +349,6 @@ export function Navbar({
                   onKeyDown={(event) => onDesktopPanelKeyDown(event, item.label)}
                 >
                   <div className="w-72 py-2">
-                    {item.href && categoryOverviewLabel(item.href) ? (
-                      <div className="border-b border-slate-100 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-slate-900">
-                        <Link
-                          href={item.href}
-                          className="block"
-                          onFocus={() => {
-                            setActiveDesktopFlyout(null);
-                            setActiveDesktopNestedFlyout(null);
-                          }}
-                        >
-                          {categoryOverviewLabel(item.href)}
-                        </Link>
-                      </div>
-                    ) : null}
                     {item.children.map((child) => {
                       const hasFlyout = Boolean(child.children?.length);
                       const isFlyoutActive =
@@ -619,28 +612,37 @@ export function Navbar({
                 <li key={item.label} className="border-b border-slate-100 pb-2 last:border-b-0">
                   {item.children ? (
                     <div>
-                      <button
-                        type="button"
-                        onClick={() => toggleMobileSection(item.label)}
-                        className={`flex w-full items-center justify-between gap-2 py-2 text-left text-sm font-medium ${
-                          isActive(item.href) ? "text-blue-700" : "text-slate-800"
-                        }`}
-                        aria-expanded={expandedMobileSection === item.label}
-                        aria-controls={`mobile-nav-${item.label.replace(/\s+/g, "-")}`}
-                        id={`mobile-nav-trigger-${item.label.replace(/\s+/g, "-")}`}
-                      >
-                        <span>{item.label}</span>
-                        <span
-                          className={`ml-1 shrink-0 transition-transform duration-200 ease-out ${
-                            expandedMobileSection === item.label ? "rotate-180" : ""
+                      <div className="flex items-center gap-2">
+                        <Link
+                          href={item.href || "#"}
+                          onClick={() => setMobileOpen(false)}
+                          className={`flex min-h-11 min-w-0 flex-1 items-center rounded-sm py-2 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                            isActive(item.href) ? "text-blue-700" : "text-slate-800"
                           }`}
-                          aria-hidden
                         >
-                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-slate-600">
-                            <path d="M6 9l6 6 6-6" />
-                          </svg>
-                        </span>
-                      </button>
+                          {item.label}
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => toggleMobileSection(item.label)}
+                          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-600 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                          aria-expanded={expandedMobileSection === item.label}
+                          aria-controls={`mobile-nav-${item.label.replace(/\s+/g, "-")}`}
+                          id={`mobile-nav-trigger-${item.label.replace(/\s+/g, "-")}`}
+                          aria-label={`${item.label} menu`}
+                        >
+                          <span
+                            className={`transition-transform duration-200 ease-out ${
+                              expandedMobileSection === item.label ? "rotate-180" : ""
+                            }`}
+                            aria-hidden
+                          >
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-slate-600">
+                              <path d="M6 9l6 6 6-6" />
+                            </svg>
+                          </span>
+                        </button>
+                      </div>
                       <ul
                         id={`mobile-nav-${item.label.replace(/\s+/g, "-")}`}
                         hidden={expandedMobileSection !== item.label}
@@ -648,19 +650,6 @@ export function Navbar({
                           expandedMobileSection === item.label ? "visible" : "hidden"
                         }`}
                       >
-                        {item.href && categoryOverviewLabel(item.href) ? (
-                          <li>
-                            <Link
-                              href={item.href}
-                              onClick={() => setMobileOpen(false)}
-                              className={`block py-1.5 text-sm font-medium ${
-                                pathname === item.href ? "text-blue-700" : "text-slate-800"
-                              }`}
-                            >
-                              {categoryOverviewLabel(item.href)}
-                            </Link>
-                          </li>
-                        ) : null}
                         {item.children.map((child) => {
                           const hasSub = Boolean(child.children?.length);
                           const subKey = `${item.label}:${child.label}`;
