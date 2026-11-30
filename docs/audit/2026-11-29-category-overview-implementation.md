@@ -266,3 +266,81 @@ The local production build, browser pass, SEO reconciliation, and tests are comp
 - Synthetic Tab and Enter in this browser driver do not invoke the browser’s default actions. Real pointer activation of the TULSA link was verified on desktop and mobile.
 - External schema.org validation was not repeated against localhost.
 - No issue found here blocks a later deployment once the visual review is approved.
+
+## I. Pre-deployment verification
+
+Date: 29 November 2026. Same local production server, `http://127.0.0.1:3030`, after the final build. Google Lighthouse 12.8.2, simulated throttling, performance and accessibility only. Mobile runs used `--form-factor=mobile --screenEmulation.mobile=true`. Desktop runs used `--preset=desktop`. These settings match the earlier Men and homepage runs in section F.
+
+This pass did not commit, push, or deploy. It is waiting for visual review and deployment approval.
+
+### Performance
+
+Category pages below are one run each. The homepage figure is the median of three runs. All three homepage runs scored 91, with LCP of 3,455 ms, 3,457 ms, and 3,458 ms, and total blocking time of 10 ms, 12 ms, and 13 ms.
+
+These numbers describe this computer running `next start`. They are not a comparison with the 29 November production medians. Production was Vercel, a different machine, and a median of three runs per page. A local score of 91 does not mean the live homepage moved from its production median of 96.
+
+| Page | Form | Performance | Accessibility | LCP | TBT | CLS | Transfer |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `/` median of 3 | Mobile | 91 | 100 | 3.5 s | 12 ms | 0 | 738 KiB |
+| `/men` this session | Mobile | 90 | 100 | 3.6 s | 31 ms | 0 | 620 KiB |
+| `/women` | Mobile | 95 | 100 | 2.9 s | 44 ms | 0 | 1,051 KiB |
+| `/clinical-research` | Mobile | 92 | 100 | 3.3 s | 10 ms | 0 | 997 KiB |
+| `/patient-resources` | Mobile | 93 | 100 | 3.2 s | 14 ms | 0 | 535 KiB |
+| `/women` | Desktop | 100 | 100 | 0.7 s | 0 | 0 | 992 KiB |
+| `/clinical-research` | Desktop | 100 | 100 | 0.7 s | 0 | 0 | 954 KiB |
+| `/patient-resources` | Desktop | 100 | 100 | 0.7 s | 0 | 0 | 940 KiB |
+
+The earlier `/men` desktop run, taken on this same server after the final build, remains 100 performance, 100 accessibility, 0.6 s LCP, and 1,037 KiB. It was not repeated in this pass.
+
+### Shared navigation
+
+First-party script transfer on the current mobile runs stayed in a narrow band: homepage 168 KiB, Patient Resources 167 KiB, Women 167 KiB, Clinical Research 170 KiB, and Men 176 KiB. The homepage median matches the earlier local homepage run of 91, 3.5 s LCP, and about 14 ms blocking time. The header is present on all of these pages, and the script weight did not grow beyond that band.
+
+Women and Clinical Research also downloaded the existing footer Google Maps iframe, about 447 KiB, because those shorter pages brought the footer into the Lighthouse trace. That iframe is `ClinicMapEmbed` in the footer, with `loading="lazy"`. It is not part of the navigation change. Patient Resources and the homepage did not download it in these runs. Desktop still scored 100 with the map included.
+
+The Men mobile score in this session was 90, against 96 on the earlier single run. Image transfer stayed about 278 KiB and script transfer stayed about 176 KiB. LCP moved from 2.7 s to 3.6 s. That is single-run lab variation, not a larger navigation download. CLS stayed 0, and accessibility stayed 100, on every run in this pass.
+
+### Pages and images
+
+All four pages use the same building hero, appointment button, section heading, card chrome, and “Learn more” line. Desktop at 1,280 pixels is three columns of about 352 pixels. Mobile at 390 pixels is one column of about 342 pixels. Each page has one `h1` and does not scroll horizontally. Current-category underlines are visible. Screenshots: `docs/audit/evidence/2026-11-29-category-overview-screenshots/predeploy-*.png`.
+
+The hero is the existing clinic AVIF, 103,117 bytes on disk, used as a CSS background on all four pages. Cards are `next/image`, lazy, with `sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"`. Cold Lighthouse loads requested `w=750` on mobile and `w=384` on desktop. A full scroll in Chrome displayed the cards at about 350 pixels on desktop and 340 pixels on a 390-pixel phone, from those resized files. No card requested its original wide source file. The largest cold mobile card in this pass was the Emsella photo at about 73 KiB for `w=750`.
+
+### Keyboard
+
+Playwright drove system Chrome with real key input, which moves focus and activates links and buttons. The IDE browser’s synthetic Tab and Enter still do not.
+
+Desktop, from the top of the homepage: Men, Women, Clinical Research, and Patient Resources are each a link immediately followed by its menu button. Enter on the Women link opened `/women`. Enter on the Women menu button opened the panel and left the address at `/`. Escape closed it. ArrowDown on the Women link opened the panel and moved focus to a link inside it.
+
+Mobile at 390 pixels: Enter on “Toggle navigation menu” opened the drawer. Each of the four category links was the tab stop immediately before its menu button. Enter on the Women link opened `/women`. Enter on the Men menu button expanded the Men submenu and left the address at `/`.
+
+On `/men/prostate-cancer/tulsa-for-prostate`, Tab reached “Learn More Here” (`/patient-resources/out-of-town-patients`) after 22 stops. The stop immediately before it was the video iframe. Enter opened `/patient-resources/out-of-town-patients`.
+
+### SEO
+
+The Phase 8C analyzer was run again against this server, without modifying the analyzer. Output: `docs/audit/evidence/2026-11-29-category-overview-predeploy-seo.json`. Compared with `2026-11-29-category-overview-local.json`:
+
+| Measurement | Result |
+|---|---:|
+| Indexable public pages | 68, same path list |
+| Unlinked public pages | 0 |
+| Long, missing, or duplicate titles | 0 |
+| Long, missing, or duplicate descriptions | 0 |
+| Shared main headings | 0 |
+| Pages with structured data | 68 |
+| JSON-LD blocks | 136 |
+| FAQ pages / questions | 16 / 104 |
+| Appointment redirects | 9, each 308 then 200 |
+| `/urolift` and `/low-testosterone` | 308, then 200, query preserved |
+| `/privacy-policy` | 307, then 200 |
+
+`https://theurologyplace.vercel.app` still returns 308 to `theurologyplace.com` for the nine paths checked earlier, including `/`, `/sitemap.xml`, and `/robots.txt`. The external schema.org validator was not given localhost URLs. JSON-LD counts were parsed from the local HTML.
+
+### Remaining limitations
+
+- Local Lighthouse and the 29 November production medians are different environments. They should not be read as a before-and-after.
+- Women, Clinical Research, Patient Resources, and the current Men mobile figure are single runs. Only the homepage mobile score is a three-run median.
+- There is still no local Lighthouse run of the category pages from before the card layout, so the card design itself has no paired speed delta.
+- Women and Clinical Research transfer totals include the existing footer map.
+- Button activation was confirmed with Enter. Space was not pressed as a separate test.
+- External schema.org validation was not repeated.

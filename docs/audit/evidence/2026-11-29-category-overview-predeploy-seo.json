@@ -1,0 +1,1639 @@
+{
+  "origin": "http://127.0.0.1:3030",
+  "sitemap_status": 200,
+  "sitemap_count": 68,
+  "sitemap_duplicate_count": 0,
+  "sitemap_non_apex": [],
+  "sitemap_with_fragment": [],
+  "sitemap_not_200": [],
+  "robots_status": 200,
+  "robots_sitemap": [
+    "https://theurologyplace.com/sitemap.xml"
+  ],
+  "robots_disallow": [
+    "Disallow: /studio",
+    "Disallow: /studio/",
+    "Disallow: /studio/*",
+    "Disallow: /api",
+    "Disallow: /api/",
+    "Disallow: /api/*",
+    "Disallow: /circumcision-photos",
+    "Disallow: /circumcision-photos/",
+    "Disallow: /circumcision-photos/*"
+  ],
+  "indexable_count": 68,
+  "indexable_paths": [
+    "/",
+    "/about-us",
+    "/clinical-research",
+    "/clinical-research/bladder-cancer-studies",
+    "/clinical-research/bph-studies",
+    "/clinical-research/hypertension-studies",
+    "/clinical-research/prostate-cancer-studies",
+    "/clinical-research/urinary-incontinence-studies",
+    "/financing",
+    "/in-office-anesthesia",
+    "/join-our-team",
+    "/men",
+    "/men/adult-circumcision",
+    "/men/bladder-cancer",
+    "/men/bladder-cancer/zusduri-bcg-en-block",
+    "/men/enlarged-prostate",
+    "/men/enlarged-prostate/itind",
+    "/men/enlarged-prostate/itind/contact-us",
+    "/men/enlarged-prostate/laser-treatment",
+    "/men/enlarged-prostate/laser-treatment/contact-us",
+    "/men/enlarged-prostate/prostatic-artery-embolization",
+    "/men/enlarged-prostate/rezum",
+    "/men/enlarged-prostate/rezum/contact-us",
+    "/men/enlarged-prostate/urolift",
+    "/men/enlarged-prostate/urolift/contact-us",
+    "/men/hematuria",
+    "/men/kidney-stones",
+    "/men/low-testosterone",
+    "/men/male-sexual-dysfunction",
+    "/men/male-sexual-dysfunction/gainswave",
+    "/men/male-sexual-dysfunction/peyronies",
+    "/men/male-sexual-dysfunction/varicocele",
+    "/men/mens-wellness",
+    "/men/prostate-cancer",
+    "/men/prostate-cancer/nuclear-medicine",
+    "/men/prostate-cancer/nuclear-medicine/contact-us",
+    "/men/prostate-cancer/psa-transperineal-prostate-biopsy",
+    "/men/prostate-cancer/radiation-treatments",
+    "/men/prostate-cancer/radiation-treatments/brachytherapy",
+    "/men/prostate-cancer/radiation-treatments/rectal-spacer",
+    "/men/prostate-cancer/robotic-prostatectomy",
+    "/men/prostate-cancer/tulsa-for-prostate",
+    "/men/prostate-cancer/tulsa-for-prostate/contact-us",
+    "/men/prostate-cancer/vanquish",
+    "/men/urinary-incontinence",
+    "/men/vasectomy",
+    "/patient-resources",
+    "/patient-resources/appointment-policy",
+    "/patient-resources/blog",
+    "/patient-resources/blog/how-to-pick-an-expert-prostate-cancer-surgeon",
+    "/patient-resources/blog/meet-your-provider-chris-garcia-fnp",
+    "/patient-resources/blog/meet-your-provider-sho-grant-pa",
+    "/patient-resources/blog/movember-is-not-only-about-cancer",
+    "/patient-resources/blog/testosterone-replacement-shown-to-benefit-young-male-cancer-survivors",
+    "/patient-resources/blog/urolift-myths-and-misconceptions",
+    "/patient-resources/contact-us",
+    "/patient-resources/insurance",
+    "/patient-resources/out-of-town-patients",
+    "/patient-resources/patient-portal",
+    "/patient-resources/physician-referral",
+    "/patient-resources/privacy-policy-hipaa",
+    "/women",
+    "/women/bulkamid-for-stress-incontinence",
+    "/women/emsella-for-incontinence",
+    "/women/hematuria",
+    "/women/hormone-replacement-therapy",
+    "/women/hormone-replacement-therapy/post-insertion-instructions",
+    "/women/kidney-stones"
+  ],
+  "long_titles": [],
+  "missing_titles": [],
+  "duplicate_titles": {},
+  "long_descriptions": [],
+  "missing_descriptions": [],
+  "duplicate_descriptions": {},
+  "titles_missing_brand": [],
+  "og_title_mismatch": [],
+  "twitter_title_mismatch": [],
+  "og_description_mismatch": [],
+  "twitter_description_mismatch": [],
+  "h1_not_one": [],
+  "shared_h1s": {},
+  "indexable_with_ld": 68,
+  "ld_block_total": 136,
+  "ld_unparsed": [],
+  "ld_type_page_counts": {
+    "ContactPoint": 68,
+    "ImageObject": 68,
+    "IndividualPhysician": 3,
+    "MedicalClinic": 68,
+    "OpeningHoursSpecification": 68,
+    "Physician": 3,
+    "PostalAddress": 68,
+    "WebSite": 68,
+    "BreadcrumbList": 67,
+    "ListItem": 67,
+    "MedicalWebPage": 43,
+    "Patient": 43,
+    "Answer": 16,
+    "FAQPage": 16,
+    "Question": 16,
+    "BlogPosting": 6,
+    "Person": 1
+  },
+  "faq_rows": [
+    {
+      "path": "/men/adult-circumcision",
+      "questions": 10,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_failing_correspondence": []
+    },
+    {
+      "path": "/men/enlarged-prostate",
+      "questions": 3,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_failing_correspondence": []
+    },
+    {
+      "path": "/men/enlarged-prostate/laser-treatment",
+      "questions": 7,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_failing_correspondence": []
+    },
+    {
+      "path": "/men/enlarged-prostate/rezum",
+      "questions": 9,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_failing_correspondence": []
+    },
+    {
+      "path": "/men/low-testosterone",
+      "questions": 8,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_failing_correspondence": []
+    },
+    {
+      "path": "/men/male-sexual-dysfunction/gainswave",
+      "questions": 10,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_failing_correspondence": []
+    },
+    {
+      "path": "/men/prostate-cancer/robotic-prostatectomy",
+      "questions": 8,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_failing_correspondence": []
+    },
+    {
+      "path": "/men/prostate-cancer/tulsa-for-prostate",
+      "questions": 8,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_failing_correspondence": []
+    },
+    {
+      "path": "/men/vasectomy",
+      "questions": 9,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_failing_correspondence": []
+    },
+    {
+      "path": "/women/bulkamid-for-stress-incontinence",
+      "questions": 4,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_failing_correspondence": []
+    },
+    {
+      "path": "/women/emsella-for-incontinence",
+      "questions": 6,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_failing_correspondence": []
+    },
+    {
+      "path": "/women/hormone-replacement-therapy",
+      "questions": 8,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_failing_correspondence": []
+    },
+    {
+      "path": "/men/enlarged-prostate/urolift",
+      "questions": 3,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_failing_correspondence": []
+    },
+    {
+      "path": "/men/male-sexual-dysfunction/peyronies",
+      "questions": 3,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_failing_correspondence": []
+    },
+    {
+      "path": "/men/prostate-cancer/nuclear-medicine",
+      "questions": 5,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_failing_correspondence": []
+    },
+    {
+      "path": "/men/bladder-cancer",
+      "questions": 3,
+      "faq_entities": 1,
+      "ld_count": 2,
+      "ld_parsed": true,
+      "visible_correspondence": true,
+      "questions_failing_correspondence": []
+    }
+  ],
+  "faq_page_count": 16,
+  "faq_question_total": 104,
+  "orphans": [],
+  "developer_links": [],
+  "developer_homepage_links": [],
+  "internal_links_to_consolidated": [],
+  "redirects": [
+    {
+      "source": "/men/enlarged-prostate/contact-us",
+      "destination_path": "/men/enlarged-prostate",
+      "fragment": "contact-enlarged-prostate",
+      "expected_reason": "Enlarged Prostate",
+      "first_status": 308,
+      "location": "/men/enlarged-prostate?ref=phase8c&utm_source=phase8c&utm_medium=audit&utm_campaign=consolidation#contact-enlarged-prostate",
+      "hop_count": 2,
+      "hop_statuses": [
+        308,
+        200
+      ],
+      "loop": false,
+      "query_keys": {
+        "ref": "phase8c",
+        "utm_source": "phase8c",
+        "utm_medium": "audit",
+        "utm_campaign": "consolidation"
+      },
+      "location_path": "/men/enlarged-prostate",
+      "location_fragment": "contact-enlarged-prostate",
+      "query_before_fragment": true,
+      "utm_preserved": true,
+      "ref_preserved": true,
+      "final_status": 200,
+      "anchor_count": 1,
+      "scroll_mt": true,
+      "form_present": true,
+      "labels_present": true,
+      "sms_choice_present": true,
+      "source_path_values_on_destination": [
+        "/men/enlarged-prostate"
+      ],
+      "reason_present_in_html": true,
+      "enabled_controls_note": "HTML contains the form fields. Browser pass confirms the selected reason and that controls are usable."
+    },
+    {
+      "source": "/men/enlarged-prostate/prostatic-artery-embolization/contact-us",
+      "destination_path": "/men/enlarged-prostate/prostatic-artery-embolization",
+      "fragment": "men-pae-contact",
+      "expected_reason": "Prostatic Artery Embolization (PAE)",
+      "first_status": 308,
+      "location": "/men/enlarged-prostate/prostatic-artery-embolization?ref=phase8c&utm_source=phase8c&utm_medium=audit&utm_campaign=consolidation#men-pae-contact",
+      "hop_count": 2,
+      "hop_statuses": [
+        308,
+        200
+      ],
+      "loop": false,
+      "query_keys": {
+        "ref": "phase8c",
+        "utm_source": "phase8c",
+        "utm_medium": "audit",
+        "utm_campaign": "consolidation"
+      },
+      "location_path": "/men/enlarged-prostate/prostatic-artery-embolization",
+      "location_fragment": "men-pae-contact",
+      "query_before_fragment": true,
+      "utm_preserved": true,
+      "ref_preserved": true,
+      "final_status": 200,
+      "anchor_count": 1,
+      "scroll_mt": true,
+      "form_present": true,
+      "labels_present": true,
+      "sms_choice_present": true,
+      "source_path_values_on_destination": [
+        "/men/enlarged-prostate/prostatic-artery-embolization"
+      ],
+      "reason_present_in_html": true,
+      "enabled_controls_note": "HTML contains the form fields. Browser pass confirms the selected reason and that controls are usable."
+    },
+    {
+      "source": "/men/male-sexual-dysfunction/contact-us",
+      "destination_path": "/men/male-sexual-dysfunction",
+      "fragment": "contact-male-sexual-dysfunction",
+      "expected_reason": "Erectile Dysfunction Treatment",
+      "first_status": 308,
+      "location": "/men/male-sexual-dysfunction?ref=phase8c&utm_source=phase8c&utm_medium=audit&utm_campaign=consolidation#contact-male-sexual-dysfunction",
+      "hop_count": 2,
+      "hop_statuses": [
+        308,
+        200
+      ],
+      "loop": false,
+      "query_keys": {
+        "ref": "phase8c",
+        "utm_source": "phase8c",
+        "utm_medium": "audit",
+        "utm_campaign": "consolidation"
+      },
+      "location_path": "/men/male-sexual-dysfunction",
+      "location_fragment": "contact-male-sexual-dysfunction",
+      "query_before_fragment": true,
+      "utm_preserved": true,
+      "ref_preserved": true,
+      "final_status": 200,
+      "anchor_count": 1,
+      "scroll_mt": true,
+      "form_present": true,
+      "labels_present": true,
+      "sms_choice_present": true,
+      "source_path_values_on_destination": [
+        "/men/male-sexual-dysfunction"
+      ],
+      "reason_present_in_html": true,
+      "enabled_controls_note": "HTML contains the form fields. Browser pass confirms the selected reason and that controls are usable."
+    },
+    {
+      "source": "/men/male-sexual-dysfunction/gainswave/contact-us",
+      "destination_path": "/men/male-sexual-dysfunction/gainswave",
+      "fragment": "contact-gainswave",
+      "expected_reason": "GAINSWave",
+      "first_status": 308,
+      "location": "/men/male-sexual-dysfunction/gainswave?ref=phase8c&utm_source=phase8c&utm_medium=audit&utm_campaign=consolidation#contact-gainswave",
+      "hop_count": 2,
+      "hop_statuses": [
+        308,
+        200
+      ],
+      "loop": false,
+      "query_keys": {
+        "ref": "phase8c",
+        "utm_source": "phase8c",
+        "utm_medium": "audit",
+        "utm_campaign": "consolidation"
+      },
+      "location_path": "/men/male-sexual-dysfunction/gainswave",
+      "location_fragment": "contact-gainswave",
+      "query_before_fragment": true,
+      "utm_preserved": true,
+      "ref_preserved": true,
+      "final_status": 200,
+      "anchor_count": 1,
+      "scroll_mt": true,
+      "form_present": true,
+      "labels_present": true,
+      "sms_choice_present": true,
+      "source_path_values_on_destination": [
+        "/men/male-sexual-dysfunction/gainswave"
+      ],
+      "reason_present_in_html": true,
+      "enabled_controls_note": "HTML contains the form fields. Browser pass confirms the selected reason and that controls are usable."
+    },
+    {
+      "source": "/men/male-sexual-dysfunction/peyronies/contact-us",
+      "destination_path": "/men/male-sexual-dysfunction/peyronies",
+      "fragment": "contact-peyronies",
+      "expected_reason": "Peyronie's Disease",
+      "first_status": 308,
+      "location": "/men/male-sexual-dysfunction/peyronies?ref=phase8c&utm_source=phase8c&utm_medium=audit&utm_campaign=consolidation#contact-peyronies",
+      "hop_count": 2,
+      "hop_statuses": [
+        308,
+        200
+      ],
+      "loop": false,
+      "query_keys": {
+        "ref": "phase8c",
+        "utm_source": "phase8c",
+        "utm_medium": "audit",
+        "utm_campaign": "consolidation"
+      },
+      "location_path": "/men/male-sexual-dysfunction/peyronies",
+      "location_fragment": "contact-peyronies",
+      "query_before_fragment": true,
+      "utm_preserved": true,
+      "ref_preserved": true,
+      "final_status": 200,
+      "anchor_count": 1,
+      "scroll_mt": true,
+      "form_present": true,
+      "labels_present": true,
+      "sms_choice_present": true,
+      "source_path_values_on_destination": [
+        "/men/male-sexual-dysfunction/peyronies"
+      ],
+      "reason_present_in_html": true,
+      "enabled_controls_note": "HTML contains the form fields. Browser pass confirms the selected reason and that controls are usable."
+    },
+    {
+      "source": "/men/male-sexual-dysfunction/varicocele/contact-us",
+      "destination_path": "/men/male-sexual-dysfunction/varicocele",
+      "fragment": "men-varicocele-contact",
+      "expected_reason": "Varicocele",
+      "first_status": 308,
+      "location": "/men/male-sexual-dysfunction/varicocele?ref=phase8c&utm_source=phase8c&utm_medium=audit&utm_campaign=consolidation#men-varicocele-contact",
+      "hop_count": 2,
+      "hop_statuses": [
+        308,
+        200
+      ],
+      "loop": false,
+      "query_keys": {
+        "ref": "phase8c",
+        "utm_source": "phase8c",
+        "utm_medium": "audit",
+        "utm_campaign": "consolidation"
+      },
+      "location_path": "/men/male-sexual-dysfunction/varicocele",
+      "location_fragment": "men-varicocele-contact",
+      "query_before_fragment": true,
+      "utm_preserved": true,
+      "ref_preserved": true,
+      "final_status": 200,
+      "anchor_count": 1,
+      "scroll_mt": true,
+      "form_present": true,
+      "labels_present": true,
+      "sms_choice_present": true,
+      "source_path_values_on_destination": [
+        "/men/male-sexual-dysfunction/varicocele"
+      ],
+      "reason_present_in_html": true,
+      "enabled_controls_note": "HTML contains the form fields. Browser pass confirms the selected reason and that controls are usable."
+    },
+    {
+      "source": "/men/prostate-cancer/contact-us",
+      "destination_path": "/men/prostate-cancer",
+      "fragment": "men-prostate-cancer-contact",
+      "expected_reason": "Prostate Cancer",
+      "first_status": 308,
+      "location": "/men/prostate-cancer?ref=phase8c&utm_source=phase8c&utm_medium=audit&utm_campaign=consolidation#men-prostate-cancer-contact",
+      "hop_count": 2,
+      "hop_statuses": [
+        308,
+        200
+      ],
+      "loop": false,
+      "query_keys": {
+        "ref": "phase8c",
+        "utm_source": "phase8c",
+        "utm_medium": "audit",
+        "utm_campaign": "consolidation"
+      },
+      "location_path": "/men/prostate-cancer",
+      "location_fragment": "men-prostate-cancer-contact",
+      "query_before_fragment": true,
+      "utm_preserved": true,
+      "ref_preserved": true,
+      "final_status": 200,
+      "anchor_count": 1,
+      "scroll_mt": true,
+      "form_present": true,
+      "labels_present": true,
+      "sms_choice_present": true,
+      "source_path_values_on_destination": [
+        "/men/prostate-cancer"
+      ],
+      "reason_present_in_html": true,
+      "enabled_controls_note": "HTML contains the form fields. Browser pass confirms the selected reason and that controls are usable."
+    },
+    {
+      "source": "/men/prostate-cancer/prostate-biopsies/contact-us",
+      "destination_path": "/men/prostate-cancer/psa-transperineal-prostate-biopsy",
+      "fragment": "men-prostate-biopsy-contact",
+      "expected_reason": "Prostate Cancer",
+      "first_status": 308,
+      "location": "/men/prostate-cancer/psa-transperineal-prostate-biopsy?ref=phase8c&utm_source=phase8c&utm_medium=audit&utm_campaign=consolidation#men-prostate-biopsy-contact",
+      "hop_count": 2,
+      "hop_statuses": [
+        308,
+        200
+      ],
+      "loop": false,
+      "query_keys": {
+        "ref": "phase8c",
+        "utm_source": "phase8c",
+        "utm_medium": "audit",
+        "utm_campaign": "consolidation"
+      },
+      "location_path": "/men/prostate-cancer/psa-transperineal-prostate-biopsy",
+      "location_fragment": "men-prostate-biopsy-contact",
+      "query_before_fragment": true,
+      "utm_preserved": true,
+      "ref_preserved": true,
+      "final_status": 200,
+      "anchor_count": 1,
+      "scroll_mt": true,
+      "form_present": true,
+      "labels_present": true,
+      "sms_choice_present": true,
+      "source_path_values_on_destination": [
+        "/men/prostate-cancer/psa-transperineal-prostate-biopsy"
+      ],
+      "reason_present_in_html": true,
+      "enabled_controls_note": "HTML contains the form fields. Browser pass confirms the selected reason and that controls are usable."
+    },
+    {
+      "source": "/men/prostate-cancer/robotic-prostatectomy/contact-us",
+      "destination_path": "/men/prostate-cancer/robotic-prostatectomy",
+      "fragment": "men-robotic-prostatectomy-contact",
+      "expected_reason": "Prostate Cancer",
+      "first_status": 308,
+      "location": "/men/prostate-cancer/robotic-prostatectomy?ref=phase8c&utm_source=phase8c&utm_medium=audit&utm_campaign=consolidation#men-robotic-prostatectomy-contact",
+      "hop_count": 2,
+      "hop_statuses": [
+        308,
+        200
+      ],
+      "loop": false,
+      "query_keys": {
+        "ref": "phase8c",
+        "utm_source": "phase8c",
+        "utm_medium": "audit",
+        "utm_campaign": "consolidation"
+      },
+      "location_path": "/men/prostate-cancer/robotic-prostatectomy",
+      "location_fragment": "men-robotic-prostatectomy-contact",
+      "query_before_fragment": true,
+      "utm_preserved": true,
+      "ref_preserved": true,
+      "final_status": 200,
+      "anchor_count": 1,
+      "scroll_mt": true,
+      "form_present": true,
+      "labels_present": true,
+      "sms_choice_present": true,
+      "source_path_values_on_destination": [
+        "/men/prostate-cancer/robotic-prostatectomy"
+      ],
+      "reason_present_in_html": true,
+      "enabled_controls_note": "HTML contains the form fields. Browser pass confirms the selected reason and that controls are usable."
+    }
+  ],
+  "reconciliation_counts": {
+    "indexable-200": 68,
+    "approved-permanent-redirect": 9
+  },
+  "reconciliation": [
+    {
+      "path": "/",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/about-us",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/clinical-research",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/clinical-research/bladder-cancer-studies",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/clinical-research/bph-studies",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/clinical-research/hypertension-studies",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/clinical-research/prostate-cancer-studies",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/clinical-research/urinary-incontinence-studies",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/financing",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/in-office-anesthesia",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/join-our-team",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/adult-circumcision",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/bladder-cancer",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/bladder-cancer/zusduri-bcg-en-block",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/enlarged-prostate",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/enlarged-prostate/contact-us",
+      "class": "approved-permanent-redirect",
+      "status": 308,
+      "location_path": "/men/enlarged-prostate",
+      "fragment": "contact-enlarged-prostate"
+    },
+    {
+      "path": "/men/enlarged-prostate/itind",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/enlarged-prostate/itind/contact-us",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/enlarged-prostate/laser-treatment",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/enlarged-prostate/laser-treatment/contact-us",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/enlarged-prostate/prostatic-artery-embolization",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/enlarged-prostate/prostatic-artery-embolization/contact-us",
+      "class": "approved-permanent-redirect",
+      "status": 308,
+      "location_path": "/men/enlarged-prostate/prostatic-artery-embolization",
+      "fragment": "men-pae-contact"
+    },
+    {
+      "path": "/men/enlarged-prostate/rezum",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/enlarged-prostate/rezum/contact-us",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/enlarged-prostate/urolift",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/enlarged-prostate/urolift/contact-us",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/hematuria",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/kidney-stones",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/low-testosterone",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/male-sexual-dysfunction",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/male-sexual-dysfunction/contact-us",
+      "class": "approved-permanent-redirect",
+      "status": 308,
+      "location_path": "/men/male-sexual-dysfunction",
+      "fragment": "contact-male-sexual-dysfunction"
+    },
+    {
+      "path": "/men/male-sexual-dysfunction/gainswave",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/male-sexual-dysfunction/gainswave/contact-us",
+      "class": "approved-permanent-redirect",
+      "status": 308,
+      "location_path": "/men/male-sexual-dysfunction/gainswave",
+      "fragment": "contact-gainswave"
+    },
+    {
+      "path": "/men/male-sexual-dysfunction/peyronies",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/male-sexual-dysfunction/peyronies/contact-us",
+      "class": "approved-permanent-redirect",
+      "status": 308,
+      "location_path": "/men/male-sexual-dysfunction/peyronies",
+      "fragment": "contact-peyronies"
+    },
+    {
+      "path": "/men/male-sexual-dysfunction/varicocele",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/male-sexual-dysfunction/varicocele/contact-us",
+      "class": "approved-permanent-redirect",
+      "status": 308,
+      "location_path": "/men/male-sexual-dysfunction/varicocele",
+      "fragment": "men-varicocele-contact"
+    },
+    {
+      "path": "/men/mens-wellness",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/prostate-cancer",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/prostate-cancer/contact-us",
+      "class": "approved-permanent-redirect",
+      "status": 308,
+      "location_path": "/men/prostate-cancer",
+      "fragment": "men-prostate-cancer-contact"
+    },
+    {
+      "path": "/men/prostate-cancer/nuclear-medicine",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/prostate-cancer/nuclear-medicine/contact-us",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/prostate-cancer/prostate-biopsies/contact-us",
+      "class": "approved-permanent-redirect",
+      "status": 308,
+      "location_path": "/men/prostate-cancer/psa-transperineal-prostate-biopsy",
+      "fragment": "men-prostate-biopsy-contact"
+    },
+    {
+      "path": "/men/prostate-cancer/psa-transperineal-prostate-biopsy",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/prostate-cancer/radiation-treatments",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/prostate-cancer/radiation-treatments/brachytherapy",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/prostate-cancer/radiation-treatments/rectal-spacer",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/prostate-cancer/robotic-prostatectomy",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/prostate-cancer/robotic-prostatectomy/contact-us",
+      "class": "approved-permanent-redirect",
+      "status": 308,
+      "location_path": "/men/prostate-cancer/robotic-prostatectomy",
+      "fragment": "men-robotic-prostatectomy-contact"
+    },
+    {
+      "path": "/men/prostate-cancer/tulsa-for-prostate",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/prostate-cancer/tulsa-for-prostate/contact-us",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/prostate-cancer/vanquish",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/urinary-incontinence",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/men/vasectomy",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/patient-resources",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/patient-resources/appointment-policy",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/patient-resources/blog",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/patient-resources/blog/how-to-pick-an-expert-prostate-cancer-surgeon",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/patient-resources/blog/meet-your-provider-chris-garcia-fnp",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/patient-resources/blog/meet-your-provider-sho-grant-pa",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/patient-resources/blog/movember-is-not-only-about-cancer",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/patient-resources/blog/testosterone-replacement-shown-to-benefit-young-male-cancer-survivors",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/patient-resources/blog/urolift-myths-and-misconceptions",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/patient-resources/contact-us",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/patient-resources/insurance",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/patient-resources/out-of-town-patients",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/patient-resources/patient-portal",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/patient-resources/physician-referral",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/patient-resources/privacy-policy-hipaa",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/women",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/women/bulkamid-for-stress-incontinence",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/women/emsella-for-incontinence",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/women/hematuria",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/women/hormone-replacement-therapy",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/women/hormone-replacement-therapy/post-insertion-instructions",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    },
+    {
+      "path": "/women/kidney-stones",
+      "class": "indexable-200",
+      "status": 200,
+      "indexable": true,
+      "canonical_ok": true,
+      "noindex": false
+    }
+  ],
+  "legacy": [
+    {
+      "source": "/urolift",
+      "status": 308,
+      "location": "/men/enlarged-prostate/urolift?ref=phase8c&utm_source=phase8c&utm_medium=audit&utm_campaign=consolidation",
+      "path": "/men/enlarged-prostate/urolift",
+      "expected_path": "/men/enlarged-prostate/urolift",
+      "query_preserved": true,
+      "permanent": true,
+      "expected_permanent": true,
+      "final_status": 200,
+      "hop_statuses": [
+        308,
+        200
+      ]
+    },
+    {
+      "source": "/low-testosterone",
+      "status": 308,
+      "location": "/men/low-testosterone?ref=phase8c&utm_source=phase8c&utm_medium=audit&utm_campaign=consolidation",
+      "path": "/men/low-testosterone",
+      "expected_path": "/men/low-testosterone",
+      "query_preserved": true,
+      "permanent": true,
+      "expected_permanent": true,
+      "final_status": 200,
+      "hop_statuses": [
+        308,
+        200
+      ]
+    },
+    {
+      "source": "/privacy-policy",
+      "status": 307,
+      "location": "/patient-resources/privacy-policy-hipaa?ref=phase8c&utm_source=phase8c&utm_medium=audit&utm_campaign=consolidation",
+      "path": "/patient-resources/privacy-policy-hipaa",
+      "expected_path": "/patient-resources/privacy-policy-hipaa",
+      "query_preserved": true,
+      "permanent": false,
+      "expected_permanent": false,
+      "final_status": 200,
+      "hop_statuses": [
+        307,
+        200
+      ]
+    }
+  ],
+  "developer_domain": [
+    {
+      "path": "/",
+      "status": 308,
+      "location_host": "theurologyplace.com",
+      "location_path": "/",
+      "permanent": true
+    },
+    {
+      "path": "/men/vasectomy",
+      "status": 308,
+      "location_host": "theurologyplace.com",
+      "location_path": "/men/vasectomy",
+      "permanent": true
+    },
+    {
+      "path": "/men/kidney-stones",
+      "status": 308,
+      "location_host": "theurologyplace.com",
+      "location_path": "/men/kidney-stones",
+      "permanent": true
+    },
+    {
+      "path": "/men/low-testosterone",
+      "status": 308,
+      "location_host": "theurologyplace.com",
+      "location_path": "/men/low-testosterone",
+      "permanent": true
+    },
+    {
+      "path": "/men/enlarged-prostate/urolift",
+      "status": 308,
+      "location_host": "theurologyplace.com",
+      "location_path": "/men/enlarged-prostate/urolift",
+      "permanent": true
+    },
+    {
+      "path": "/sitemap.xml",
+      "status": 308,
+      "location_host": "theurologyplace.com",
+      "location_path": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "path": "/robots.txt",
+      "status": 308,
+      "location_host": "theurologyplace.com",
+      "location_path": "/robots.txt",
+      "permanent": true
+    },
+    {
+      "path": "/patient-resources/blog",
+      "status": 308,
+      "location_host": "theurologyplace.com",
+      "location_path": "/patient-resources/blog",
+      "permanent": true
+    },
+    {
+      "path": "/about-us",
+      "status": 308,
+      "location_host": "theurologyplace.com",
+      "location_path": "/about-us",
+      "permanent": true
+    }
+  ],
+  "exclusions": {
+    "/studio": {
+      "status": 200,
+      "robots": true
+    },
+    "/circumcision-photos": {
+      "status": 200,
+      "robots": true
+    }
+  },
+  "tulsa": {
+    "page_status": 200,
+    "page_indexable": true,
+    "contact_status": 200,
+    "contact_indexable": true,
+    "contact_canonical": "https://theurologyplace.com/men/prostate-cancer/tulsa-for-prostate/contact-us",
+    "relevant_hrefs": [
+      "/patient-resources/contact-us",
+      "/patient-resources/out-of-town-patients",
+      "/patient-resources/contact-us",
+      "/patient-resources/contact-us",
+      "/patient-resources/contact-us",
+      "/patient-resources/out-of-town-patients",
+      "/patient-resources/contact-us",
+      "/men/prostate-cancer/tulsa-for-prostate/contact-us",
+      "/patient-resources/out-of-town-patients",
+      "/patient-resources/contact-us"
+    ],
+    "out_of_town_status": 200
+  },
+  "privacy": {
+    "status": 200,
+    "indexable": true,
+    "canonical": "https://theurologyplace.com/patient-resources/privacy-policy-hipaa",
+    "ld_count": 2,
+    "ld_types": [
+      "BreadcrumbList",
+      "ContactPoint",
+      "ImageObject",
+      "ListItem",
+      "MedicalClinic",
+      "OpeningHoursSpecification",
+      "PostalAddress",
+      "WebSite"
+    ],
+    "h1s": [
+      "Privacy Policy HIPAA"
+    ],
+    "visible_2026_dates": [
+      "29 November 2026",
+      "10 March 2026",
+      "10 March 2026",
+      "29 November 2026"
+    ],
+    "ten_march_count": 2,
+    "sample_count": 0,
+    "hippa_text_count": 0,
+    "caption_exact": true,
+    "img_alts": [
+      "The Urology Place",
+      "The Urology Place",
+      "HIPAA Consent Form"
+    ],
+    "img_srcs": [
+      "/_next/image?url=%2Fimages%2Fbranding%2FTheUrologyPlaceLogo.png&amp;w=3840&amp;q=75",
+      "/_next/image?url=%2Fimages%2Fbranding%2FTheUrologyPlaceLogo.png&amp;w=384&amp;q=75",
+      "https://cdn.sanity.io/images/5zd6me01/production/44355d12e490cd73fb168a2d30eb83727550bb44-1171x1343.png?w=1600&amp;q=90"
+    ],
+    "img_count": 3,
+    "narrative_markers": {
+      "information": true,
+      "sms": true,
+      "security": true,
+      "rights": true
+    },
+    "contact_privacy_hrefs": {
+      "/": [
+        "/patient-resources/privacy-policy-hipaa"
+      ],
+      "/men/enlarged-prostate/itind/contact-us": [
+        "/patient-resources/privacy-policy-hipaa"
+      ],
+      "/men/enlarged-prostate/laser-treatment/contact-us": [
+        "/patient-resources/privacy-policy-hipaa"
+      ],
+      "/men/enlarged-prostate/urolift/contact-us": [
+        "/patient-resources/privacy-policy-hipaa"
+      ],
+      "/men/enlarged-prostate/rezum/contact-us": [
+        "/patient-resources/privacy-policy-hipaa"
+      ],
+      "/men/prostate-cancer/nuclear-medicine/contact-us": [
+        "/patient-resources/privacy-policy-hipaa"
+      ],
+      "/men/prostate-cancer/tulsa-for-prostate/contact-us": [
+        "/patient-resources/privacy-policy-hipaa"
+      ],
+      "/patient-resources/contact-us": [
+        "/patient-resources/privacy-policy-hipaa"
+      ]
+    },
+    "privacy_policy_redirect": [
+      {
+        "status": 307,
+        "location": "/patient-resources/privacy-policy-hipaa?ref=phase8c&utm_source=phase8c&utm_medium=audit&utm_campaign=consolidation"
+      },
+      {
+        "status": 200,
+        "location": ""
+      }
+    ]
+  },
+  "schema_validator": [
+    {
+      "path": "/men/adult-circumcision",
+      "http_ok": false,
+      "parsed": false,
+      "errors": null,
+      "warnings": null,
+      "fetch": null,
+      "response_prefix": "",
+      "stderr": "",
+      "extracted_blocks": 2,
+      "note": "URL submission to validator.schema.org. Extracted-block fallback is recorded only as block count."
+    },
+    {
+      "path": "/men/enlarged-prostate",
+      "http_ok": false,
+      "parsed": false,
+      "errors": null,
+      "warnings": null,
+      "fetch": null,
+      "response_prefix": "",
+      "stderr": "",
+      "extracted_blocks": 2,
+      "note": "URL submission to validator.schema.org. Extracted-block fallback is recorded only as block count."
+    },
+    {
+      "path": "/men/enlarged-prostate/laser-treatment",
+      "http_ok": false,
+      "parsed": false,
+      "errors": null,
+      "warnings": null,
+      "fetch": null,
+      "response_prefix": "",
+      "stderr": "",
+      "extracted_blocks": 2,
+      "note": "URL submission to validator.schema.org. Extracted-block fallback is recorded only as block count."
+    },
+    {
+      "path": "/men/enlarged-prostate/rezum",
+      "http_ok": false,
+      "parsed": false,
+      "errors": null,
+      "warnings": null,
+      "fetch": null,
+      "response_prefix": "",
+      "stderr": "",
+      "extracted_blocks": 2,
+      "note": "URL submission to validator.schema.org. Extracted-block fallback is recorded only as block count."
+    },
+    {
+      "path": "/men/low-testosterone",
+      "http_ok": false,
+      "parsed": false,
+      "errors": null,
+      "warnings": null,
+      "fetch": null,
+      "response_prefix": "",
+      "stderr": "",
+      "extracted_blocks": 2,
+      "note": "URL submission to validator.schema.org. Extracted-block fallback is recorded only as block count."
+    },
+    {
+      "path": "/men/male-sexual-dysfunction/gainswave",
+      "http_ok": false,
+      "parsed": false,
+      "errors": null,
+      "warnings": null,
+      "fetch": null,
+      "response_prefix": "",
+      "stderr": "",
+      "extracted_blocks": 2,
+      "note": "URL submission to validator.schema.org. Extracted-block fallback is recorded only as block count."
+    },
+    {
+      "path": "/men/prostate-cancer/robotic-prostatectomy",
+      "http_ok": false,
+      "parsed": false,
+      "errors": null,
+      "warnings": null,
+      "fetch": null,
+      "response_prefix": "",
+      "stderr": "",
+      "extracted_blocks": 2,
+      "note": "URL submission to validator.schema.org. Extracted-block fallback is recorded only as block count."
+    },
+    {
+      "path": "/men/prostate-cancer/tulsa-for-prostate",
+      "http_ok": false,
+      "parsed": false,
+      "errors": null,
+      "warnings": null,
+      "fetch": null,
+      "response_prefix": "",
+      "stderr": "",
+      "extracted_blocks": 2,
+      "note": "URL submission to validator.schema.org. Extracted-block fallback is recorded only as block count."
+    },
+    {
+      "path": "/men/vasectomy",
+      "http_ok": false,
+      "parsed": false,
+      "errors": null,
+      "warnings": null,
+      "fetch": null,
+      "response_prefix": "",
+      "stderr": "",
+      "extracted_blocks": 2,
+      "note": "URL submission to validator.schema.org. Extracted-block fallback is recorded only as block count."
+    },
+    {
+      "path": "/women/bulkamid-for-stress-incontinence",
+      "http_ok": false,
+      "parsed": false,
+      "errors": null,
+      "warnings": null,
+      "fetch": null,
+      "response_prefix": "",
+      "stderr": "",
+      "extracted_blocks": 2,
+      "note": "URL submission to validator.schema.org. Extracted-block fallback is recorded only as block count."
+    },
+    {
+      "path": "/women/emsella-for-incontinence",
+      "http_ok": false,
+      "parsed": false,
+      "errors": null,
+      "warnings": null,
+      "fetch": null,
+      "response_prefix": "",
+      "stderr": "",
+      "extracted_blocks": 2,
+      "note": "URL submission to validator.schema.org. Extracted-block fallback is recorded only as block count."
+    },
+    {
+      "path": "/women/hormone-replacement-therapy",
+      "http_ok": false,
+      "parsed": false,
+      "errors": null,
+      "warnings": null,
+      "fetch": null,
+      "response_prefix": "",
+      "stderr": "",
+      "extracted_blocks": 2,
+      "note": "URL submission to validator.schema.org. Extracted-block fallback is recorded only as block count."
+    },
+    {
+      "path": "/men/enlarged-prostate/urolift",
+      "http_ok": false,
+      "parsed": false,
+      "errors": null,
+      "warnings": null,
+      "fetch": null,
+      "response_prefix": "",
+      "stderr": "",
+      "extracted_blocks": 2,
+      "note": "URL submission to validator.schema.org. Extracted-block fallback is recorded only as block count."
+    },
+    {
+      "path": "/men/male-sexual-dysfunction/peyronies",
+      "http_ok": false,
+      "parsed": false,
+      "errors": null,
+      "warnings": null,
+      "fetch": null,
+      "response_prefix": "",
+      "stderr": "",
+      "extracted_blocks": 2,
+      "note": "URL submission to validator.schema.org. Extracted-block fallback is recorded only as block count."
+    },
+    {
+      "path": "/men/prostate-cancer/nuclear-medicine",
+      "http_ok": false,
+      "parsed": false,
+      "errors": null,
+      "warnings": null,
+      "fetch": null,
+      "response_prefix": "",
+      "stderr": "",
+      "extracted_blocks": 2,
+      "note": "URL submission to validator.schema.org. Extracted-block fallback is recorded only as block count."
+    },
+    {
+      "path": "/men/bladder-cancer",
+      "http_ok": false,
+      "parsed": false,
+      "errors": null,
+      "warnings": null,
+      "fetch": null,
+      "response_prefix": "",
+      "stderr": "",
+      "extracted_blocks": 2,
+      "note": "URL submission to validator.schema.org. Extracted-block fallback is recorded only as block count."
+    }
+  ]
+}

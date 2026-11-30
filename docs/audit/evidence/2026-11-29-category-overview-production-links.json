@@ -1,0 +1,402 @@
+{
+  "html_pages_fetched": 70,
+  "html_200": 70,
+  "internal_edges": 8168,
+  "unique_internal_targets": 68,
+  "broken_internal_edges": [],
+  "redirecting_internal_targets": {},
+  "developer_host_edges": [],
+  "legacy_probes": [
+    {
+      "url": "https://theurologyplace.com/low-testosterone",
+      "linked_from_html": false,
+      "hops": [
+        {
+          "status": 308,
+          "location": "/men/low-testosterone"
+        },
+        {
+          "status": 200,
+          "location": ""
+        }
+      ]
+    },
+    {
+      "url": "https://theurologyplace.com/urolift",
+      "linked_from_html": false,
+      "hops": [
+        {
+          "status": 308,
+          "location": "/men/enlarged-prostate/urolift"
+        },
+        {
+          "status": 200,
+          "location": ""
+        }
+      ]
+    },
+    {
+      "url": "https://theurologyplace.com/men/urolift",
+      "linked_from_html": false,
+      "hops": [
+        {
+          "status": 404,
+          "location": ""
+        }
+      ]
+    },
+    {
+      "url": "https://theurologyplace.com/enlarged-prostate/urolift",
+      "linked_from_html": false,
+      "hops": [
+        {
+          "status": 404,
+          "location": ""
+        }
+      ]
+    },
+    {
+      "url": "https://theurologyplace.com/treatments/low-testosterone",
+      "linked_from_html": false,
+      "hops": [
+        {
+          "status": 404,
+          "location": ""
+        }
+      ]
+    },
+    {
+      "url": "https://theurologyplace.com/treatments/urolift",
+      "linked_from_html": false,
+      "hops": [
+        {
+          "status": 404,
+          "location": ""
+        }
+      ]
+    },
+    {
+      "url": "https://theurologyplace.com/services/low-testosterone",
+      "linked_from_html": false,
+      "hops": [
+        {
+          "status": 404,
+          "location": ""
+        }
+      ]
+    },
+    {
+      "url": "https://theurologyplace.com/services/urolift",
+      "linked_from_html": false,
+      "hops": [
+        {
+          "status": 404,
+          "location": ""
+        }
+      ]
+    },
+    {
+      "url": "https://theurologyplace.com/mens-health/low-testosterone",
+      "linked_from_html": false,
+      "hops": [
+        {
+          "status": 404,
+          "location": ""
+        }
+      ]
+    },
+    {
+      "url": "https://theurologyplace.com/mens-health/urolift",
+      "linked_from_html": false,
+      "hops": [
+        {
+          "status": 404,
+          "location": ""
+        }
+      ]
+    },
+    {
+      "url": "https://theurologyplace.com/low-t",
+      "linked_from_html": false,
+      "hops": [
+        {
+          "status": 404,
+          "location": ""
+        }
+      ]
+    },
+    {
+      "url": "https://theurologyplace.com/testosterone",
+      "linked_from_html": false,
+      "hops": [
+        {
+          "status": 404,
+          "location": ""
+        }
+      ]
+    },
+    {
+      "url": "https://theurologyplace.com/testosterone-replacement",
+      "linked_from_html": false,
+      "hops": [
+        {
+          "status": 404,
+          "location": ""
+        }
+      ]
+    },
+    {
+      "url": "https://theurologyplace.com/urolift-system",
+      "linked_from_html": false,
+      "hops": [
+        {
+          "status": 404,
+          "location": ""
+        }
+      ]
+    },
+    {
+      "url": "https://theurologyplace.com/prostatic-urethral-lift",
+      "linked_from_html": false,
+      "hops": [
+        {
+          "status": 404,
+          "location": ""
+        }
+      ]
+    },
+    {
+      "url": "https://theurologyplace.com/men/low-testosterone/contact-us",
+      "linked_from_html": false,
+      "hops": [
+        {
+          "status": 404,
+          "location": ""
+        }
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "name": "urolift-article",
+      "page": "https://theurologyplace.com/patient-resources/blog/urolift-myths-and-misconceptions",
+      "page_status": 200,
+      "matching_hrefs": [
+        {
+          "href": "/men/enlarged-prostate/urolift",
+          "rel": "",
+          "path": "/men/enlarged-prostate/urolift"
+        },
+        {
+          "href": "/men/enlarged-prostate/urolift",
+          "rel": "",
+          "path": "/men/enlarged-prostate/urolift"
+        },
+        {
+          "href": "/men/enlarged-prostate/urolift",
+          "rel": "",
+          "path": "/men/enlarged-prostate/urolift"
+        }
+      ],
+      "direct_expected": true,
+      "legacy_href_present": false,
+      "canonical_chain": [
+        {
+          "status": 200,
+          "location": ""
+        }
+      ]
+    },
+    {
+      "name": "testosterone-article",
+      "page": "https://theurologyplace.com/patient-resources/blog/testosterone-replacement-shown-to-benefit-young-male-cancer-survivors",
+      "page_status": 200,
+      "matching_hrefs": [
+        {
+          "href": "/men/low-testosterone",
+          "rel": "",
+          "path": "/men/low-testosterone"
+        },
+        {
+          "href": "/men/low-testosterone",
+          "rel": "",
+          "path": "/men/low-testosterone"
+        },
+        {
+          "href": "/men/low-testosterone",
+          "rel": "",
+          "path": "/men/low-testosterone"
+        }
+      ],
+      "direct_expected": true,
+      "legacy_href_present": false,
+      "canonical_chain": [
+        {
+          "status": 200,
+          "location": ""
+        }
+      ]
+    }
+  ],
+  "query_preservation": [
+    {
+      "url": "https://theurologyplace.com/urolift?utm_source=phase7&utm_medium=audit",
+      "hops": [
+        {
+          "status": 308,
+          "location": "/men/enlarged-prostate/urolift?utm_source=phase7&utm_medium=audit"
+        },
+        {
+          "status": 200,
+          "location": ""
+        }
+      ],
+      "permanent": true,
+      "query_preserved": true,
+      "lands_on_expected_path": true
+    },
+    {
+      "url": "https://theurologyplace.com/low-testosterone?utm_source=phase7&utm_medium=audit",
+      "hops": [
+        {
+          "status": 308,
+          "location": "/men/low-testosterone?utm_source=phase7&utm_medium=audit"
+        },
+        {
+          "status": 200,
+          "location": ""
+        }
+      ],
+      "permanent": true,
+      "query_preserved": true,
+      "lands_on_expected_path": true
+    }
+  ],
+  "json_ld_blocks_by_url": {
+    "https://theurologyplace.com/circumcision-photos": 2,
+    "https://theurologyplace.com/clinical-research/bladder-cancer-studies": 2,
+    "https://theurologyplace.com/clinical-research/prostate-cancer-studies": 2,
+    "https://theurologyplace.com/clinical-research/hypertension-studies": 2,
+    "https://theurologyplace.com/about-us": 2,
+    "https://theurologyplace.com/clinical-research": 2,
+    "https://theurologyplace.com/": 2,
+    "https://theurologyplace.com/clinical-research/bph-studies": 2,
+    "https://theurologyplace.com/clinical-research/urinary-incontinence-studies": 2,
+    "https://theurologyplace.com/financing": 2,
+    "https://theurologyplace.com/men/bladder-cancer": 2,
+    "https://theurologyplace.com/in-office-anesthesia": 2,
+    "https://theurologyplace.com/men": 2,
+    "https://theurologyplace.com/join-our-team": 2,
+    "https://theurologyplace.com/men/bladder-cancer/zusduri-bcg-en-block": 2,
+    "https://theurologyplace.com/men/adult-circumcision": 2,
+    "https://theurologyplace.com/men/enlarged-prostate": 2,
+    "https://theurologyplace.com/men/enlarged-prostate/laser-treatment/contact-us": 2,
+    "https://theurologyplace.com/men/enlarged-prostate/itind/contact-us": 2,
+    "https://theurologyplace.com/men/enlarged-prostate/laser-treatment": 2,
+    "https://theurologyplace.com/men/enlarged-prostate/itind": 2,
+    "https://theurologyplace.com/men/enlarged-prostate/prostatic-artery-embolization": 2,
+    "https://theurologyplace.com/men/enlarged-prostate/rezum/contact-us": 2,
+    "https://theurologyplace.com/men/enlarged-prostate/rezum": 2,
+    "https://theurologyplace.com/men/enlarged-prostate/urolift": 2,
+    "https://theurologyplace.com/men/male-sexual-dysfunction": 2,
+    "https://theurologyplace.com/men/enlarged-prostate/urolift/contact-us": 2,
+    "https://theurologyplace.com/men/kidney-stones": 2,
+    "https://theurologyplace.com/men/hematuria": 2,
+    "https://theurologyplace.com/men/male-sexual-dysfunction/peyronies": 2,
+    "https://theurologyplace.com/men/male-sexual-dysfunction/gainswave": 2,
+    "https://theurologyplace.com/men/male-sexual-dysfunction/varicocele": 2,
+    "https://theurologyplace.com/men/low-testosterone": 2,
+    "https://theurologyplace.com/men/mens-wellness": 2,
+    "https://theurologyplace.com/men/prostate-cancer/nuclear-medicine": 2,
+    "https://theurologyplace.com/men/prostate-cancer": 2,
+    "https://theurologyplace.com/men/prostate-cancer/nuclear-medicine/contact-us": 2,
+    "https://theurologyplace.com/men/prostate-cancer/psa-transperineal-prostate-biopsy": 2,
+    "https://theurologyplace.com/men/prostate-cancer/radiation-treatments": 2,
+    "https://theurologyplace.com/men/prostate-cancer/radiation-treatments/rectal-spacer": 2,
+    "https://theurologyplace.com/men/prostate-cancer/radiation-treatments/brachytherapy": 2,
+    "https://theurologyplace.com/men/prostate-cancer/tulsa-for-prostate": 2,
+    "https://theurologyplace.com/men/prostate-cancer/robotic-prostatectomy": 2,
+    "https://theurologyplace.com/men/prostate-cancer/vanquish": 2,
+    "https://theurologyplace.com/men/prostate-cancer/tulsa-for-prostate/contact-us": 2,
+    "https://theurologyplace.com/men/urinary-incontinence": 2,
+    "https://theurologyplace.com/men/vasectomy": 2,
+    "https://theurologyplace.com/patient-resources/appointment-policy": 2,
+    "https://theurologyplace.com/patient-resources": 2,
+    "https://theurologyplace.com/patient-resources/blog/how-to-pick-an-expert-prostate-cancer-surgeon": 2,
+    "https://theurologyplace.com/patient-resources/blog/meet-your-provider-chris-garcia-fnp": 2,
+    "https://theurologyplace.com/patient-resources/blog/testosterone-replacement-shown-to-benefit-young-male-cancer-survivors": 2,
+    "https://theurologyplace.com/patient-resources/blog/movember-is-not-only-about-cancer": 2,
+    "https://theurologyplace.com/patient-resources/blog/meet-your-provider-sho-grant-pa": 2,
+    "https://theurologyplace.com/patient-resources/contact-us": 2,
+    "https://theurologyplace.com/patient-resources/blog/urolift-myths-and-misconceptions": 2,
+    "https://theurologyplace.com/patient-resources/blog": 2,
+    "https://theurologyplace.com/patient-resources/insurance": 2,
+    "https://theurologyplace.com/patient-resources/out-of-town-patients": 2,
+    "https://theurologyplace.com/patient-resources/physician-referral": 2,
+    "https://theurologyplace.com/patient-resources/patient-portal": 2,
+    "https://theurologyplace.com/patient-resources/privacy-policy-hipaa": 2,
+    "https://theurologyplace.com/women/bulkamid-for-stress-incontinence": 2,
+    "https://theurologyplace.com/women": 2,
+    "https://theurologyplace.com/studio": 1,
+    "https://theurologyplace.com/women/hormone-replacement-therapy/post-insertion-instructions": 2,
+    "https://theurologyplace.com/women/hematuria": 2,
+    "https://theurologyplace.com/women/kidney-stones": 2,
+    "https://theurologyplace.com/women/emsella-for-incontinence": 2,
+    "https://theurologyplace.com/women/hormone-replacement-therapy": 2
+  },
+  "json_ld_blocks_indexable_total": 136,
+  "json_ld_blocks_all_html_total": 139,
+  "indexable_pages_with_ld": 68,
+  "faq_signals": [
+    {
+      "url": "https://theurologyplace.com/men/adult-circumcision",
+      "question_buttons": 2,
+      "faqpage_in_html": true
+    },
+    {
+      "url": "https://theurologyplace.com/men/vasectomy",
+      "question_buttons": 2,
+      "faqpage_in_html": true
+    }
+  ],
+  "faqpage_string_pages": [
+    "https://theurologyplace.com/men/bladder-cancer",
+    "https://theurologyplace.com/men/adult-circumcision",
+    "https://theurologyplace.com/men/enlarged-prostate",
+    "https://theurologyplace.com/men/enlarged-prostate/laser-treatment",
+    "https://theurologyplace.com/men/enlarged-prostate/rezum",
+    "https://theurologyplace.com/men/enlarged-prostate/urolift",
+    "https://theurologyplace.com/men/male-sexual-dysfunction/peyronies",
+    "https://theurologyplace.com/men/male-sexual-dysfunction/gainswave",
+    "https://theurologyplace.com/men/low-testosterone",
+    "https://theurologyplace.com/men/prostate-cancer/nuclear-medicine",
+    "https://theurologyplace.com/men/prostate-cancer/tulsa-for-prostate",
+    "https://theurologyplace.com/men/prostate-cancer/robotic-prostatectomy",
+    "https://theurologyplace.com/men/vasectomy",
+    "https://theurologyplace.com/women/bulkamid-for-stress-incontinence",
+    "https://theurologyplace.com/women/emsella-for-incontinence",
+    "https://theurologyplace.com/women/hormone-replacement-therapy"
+  ],
+  "privacy": {
+    "status": 200,
+    "march_23": 0,
+    "12_april": 0,
+    "29_november": 4,
+    "last_updated_banner": 2,
+    "last_updated_colon": 2,
+    "sample_caption": 0,
+    "consent_image": true,
+    "effective_date_sentence": "rmal leading-relaxed text-slate-600\"><span class=\"font-semibold text-slate-800\">Effective Date:</span> <!-- -->10 March 2026</p></div><figure class=\"mx-auto max-w-3xl\"><div class=\"overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-slate-200/70\">< base leading-relaxed text-slate-700\"><span class=\"font-semibold text-slate-900\">Effective Date:</span> <!-- -->10 March 2026</p><p class=\"mb-4 text-base leading-relaxed text-slate-700 last:mb-0\">This Privacy Policy has been in place for our website and s \\\",\\\"span\\\",null,{\\\"className\\\":\\\"font-semibold text-slate-800\\\",\\\"children\\\":\\\"Effective Date:\\\"}],\\\" \\\",\\\"10 March 2026\\\"]}],null]}],[\\\"$\\\",\\\"figure\\\",null,{\\\"className\\\":\\\"mx-auto max-w-3xl\\\",\\\"children\\\":[[\\\"$\\\",\\\"div\\\",null,{\\\"className\\\":\\\"overflow",
+    "canonical": "https://theurologyplace.com/patient-resources/privacy-policy-hipaa",
+    "in_sitemap": true,
+    "ld_blocks": 2,
+    "faqpage": false
+  },
+  "contact_privacy_hrefs": [
+    "/patient-resources/privacy-policy-hipaa"
+  ],
+  "privacy_link_targets": [
+    "https://theurologyplace.com/patient-resources/privacy-policy-hipaa"
+  ],
+  "privacy_redirect_edge_count": 0
+}
