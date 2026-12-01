@@ -23,59 +23,23 @@ const VIDEO_DR_KELLA_ID = "rv_rWE8Pn2M";
 const VIDEO_TESTIMONIAL_ID = "CC7n977yrHU";
 
 const FEATURES = [
-  {
-    text: "Circumcisions can be done for medical reasons or personal reasons",
-    icon: "pill",
-  },
-  {
-    text: "No referral needed for patients electing a cosmetic circumcision",
-    icon: "sync",
-  },
-  {
-    text: "Relatively painless procedure with local anesthetic. Nitrous gas is included with every procedure at no cost to you",
-    icon: "lightbulb",
-  },
-  {
-    text: "Out of town patients welcome! We have telemedicine for initial consultations and follow ups",
-    icon: "travel",
-  },
+  "Circumcisions can be done for medical reasons or personal reasons",
+  "No referral needed for patients electing a cosmetic circumcision",
+  "Relatively painless procedure with local anesthetic. Nitrous gas is included with every procedure at no cost to you",
+  "Out of town patients welcome! We have telemedicine for initial consultations and follow ups",
 ] as const;
 
-function FeatureIcon({ name }: { name: (typeof FEATURES)[number]["icon"] }) {
-  const stroke = "currentColor";
-  const common = { className: "h-8 w-8", fill: "none" as const, stroke, strokeWidth: 1.5 };
-  switch (name) {
-    case "pill":
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden {...common}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M5.5 11 11 5.5a3.5 3.5 0 0 1 5 5L10.5 16a3.5 3.5 0 0 1-5-5Z" />
-          <path strokeLinecap="round" d="M8 12h3M9.5 10.5v3" />
-        </svg>
-      );
-    case "sync":
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden {...common}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M4 9a7 7 0 0 1 5-6.5M20 15a7 7 0 0 1-5 6.5" />
-          <path strokeLinecap="round" strokeLinejoin="round" d="M5 4v2.5h2.5M19 20v-2.5h-2.5" />
-        </svg>
-      );
-    case "lightbulb":
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden {...common}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M9 18h6M10 22h4M12 3a4 4 0 0 0-2 7.5V14h4v-3.5A4 4 0 0 0 12 3Z" />
-        </svg>
-      );
-    case "travel":
-      return (
-        <svg viewBox="0 0 24 24" aria-hidden {...common}>
-          <circle cx="8" cy="7" r="2.5" />
-          <path strokeLinecap="round" strokeLinejoin="round" d="M4 21v-1.5a3.5 3.5 0 0 1 3.5-3.5H11" />
-          <path strokeLinecap="round" strokeLinejoin="round" d="M14 8h6l3 3v6h-3M14 17h6v-4" />
-        </svg>
-      );
-    default:
-      return null;
-  }
+function FeatureCheckIcon() {
+  return (
+    <span
+      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white shadow-sm"
+      aria-hidden
+    >
+      <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+    </span>
+  );
 }
 
 export function AdultCircumcisionPageContent() {
@@ -116,15 +80,13 @@ export function AdultCircumcisionPageContent() {
         }}
       >
         <div className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          {FEATURES.map((item) => (
+          {FEATURES.map((text) => (
             <div
-              key={item.text}
+              key={text}
               className="flex flex-col items-center gap-4 text-center text-slate-800"
             >
-              <span className="flex h-12 w-12 items-center justify-center text-slate-700">
-                <FeatureIcon name={item.icon} />
-              </span>
-              <p className="text-sm font-bold leading-snug md:text-[15px]">{item.text}</p>
+              <FeatureCheckIcon />
+              <p className="text-sm font-bold leading-snug md:text-[15px]">{text}</p>
             </div>
           ))}
         </div>

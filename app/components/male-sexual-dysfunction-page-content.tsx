@@ -29,21 +29,16 @@ const ED_STATS = [
   "Men between the ages of 50-59 are 3 times more likely to experience low libido and erection problems than men between the ages of 18-29",
 ] as const;
 
-function SadFaceIcon({ className }: { className?: string }) {
+function FeatureCheckIcon() {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      className={className}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
+    <span
+      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white shadow-sm"
       aria-hidden
     >
-      <circle cx="12" cy="12" r="10" />
-      <path strokeLinecap="round" d="M8 16s1.6 1.75 4 1.75 4-1.75 4-1.75" />
-      <circle cx="9" cy="10" r="1" fill="currentColor" stroke="none" />
-      <circle cx="15" cy="10" r="1" fill="currentColor" stroke="none" />
-    </svg>
+      <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+    </span>
   );
 }
 
@@ -100,7 +95,7 @@ export function MaleSexualDysfunctionPageContent() {
             <ul className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
               {ED_SYMPTOMS.map((label) => (
                 <li key={label} className="flex flex-col items-center">
-                  <SadFaceIcon className="mx-auto h-14 w-14 text-slate-900" />
+                  <FeatureCheckIcon />
                   <p className="mt-4 text-sm font-bold leading-snug text-slate-900 md:text-base">
                     {label}
                   </p>

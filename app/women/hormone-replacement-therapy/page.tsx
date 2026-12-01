@@ -1,4 +1,3 @@
-import type { JSX } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ContactFormTemplate } from "@/app/components/contact-form-template";
@@ -30,65 +29,25 @@ const HERO_BG = encodeURI(
 const IMG = (file: string) =>
   `/images/hormone replacement therapy/${file}`;
 
-const SYMPTOMS: { label: string; Icon: () => JSX.Element }[] = [
-  {
-    label: "Fatigue, Low Energy and Brain Fog",
-    Icon: IconClipboard,
-  },
-  { label: "Sleeplessness", Icon: IconBox },
-  { label: "Reduced Libido", Icon: IconArrowUp },
-  { label: "Aches and Pains, Loss of Muscle", Icon: IconLock },
-  { label: "Weight Gain", Icon: IconRocket },
-  { label: "Depression, Anxiety or Changes in mood", Icon: IconTarget },
-];
+const SYMPTOMS = [
+  "Fatigue, Low Energy and Brain Fog",
+  "Sleeplessness",
+  "Reduced Libido",
+  "Aches and Pains, Loss of Muscle",
+  "Weight Gain",
+  "Depression, Anxiety or Changes in mood",
+] as const;
 
-function IconClipboard() {
+function FeatureCheckIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-6 w-6" aria-hidden>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
-    </svg>
-  );
-}
-
-function IconBox() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-6 w-6" aria-hidden>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-    </svg>
-  );
-}
-
-function IconArrowUp() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-6 w-6" aria-hidden>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
-    </svg>
-  );
-}
-
-function IconLock() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-6 w-6" aria-hidden>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-    </svg>
-  );
-}
-
-function IconRocket() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-6 w-6" aria-hidden>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-1.813-2.846a4.5 4.5 0 01-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" />
-    </svg>
-  );
-}
-
-function IconTarget() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-6 w-6" aria-hidden>
-      <circle cx="12" cy="12" r="9" />
-      <circle cx="12" cy="12" r="5" />
-      <circle cx="12" cy="12" r="1" fill="currentColor" />
-    </svg>
+    <span
+      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white shadow-sm"
+      aria-hidden
+    >
+      <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+    </span>
   );
 }
 
@@ -145,12 +104,10 @@ export default function HormoneReplacementTherapyPage() {
         <div className="border-t border-slate-200 bg-white px-6 py-14 md:py-16">
           <div className="mx-auto max-w-6xl">
             <ul className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-              {SYMPTOMS.map(({ label, Icon }) => (
-                <li key={label} className="flex items-start gap-4">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-sky-100 text-sky-600">
-                    <Icon />
-                  </span>
-                  <span className="pt-1 text-base font-bold leading-snug text-slate-900">{label}</span>
+              {SYMPTOMS.map((label) => (
+                <li key={label} className="flex min-h-32 flex-col items-center gap-4 px-3 text-center">
+                  <FeatureCheckIcon />
+                  <span className="text-base font-bold leading-snug text-slate-900">{label}</span>
                 </li>
               ))}
             </ul>

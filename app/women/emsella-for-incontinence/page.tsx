@@ -39,73 +39,24 @@ const SYMPTOMS = [
   "Weak sexual function",
 ] as const;
 
-function IconWoman({ className }: { className?: string }) {
+function FeatureCheckIcon() {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="currentColor"
+    <span
+      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-600 text-white shadow-sm"
       aria-hidden
     >
-      <path d="M12 4a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Zm-1 7.5h2c.83 0 1.5.67 1.5 1.5v1.2l1.2 4.8H15l-.6-3h-.8l-.6 3H9.9l1.2-4.8V13c0-.83.67-1.5 1.5-1.5Z" />
-    </svg>
-  );
-}
-
-function IconArrowDown({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-    >
-      <path d="M12 4v14M5 11l7 7 7-7" />
-    </svg>
-  );
-}
-
-function IconCalendarCheck({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-    >
-      <rect x="3" y="5" width="18" height="16" rx="2" />
-      <path d="M16 3v4M8 3v4M3 11h18" />
-      <path d="m9 16 2 2 4-4" />
-    </svg>
-  );
-}
-
-function IconThumbsUp({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden
-    >
-      <path d="M4 21h4v-9H4v9Zm16-8c0-.55-.1-1.05-.3-1.52-.05-.13-.11-.26-.18-.38A2 2 0 0 0 18 10h-4.34l.78-3.77c.09-.46.05-.95-.12-1.38A2.06 2.06 0 0 0 12.38 4H12c-.55 0-1.05.22-1.41.59-.37.37-.59.87-.59 1.41v7.18L7.6 20.78c-.13.62.03 1.27.43 1.76.4.5.99.79 1.62.79H17c1.1 0 2-.9 2-2v-5l2.08-5.55c.1-.27.15-.55.15-.84l-.01-.39Z" />
-    </svg>
+      <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+    </span>
   );
 }
 
 const WHY_POINTS = [
-  { title: "Remain Fully Clothed", Icon: IconWoman },
-  { title: "Treats entire pelvic floor area", Icon: IconArrowDown },
-  { title: "FDA Cleared Treatment", Icon: IconCalendarCheck },
-  { title: "Non-Invasive", Icon: IconThumbsUp },
+  "Remain Fully Clothed",
+  "Treats entire pelvic floor area",
+  "FDA Cleared Treatment",
+  "Non-Invasive",
 ] as const;
 
 export default function EmsellaForIncontinencePage() {
@@ -152,11 +103,9 @@ export default function EmsellaForIncontinencePage() {
             Why Patients are saying yes to EMSELLA
           </h2>
           <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-            {WHY_POINTS.map(({ title, Icon }) => (
-              <div key={title} className="text-center">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center text-slate-900">
-                  <Icon className="h-12 w-12" />
-                </div>
+            {WHY_POINTS.map((title) => (
+              <div key={title} className="flex flex-col items-center text-center">
+                <FeatureCheckIcon />
                 <p className="mt-4 text-sm font-bold leading-snug text-slate-900 md:text-base">
                   {title}
                 </p>
