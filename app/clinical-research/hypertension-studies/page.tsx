@@ -44,8 +44,7 @@ export default function HypertensionStudiesPage() {
         <div className="relative z-10 mx-auto max-w-4xl text-center">
           <h1 className={HERO_TITLE_ON_IMAGE}>Hypertension Studies</h1>
           <p className={`mx-auto mt-6 max-w-3xl leading-relaxed ${HERO_SUBTITLE_ON_IMAGE}`}>
-            Clinical studies in San Antonio for adults whose high blood pressure
-            remains difficult to control
+            Join us and participate in the new developments in medicine
           </p>
         </div>
       </section>

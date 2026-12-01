@@ -7,6 +7,7 @@ import {
   HERO_AFTER_SLIDE_BASE,
   HERO_FIXED_BACKDROP,
   HERO_IMAGE_SECTION,
+  HERO_SUBTITLE_ON_IMAGE,
   HERO_TITLE_ON_IMAGE,
 } from "@/app/lib/hero";
 
@@ -61,6 +62,9 @@ export function PeyroniesDiseasePageContent() {
             <h1 className={HERO_TITLE_ON_IMAGE}>
               Peyronie&apos;s Disease
             </h1>
+            <p className={`mt-4 ${HERO_SUBTITLE_ON_IMAGE}`}>
+              Evaluation and treatment for penile curvature.
+            </p>
             <div className="mt-8">
               <a href="#contact-peyronies" className={BTN_MAKE_APPOINTMENT_HERO}>
                 Make Appointment

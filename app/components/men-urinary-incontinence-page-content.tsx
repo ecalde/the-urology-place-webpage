@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ContactFormTemplate } from "@/app/components/contact-form-template";
 import { BTN_MAKE_APPOINTMENT_HERO } from "@/app/lib/button-styles";
 import { YouTubeEmbed } from "@/app/components/youtube-embed";
-import { HERO_IMAGE_SECTION, HERO_TITLE_ON_IMAGE } from "@/app/lib/hero";
+import { HERO_IMAGE_SECTION, HERO_SUBTITLE_ON_IMAGE, HERO_TITLE_ON_IMAGE } from "@/app/lib/hero";
 
 const HERO_BG = encodeURI(
   "/images/urinary incontinence/photo-1501527022782-000a8cd28122-2880w.jpg",
@@ -67,6 +67,9 @@ export function MenUrinaryIncontinencePageContent() {
           <h1 className={HERO_TITLE_ON_IMAGE}>
             URINARY INCONTINENCE
           </h1>
+          <p className={`mt-4 ${HERO_SUBTITLE_ON_IMAGE}`}>
+            Effective treatments for urinary urgency and incontinence.
+          </p>
           <div className="mt-8">
             <a href="#men-urinary-incontinence-contact" className={BTN_MAKE_APPOINTMENT_HERO}>
               Make Appointment

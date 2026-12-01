@@ -82,8 +82,7 @@ export function MaleSexualDysfunctionPageContent() {
             <p className={`mt-6 leading-relaxed ${HERO_SUBTITLE_ON_IMAGE}`}>
               Our experienced Urologists understand the negative symptoms of Erectile Dysfunction and
               Peyronie&apos;s Disease. Our staff has the skills and cutting edge technology for ED and
-              Peyronie&apos;s Disease. We are happy to offer ED treatments in both San Antonio and Austin,
-              Texas.
+              Peyronie&apos;s Disease. We are happy to offer ED treatments in San Antonio, Texas.
             </p>
             <div className="mt-8">
               <a href="#contact-male-sexual-dysfunction" className={BTN_MAKE_APPOINTMENT_HERO}>

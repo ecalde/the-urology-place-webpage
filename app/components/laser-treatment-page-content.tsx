@@ -6,6 +6,7 @@ import {
   HERO_AFTER_SLIDE_BASE,
   HERO_FIXED_BACKDROP,
   HERO_IMAGE_SECTION,
+  HERO_SUBTITLE_ON_IMAGE,
   HERO_TITLE_ON_IMAGE,
 } from "@/app/lib/hero";
 
@@ -62,6 +63,9 @@ export function LaserTreatmentPageContent() {
             <h1 className={HERO_TITLE_ON_IMAGE}>
               Laser treatment for BPH
             </h1>
+            <p className={`mt-4 ${HERO_SUBTITLE_ON_IMAGE}`}>
+              GreenLight and Thulium laser treatment for an enlarged prostate.
+            </p>
             <div className="mt-8">
               <Link
                 href="/men/enlarged-prostate/laser-treatment/contact-us"

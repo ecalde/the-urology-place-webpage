@@ -8,6 +8,7 @@ import {
   HERO_AFTER_SLIDE_BASE,
   HERO_FIXED_BACKDROP,
   HERO_IMAGE_SECTION,
+  HERO_SUBTITLE_ON_IMAGE,
   HERO_TITLE_ON_IMAGE,
 } from "@/app/lib/hero";
 
@@ -94,6 +95,9 @@ export function ProstaticArteryEmbolizationPageContent() {
             <h1 className={HERO_TITLE_ON_IMAGE}>
               Prostate Artery Embolization (PAE) in San Antonio, TX
             </h1>
+            <p className={`mt-4 ${HERO_SUBTITLE_ON_IMAGE}`}>
+              A non-surgical outpatient treatment for enlarged prostate symptoms.
+            </p>
             <div className="mt-8">
               <a href="#men-pae-contact" className={BTN_MAKE_APPOINTMENT_HERO}>
                 Make Appointment

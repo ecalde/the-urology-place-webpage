@@ -7,7 +7,7 @@ const pageStructuredData = {
   path: "/men/male-sexual-dysfunction/gainswave",
   title: "GAINSWave: Erectile Dysfunction, San Antonio",
   description:
-    "GAINSWave low-intensity shockwave therapy for erectile dysfunction — drug-free, non-invasive treatment at The Urology Place in San Antonio and Austin.",
+    "GAINSWave low-intensity shockwave therapy for erectile dysfunction — drug-free, non-invasive treatment at The Urology Place in San Antonio.",
 } as const;
 
 export const metadata = pageMetadata(pageStructuredData);

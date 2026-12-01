@@ -115,23 +115,9 @@ export const FAQ_ITEMS = [
     id: "where",
     question: "Where can I get GAINSWave therapy?",
     answer: (
-      <div className="space-y-4">
-        <p>
-          We offer GAINSWave in our San Antonio and Austin offices. Visit us at The Urology Place at 9618 Huebner
-          Rd Suite 120 or in Austin at 3810 Medical Parkway, Suite 219 Austin Texas 78756
-        </p>
-        <p>
-          <a
-            href="https://www.theurologyplace.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-blue-600 underline decoration-blue-600/80 underline-offset-2 hover:text-blue-700"
-          >
-            Visit our Austin website to learn more
-          </a>
-          .
-        </p>
-      </div>
+      <p>
+        We offer GAINSWave at The Urology Place, 9618 Huebner Rd Suite 120, San Antonio, Texas.
+      </p>
     ),
   },
 ] as const;

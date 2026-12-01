@@ -3,7 +3,7 @@ import { ClinicalStudiesList } from "@/app/components/clinical-studies-list";
 import { UrinaryIncontinenceStudiesSupplementary } from "@/app/components/urinary-incontinence-studies-supplementary";
 import { URINARY_INCONTINENCE_STUDY_ELIGIBILITY } from "@/app/data/clinical-study-eligibility";
 import { URINARY_INCONTINENCE_STUDIES } from "@/app/data/urinary-incontinence-studies";
-import { HERO_IMAGE_SECTION, HERO_TITLE_ON_IMAGE } from "@/app/lib/hero";
+import { HERO_IMAGE_SECTION, HERO_SUBTITLE_ON_IMAGE, HERO_TITLE_ON_IMAGE } from "@/app/lib/hero";
 import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
@@ -40,6 +40,9 @@ export default function UrinaryIncontinenceStudiesPage() {
         <div className="absolute inset-0 bg-slate-900/55" aria-hidden />
         <div className="relative z-10 mx-auto max-w-5xl text-center">
           <h1 className={HERO_TITLE_ON_IMAGE}>Urinary Incontinence Studies</h1>
+          <p className={`mx-auto mt-6 max-w-3xl leading-relaxed ${HERO_SUBTITLE_ON_IMAGE}`}>
+            Join us and participate in the new developments in medicine
+          </p>
         </div>
       </section>
 

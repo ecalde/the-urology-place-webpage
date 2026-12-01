@@ -6,9 +6,10 @@ import { YouTubeEmbed } from "@/app/components/youtube-embed";
 import { BTN_MAKE_APPOINTMENT_HERO, BTN_PRIMARY, BTN_PRIMARY_LARGE } from "@/app/lib/button-styles";
 import {
   HERO_AFTER_SLIDE_BASE,
-  HERO_EYEBROW_ON_IMAGE,
   HERO_FIXED_BACKDROP,
   HERO_IMAGE_SECTION,
+  HERO_SUBTITLE_ON_IMAGE,
+  HERO_TITLE_ON_IMAGE,
 } from "@/app/lib/hero";
 
 const HERO_BG = encodeURI("/images/gainswave/Testimonial+-+Facebook+D-2880w.png").replace(/\+/g, "%2B");
@@ -50,8 +51,8 @@ export function GainswavePageContent() {
         <section className={HERO_IMAGE_SECTION}>
           <div className="absolute inset-0 bg-slate-900/25" aria-hidden />
           <div className="relative z-10 mx-auto max-w-4xl text-center">
-            <h1 className="sr-only">GAINSWave</h1>
-            <p className={HERO_EYEBROW_ON_IMAGE}>
+            <h1 className={HERO_TITLE_ON_IMAGE}>GAINSWave</h1>
+            <p className={`mt-4 ${HERO_SUBTITLE_ON_IMAGE}`}>
               Low-intensity shockwave therapy
             </p>
             <div className="mt-8">

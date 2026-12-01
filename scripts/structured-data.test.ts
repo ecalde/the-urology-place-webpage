@@ -289,9 +289,11 @@ test("accordion FAQ text is the structured-data answer", () => {
   );
   assert.match(read("app/men/prostate-cancer/nuclear-medicine/page.tsx"), /faqs=\{FAQ_ENTRIES\}/);
   assert.match(read("app/men/bladder-cancer/page.tsx"), /faqs=\{FAQ_ENTRIES\}/);
-  const austin = gainswaveFaqs.find((item) => item.question.startsWith("Where can I get"));
-  assert.match(austin?.answer ?? "", /Visit our Austin website to learn more/);
-  assert.equal((austin?.answer ?? "").includes("theurologyplace.com"), false);
+  const gainswaveLocation = gainswaveFaqs.find((item) => item.question.startsWith("Where can I get"));
+  assert.match(gainswaveLocation?.answer ?? "", /9618 Huebner Rd Suite 120, San Antonio, Texas/);
+  assert.equal((gainswaveLocation?.answer ?? "").includes("Austin"), false);
+  assert.equal((gainswaveLocation?.answer ?? "").includes("3810"), false);
+  assert.equal((gainswaveLocation?.answer ?? "").includes("theurologyplace.com"), false);
   const pellets = hormoneFaqs.find((item) => item.question === "How can bioidentical hormones help me?");
   assert.match(pellets?.answer ?? "", /^Pellets can:\nIncrease energy/);
   assert.equal(

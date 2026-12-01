@@ -6,7 +6,6 @@ import { HormoneReplacementFaqAccordion } from "@/app/components/hormone-replace
 import { YouTubeEmbed } from "@/app/components/youtube-embed";
 import { BTN_MAKE_APPOINTMENT_HERO, BTN_PRIMARY } from "@/app/lib/button-styles";
 import {
-  HERO_EYEBROW_ON_IMAGE,
   HERO_IMAGE_SECTION_ALIGN_CONTENT,
   HERO_SUBTITLE_ON_IMAGE,
   HERO_TITLE_ON_IMAGE,
@@ -118,11 +117,8 @@ export default function HormoneReplacementTherapyPage() {
           <h1 className={HERO_TITLE_ON_IMAGE}>
             Female Hormone Replacement Therapy
           </h1>
-          <p className={`mt-3 ${HERO_SUBTITLE_ON_IMAGE}`}>
-            at The Urology Place
-          </p>
-          <p className={`mt-8 ${HERO_EYEBROW_ON_IMAGE}`}>
-            A NEW BEGINNING
+          <p className={`mt-4 ${HERO_SUBTITLE_ON_IMAGE}`}>
+            Our team has expertise in hormone replacement for women, including pellet therapy.
           </p>
           <div className="mt-8">
             <a href="#women-hrt-contact" className={BTN_MAKE_APPOINTMENT_HERO}>

@@ -1,153 +1,173 @@
 import type { GainswaveNewsItem } from "@/app/data/gainswave-in-the-news";
 import { GAINSWAVE_IN_THE_NEWS } from "@/app/data/gainswave-in-the-news";
-import { BTN_SECONDARY } from "@/app/lib/button-styles";
 import Image from "next/image";
 
-/** Shared shell: fixed height so every card matches in the grid (tall content scrolls inside). */
-const CARD_SHELL =
-  "flex h-[22rem] w-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm ring-1 ring-slate-100";
+function isArticle(item: GainswaveNewsItem): item is Extract<GainswaveNewsItem, { kind: "article" }> {
+  return item.kind === "article";
+}
 
-type ArticleLogoVariant = NonNullable<Extract<GainswaveNewsItem, { kind: "article" }>["logoVariant"]>;
+function isQuote(item: GainswaveNewsItem): item is Extract<GainswaveNewsItem, { kind: "quote" }> {
+  return item.kind === "quote";
+}
 
-const LOGO_BAND: Record<ArticleLogoVariant, string> = {
-  neutral: "bg-slate-800 text-white",
-  "mens-health": "bg-[#e31937] text-white",
-  maxim: "bg-black text-white",
-  researchgate: "bg-[#00ccb1] text-white",
-  journal: "bg-gradient-to-br from-amber-700 via-amber-600 to-amber-800 text-amber-50",
-};
+function isStat(item: GainswaveNewsItem): item is Extract<GainswaveNewsItem, { kind: "stat" }> {
+  return item.kind === "stat";
+}
 
-function ArticleNewsCard({
+function ExternalLinkIcon() {
+  return (
+    <svg className="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" aria-hidden>
+      <path
+        d="M6 14L14 6M14 6H8.5M14 6v5.5"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function ArticleCell({
   source,
   tagline,
   badge,
   href,
-  logoVariant = "neutral",
   image,
 }: Extract<GainswaveNewsItem, { kind: "article" }>) {
-  const bandClass = LOGO_BAND[logoVariant];
-
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`${CARD_SHELL} p-0 text-left transition hover:border-blue-200/90 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2`}
-    >
-      <div className={`relative h-24 w-full shrink-0 ${image ? "bg-slate-100" : bandClass}`}>
-        {image ? (
-          <Image
-            src={image.src}
-            alt={image.alt}
-            fill
-            className="object-cover"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          />
-        ) : (
-          <div className="flex h-full items-center justify-center px-4 text-center">
-            <span className="text-sm font-bold leading-tight tracking-tight sm:text-base">{source}</span>
-          </div>
-        )}
-      </div>
-      <div className="flex min-h-0 flex-1 flex-col p-6">
-        {badge ? (
-          <span className="mb-2 inline-flex w-fit shrink-0 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-slate-600">
-            {badge}
-          </span>
-        ) : null}
-        {image ? (
-          <h3 className="shrink-0 text-base font-semibold tracking-tight text-slate-900">{source}</h3>
-        ) : null}
-        <div className="min-h-0 flex-1 overflow-y-auto">
-          {tagline ? (
-            <p className={`text-sm leading-relaxed text-slate-600 ${image ? "mt-2" : "mt-1"}`}>{tagline}</p>
+    <li className="h-full bg-white">
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${source}${badge ? `, ${badge}` : ""} (opens in a new tab)`}
+        className="group flex h-full flex-col px-5 py-5 transition hover:bg-blue-50/70 focus:outline-none focus-visible:bg-blue-50/80 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500 md:px-6 md:py-6"
+      >
+        <div className="flex items-start gap-3">
+          {image ? (
+            <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-slate-100">
+              <Image src={image.src} alt={image.alt} fill className="object-cover" sizes="48px" />
+            </div>
           ) : null}
+          <div className="min-w-0 flex-1">
+            <h3 className="text-base font-semibold leading-snug tracking-tight text-slate-900 group-hover:text-blue-800">
+              {source}
+            </h3>
+            {badge ? (
+              <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-blue-700">{badge}</p>
+            ) : null}
+            {tagline ? <p className="mt-2 text-sm leading-relaxed text-slate-600">{tagline}</p> : null}
+          </div>
         </div>
-        <span
-          className={`${BTN_SECONDARY} mt-4 inline-flex w-fit shrink-0 text-xs sm:text-sm`}
-        >
+        <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700">
           Read more
+          <span className="transition motion-safe:group-hover:translate-x-0.5">
+            <ExternalLinkIcon />
+          </span>
+          <span className="sr-only">, opens in a new tab</span>
         </span>
-      </div>
-    </a>
+      </a>
+    </li>
   );
-}
-
-function QuoteNewsCard({ quote, attribution }: Extract<GainswaveNewsItem, { kind: "quote" }>) {
-  return (
-    <div
-      className={`${CARD_SHELL} cursor-default p-6`}
-      role="figure"
-      aria-label={attribution ? `Patient quote, ${attribution}` : "Patient quote"}
-    >
-      <div className="flex min-h-0 flex-1 flex-col border-l-4 border-teal-600/80 pl-4">
-        <blockquote className="min-h-0 flex-1 overflow-y-auto text-sm leading-relaxed text-slate-800 md:text-[15px]">
-          <span className="font-serif text-2xl leading-none text-teal-700/90" aria-hidden>
-            &ldquo;
-          </span>
-          <span className="italic">{quote}</span>
-          <span className="font-serif text-2xl leading-none text-teal-700/90" aria-hidden>
-            &rdquo;
-          </span>
-        </blockquote>
-        {attribution ? (
-          <footer className="mt-4 shrink-0 text-xs font-semibold uppercase tracking-wide text-slate-500">
-            — {attribution}
-          </footer>
-        ) : null}
-      </div>
-    </div>
-  );
-}
-
-function StatNewsCard({ value, description }: Extract<GainswaveNewsItem, { kind: "stat" }>) {
-  return (
-    <div
-      className={`${CARD_SHELL} cursor-default bg-gradient-to-b from-slate-50 to-white p-6`}
-      role="group"
-      aria-label={`${value} ${description}`}
-    >
-      <div className="flex flex-1 flex-col items-center justify-center text-center">
-        <p className="text-4xl font-bold tracking-tight text-slate-900 md:text-[2.75rem]">{value}</p>
-        <p className="mt-4 max-w-[16rem] text-sm leading-relaxed text-slate-600">{description}</p>
-      </div>
-    </div>
-  );
-}
-
-function GainswaveNewsCard({ item }: { item: GainswaveNewsItem }) {
-  switch (item.kind) {
-    case "article":
-      return <ArticleNewsCard {...item} />;
-    case "quote":
-      return <QuoteNewsCard {...item} />;
-    case "stat":
-      return <StatNewsCard {...item} />;
-    default: {
-      const _exhaustive: never = item;
-      return _exhaustive;
-    }
-  }
 }
 
 export function GainswaveInTheNewsSection() {
+  const articles = GAINSWAVE_IN_THE_NEWS.filter(isArticle);
+  const quotes = GAINSWAVE_IN_THE_NEWS.filter(isQuote);
+  const stats = GAINSWAVE_IN_THE_NEWS.filter(isStat);
+
   return (
-    <section className="relative border-t border-slate-200 bg-slate-50/90">
+    <section
+      className="relative border-t border-slate-200 bg-slate-50"
+      aria-labelledby="gainswave-in-the-news-heading"
+    >
       <div className="mx-auto max-w-6xl px-6 py-14 md:py-20">
-        <h2 className="text-center text-2xl font-bold tracking-tight text-blue-700 md:text-3xl">In the news</h2>
-        <p className="mt-2 text-center text-sm text-slate-600">
-          Press coverage, research context, and highlights — plus perspectives from men who&apos;ve explored care.
-        </p>
-        <p className="mx-auto mt-3 max-w-2xl text-center text-xs text-slate-500">
-          Outlet cards open in a new tab. Quotes and statistics are for reading on this page only.
-        </p>
-        <ul className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {GAINSWAVE_IN_THE_NEWS.map((item, index) => (
-            <li key={index} className="min-w-0">
-              <GainswaveNewsCard item={item} />
-            </li>
-          ))}
-        </ul>
+        <header className="mx-auto max-w-2xl text-center">
+          <h2
+            id="gainswave-in-the-news-heading"
+            className="text-2xl font-bold tracking-tight text-blue-700 md:text-3xl"
+          >
+            In the news
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-slate-600 md:text-[15px]">
+            Press coverage, research context, and highlights — plus perspectives from men who&apos;ve explored care.
+          </p>
+          <p className="mt-2 text-xs leading-relaxed text-slate-500">
+            Outlet links open in a new tab. Quotes and statistics are for reading on this page only.
+          </p>
+        </header>
+
+        {stats.length > 0 || articles.length > 0 ? (
+          <div className="mt-10 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            {stats.length > 0 ? (
+              <ul className="grid gap-px bg-slate-200 sm:grid-cols-2">
+                {stats.map((item) => (
+                  <li key={item.value} className="bg-slate-50 px-6 py-6 md:px-8 md:py-8">
+                    <p className="text-4xl font-bold leading-none tracking-tight text-blue-700 tabular-nums md:text-5xl">
+                      {item.value}
+                    </p>
+                    <p className="mt-3 max-w-md text-sm leading-relaxed text-pretty text-slate-600 md:text-[15px]">
+                      {item.description}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+
+            {articles.length > 0 ? (
+              <>
+                <div
+                  className={`border-slate-200 px-5 py-3.5 md:px-6 ${stats.length > 0 ? "border-t" : ""}`}
+                >
+                  <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+                    Press and research
+                  </h3>
+                </div>
+                <ul className="grid gap-px border-t border-slate-200 bg-slate-200 sm:grid-cols-2 lg:grid-cols-3">
+                  {articles.map((item) => (
+                    <ArticleCell key={item.href} {...item} />
+                  ))}
+                </ul>
+              </>
+            ) : null}
+          </div>
+        ) : null}
+
+        {quotes.length > 0 ? (
+          <div className="mt-14 md:mt-16">
+            <h3 className="text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+              In their words
+            </h3>
+            <div className="mx-auto mt-8 grid max-w-5xl gap-10 md:mt-10 md:grid-cols-2 md:gap-0">
+              {quotes.map((item, index) => (
+                <figure
+                  key={item.attribution ?? item.quote}
+                  className={
+                    index % 2 === 0
+                      ? "md:border-r md:border-slate-200 md:pr-10 lg:pr-14"
+                      : "md:pl-10 lg:pl-14"
+                  }
+                >
+                  <blockquote>
+                    <p className="font-serif text-xl italic leading-relaxed text-slate-800 md:text-2xl md:leading-snug">
+                      <span className="mr-1 not-italic text-blue-600" aria-hidden>
+                        &ldquo;
+                      </span>
+                      {item.quote}
+                      <span className="not-italic text-blue-600" aria-hidden>
+                        &rdquo;
+                      </span>
+                    </p>
+                  </blockquote>
+                  {item.attribution ? (
+                    <figcaption className="mt-5 text-sm font-semibold text-slate-700">{item.attribution}</figcaption>
+                  ) : null}
+                </figure>
+              ))}
+            </div>
+          </div>
+        ) : null}
       </div>
     </section>
   );

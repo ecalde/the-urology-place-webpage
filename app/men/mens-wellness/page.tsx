@@ -94,7 +94,7 @@ export default function MensWellnessPage() {
               How can The Urology Place help me?
             </h2>
             <p className="mt-6 text-slate-700 leading-relaxed">
-              Our team of providers are led by a Board Certified Urologist with expanded skills into sexual wellness, and hormonal optimization. Our team stays current on the latest medical advancements to help our patients get the best possible care. We are happy to provide care in San Antonio and Austin, Texas.
+              Our team of providers are led by a Board Certified Urologist with expanded skills into sexual wellness, and hormonal optimization. Our team stays current on the latest medical advancements to help our patients get the best possible care. We are happy to provide care in San Antonio, Texas.
             </p>
             <div className="mt-10 flex justify-center">
               <div className="relative h-64 w-full max-w-xl overflow-hidden rounded-xl bg-slate-200 md:h-80">

@@ -10,7 +10,7 @@ const pageStructuredData = {
   path: "/men",
   title: "Men's Urology in San Antonio",
   description:
-    "Men's urologic care in San Antonio and Austin, including prostate cancer, enlarged prostate, sexual health, vasectomy, bladder cancer, and kidney stones.",
+    "Men's urologic care in San Antonio, including prostate cancer, enlarged prostate, sexual health, vasectomy, bladder cancer, and kidney stones.",
 } as const;
 
 export const metadata = pageMetadata(pageStructuredData);
@@ -35,7 +35,7 @@ export default async function MenPage() {
       <CategoryOverview
         heroStyle={heroCoverStyle.building}
         title="Men's Urologic Care"
-        subtitle="Prostate, bladder, kidney, and sexual health care at The Urology Place in San Antonio and Austin."
+        subtitle="Prostate, bladder, kidney, and sexual health care at The Urology Place in San Antonio."
         sectionTitle="Men's services"
         intro="Board-certified urologists at The Urology Place treat prostate cancer, enlarged prostate, bladder cancer, kidney stones, urinary symptoms, and men's sexual and hormonal health. Choose a topic below to learn how we evaluate and treat it."
         cards={cards}

@@ -5,7 +5,7 @@ import { YouTubeEmbed } from "@/app/components/youtube-embed";
 import { BPH_STUDIES } from "@/app/data/bph-studies";
 import { BPH_STAGE_ILLUSTRATIONS } from "@/app/data/bph-stage-illustrations";
 import { BPH_STUDY_ELIGIBILITY } from "@/app/data/clinical-study-eligibility";
-import { HERO_IMAGE_SECTION, HERO_TITLE_BPH_TRIALS } from "@/app/lib/hero";
+import { HERO_IMAGE_SECTION, HERO_SUBTITLE_ON_IMAGE, HERO_TITLE_BPH_TRIALS } from "@/app/lib/hero";
 import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
@@ -55,6 +55,9 @@ export default function BphStudiesPage() {
           <h1 className={HERO_TITLE_BPH_TRIALS}>
             Benign Prostatic Hyperplasia (BPH) Studies
           </h1>
+          <p className={`mx-auto mt-6 max-w-3xl leading-relaxed ${HERO_SUBTITLE_ON_IMAGE}`}>
+            Join us and participate in the new developments in medicine
+          </p>
         </div>
       </section>
 

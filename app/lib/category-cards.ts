@@ -39,7 +39,7 @@ type CardMedia = {
 const CARD_MEDIA: Record<string, CardMedia> = {
   "/men/mens-wellness": {
     description:
-      "Sexual function and hormonal optimization with board-certified urologists in San Antonio and Austin.",
+      "Sexual function and hormonal optimization with board-certified urologists in San Antonio.",
     imagePath: "/images/men/MenWellness.jpg",
     reusesDestinationHero: true,
   },
@@ -88,7 +88,7 @@ const CARD_MEDIA: Record<string, CardMedia> = {
   },
   "/men/male-sexual-dysfunction": {
     description:
-      "Erectile dysfunction, Peyronie's disease, GAINSWave, and varicocele care in San Antonio and Austin.",
+      "Erectile dysfunction, Peyronie's disease, GAINSWave, and varicocele care in San Antonio.",
     imagePath:
       "/images/male sexual dysfunction/photo-1525206809752-65312b959c88-2880w.jpg",
     reusesDestinationHero: true,

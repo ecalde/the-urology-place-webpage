@@ -5,6 +5,7 @@ import {
   HERO_AFTER_SLIDE_BASE,
   HERO_FIXED_BACKDROP,
   HERO_IMAGE_SECTION,
+  HERO_SUBTITLE_ON_IMAGE,
   HERO_TITLE_ON_IMAGE,
 } from "@/app/lib/hero";
 
@@ -61,6 +62,9 @@ export function VanquishPageContent() {
           <div className="absolute inset-0 bg-slate-900/45" aria-hidden />
           <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
             <h1 className={HERO_TITLE_ON_IMAGE}>Vanquish Water Vapor Therapy in San Antonio, TX</h1>
+            <p className={`mt-4 ${HERO_SUBTITLE_ON_IMAGE}`}>
+              Minimally invasive water vapor therapy for targeted prostate tissue.
+            </p>
             <div className="mt-8">
               <a href="#vanquish-contact" className={BTN_MAKE_APPOINTMENT_HERO}>
                 Make Appointment
