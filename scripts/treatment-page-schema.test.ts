@@ -375,6 +375,11 @@ test("contact form fields use the shared appointment reason list", () => {
     /Turn it off only when this page should not embed the patient form/,
   );
   assert.equal(initialValue(visibility), "unlisted");
+  const newBadge = fieldOf("treatmentPage", "showNewBadge");
+  assert.equal(newBadge.type?.name, "boolean");
+  assert.equal(initialValue(newBadge), false);
+  assert.match(descriptionOf(newBadge), /Radiation Treatments/);
+  assert.match(descriptionOf(newBadge), /Visibility is Public/);
   assert.equal(previous.hidden ?? previous.type?.hidden, true);
   assert.equal(previous.readOnly ?? previous.type?.readOnly, true);
   assert.deepEqual(optionValues(fieldOf("treatmentPage", "section")), ["men", "women"]);

@@ -23,6 +23,7 @@ export const TREATMENT_NAV_QUERY = `*[
   parentPath,
   "slug": slug.current,
   sortOrder,
+  showNewBadge,
   visibility
 }`;
 
@@ -34,6 +35,7 @@ export type TreatmentNavLink = {
   parentPath: string;
   slug: string;
   sortOrder: number;
+  showNewBadge: boolean;
   href: string;
 };
 
@@ -116,6 +118,7 @@ export function readTreatmentNavItems(rows: unknown): TreatmentNavLink[] {
       parentPath,
       slug,
       sortOrder: sortOrderValue(record.sortOrder),
+      showNewBadge: record.showNewBadge === true,
       href,
     });
   }
@@ -157,11 +160,40 @@ function findNode(
   return undefined;
 }
 
+const NEW_BADGE_LABEL = "New";
+
+function treatmentNavChild(item: TreatmentNavLink): TreatmentNavTreeNode {
+  return {
+    label: item.menuLabel,
+    href: item.href,
+    ...(item.showNewBadge ? { badgeLabel: NEW_BADGE_LABEL } : {}),
+  };
+}
+
 /**
- * Append public CMS links to a copy of the hardcoded tree.
+ * Place a New link with the other New links in that list.
+ * Links without the badge stay at the end. Existing links keep their order.
+ */
+function insertTreatmentNavChild(
+  parent: TreatmentNavTreeNode,
+  child: TreatmentNavTreeNode,
+) {
+  const children = parent.children ?? [];
+  if (!child.badgeLabel) {
+    parent.children = [...children, child];
+    return;
+  }
+  let insertAt = 0;
+  while (insertAt < children.length && children[insertAt]?.badgeLabel) insertAt += 1;
+  parent.children = [...children.slice(0, insertAt), child, ...children.slice(insertAt)];
+}
+
+/**
+ * Add public CMS links to a copy of the hardcoded tree.
  * Existing labels, order, and addresses are left as they are.
- * A parented page is inserted under its hub. A top-level page is appended
- * to Men or Women. A hub that is not in the tree is skipped.
+ * A parented page is inserted under its hub. A top-level page is added
+ * to Men or Women. A page marked New is placed with the other New links.
+ * A hub that is not in the tree is skipped.
  */
 export function mergeTreatmentNav<T extends TreatmentNavTreeNode>(
   staticTree: readonly T[],
@@ -178,10 +210,7 @@ export function mergeTreatmentNav<T extends TreatmentNavTreeNode>(
       ? findNode(section.children, `/${item.section}/${item.parentPath}`)
       : section;
     if (!parent) continue;
-    parent.children = [
-      ...(parent.children ?? []),
-      { label: item.menuLabel, href: item.href },
-    ];
+    insertTreatmentNavChild(parent, treatmentNavChild(item));
     hrefs.add(item.href);
   }
   return tree;

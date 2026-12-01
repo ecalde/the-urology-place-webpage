@@ -78,6 +78,7 @@ function row(values: {
   menuLabel?: string;
   cardDescription?: string;
   sortOrder?: number;
+  showNewBadge?: boolean;
   visibility?: string;
   _id?: string;
 }) {
@@ -90,6 +91,7 @@ function row(values: {
     parentPath: values.parentPath ?? "",
     slug: values.slug,
     sortOrder: values.sortOrder ?? 0,
+    showNewBadge: values.showNewBadge,
     visibility: values.visibility ?? "public",
   };
 }
@@ -107,6 +109,7 @@ test("the nav query is a small cached public projection", () => {
   assert.match(query, /menuLabel/);
   assert.match(query, /cardDescription/);
   assert.match(query, /sortOrder/);
+  assert.match(query, /showNewBadge/);
   assert.doesNotMatch(query, /\bbody\b|\bhero\b|portableText|treatmentRichText|treatmentFaq/);
 
   const plan = planTreatmentRevalidation({
@@ -233,6 +236,7 @@ test("published public rows are kept and hidden rows are dropped", () => {
   assert.equal(erectile.menuLabel, "Erectile Dysfunction");
   assert.equal(erectile.title, "Erectile Dysfunction");
   assert.equal(erectile.cardDescription.length, 200);
+  assert.equal(erectile.showNewBadge, false);
   assert.equal(readTreatmentNavItems({ result: [] }).length, 0);
   assert.equal(readTreatmentNavItems(null).length, 0);
 });
@@ -304,6 +308,7 @@ test("cms links append under the right section without moving hardcoded links", 
     parentPath: "not-a-hub",
     slug: "missing-hub",
     sortOrder: 0,
+    showNewBadge: false,
     href: "/men/not-a-hub/missing-hub",
   };
 
@@ -366,6 +371,73 @@ test("cms links append under the right section without moving hardcoded links", 
   assert.equal(women.children.at(-1)?.href, "/women/pelvic-floor-visit");
   assert.equal(findHref(merged, "/men/not-a-hub/missing-hub"), undefined);
   assert.equal(findHref(merged, "/men/vasectomy")?.label, "Vasectomy");
+});
+
+test("a public page can show the New badge beside its menu label", () => {
+  const items = readTreatmentNavItems([
+    row({
+      title: "Evening clinic",
+      menuLabel: "Evening clinic",
+      section: "men",
+      slug: "evening-clinic",
+      sortOrder: 0,
+    }),
+    row({
+      title: "Focal therapy",
+      menuLabel: "Focal therapy",
+      section: "men",
+      parentPath: "prostate-cancer",
+      slug: "focal-therapy",
+      sortOrder: 2,
+      showNewBadge: true,
+    }),
+    row({
+      title: "Later focal visit",
+      menuLabel: "Later focal visit",
+      section: "men",
+      parentPath: "prostate-cancer",
+      slug: "later-focal-visit",
+      sortOrder: 3,
+      showNewBadge: true,
+    }),
+    row({
+      title: "Pelvic floor visit",
+      menuLabel: "Pelvic floor visit",
+      section: "women",
+      slug: "pelvic-floor-visit",
+      sortOrder: 1,
+      showNewBadge: false,
+    }),
+    row({
+      title: "Hidden new page",
+      section: "men",
+      slug: "hidden-new-page",
+      showNewBadge: true,
+      visibility: "unlisted",
+    }),
+  ]);
+  const focal = items.find((item) => item.slug === "focal-therapy");
+  assert.equal(focal?.showNewBadge, true);
+  assert.equal(items.find((item) => item.slug === "evening-clinic")?.showNewBadge, false);
+  assert.equal(items.some((item) => item.slug === "hidden-new-page"), false);
+
+  const merged = mergeTreatmentNav(NAV_ITEMS_SORTED, items);
+  const prostate = findHref(merged, "/men/prostate-cancer");
+  const originalProstate = findHref(NAV_ITEMS_SORTED, "/men/prostate-cancer");
+  assert.ok(prostate?.children);
+  assert.ok(originalProstate?.children);
+  const newLabels = prostate.children.filter((item) => item.badgeLabel === "New").map((item) => item.label);
+  assert.deepEqual(newLabels.slice(0, 2), ["Radiation Treatments", "Vanquish (Water Vapor Ablation)"]);
+  assert.deepEqual(newLabels.slice(2), ["Focal therapy", "Later focal visit"]);
+  const withoutNew = prostate.children.filter((item) => !item.badgeLabel);
+  const originalWithoutNew = originalProstate.children.filter((item) => !item.badgeLabel);
+  assert.deepEqual(
+    withoutNew.slice(0, originalWithoutNew.length),
+    originalWithoutNew,
+  );
+  assert.equal(findHref(merged, "/men/prostate-cancer/focal-therapy")?.badgeLabel, "New");
+  assert.equal(findHref(merged, "/women/pelvic-floor-visit")?.badgeLabel, undefined);
+  assert.equal(findHref(merged, "/men/hidden-new-page"), undefined);
 });
 
 test("section cards list top-level public pages and the sitemap skips hidden paths", () => {

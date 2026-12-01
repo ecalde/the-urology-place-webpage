@@ -126,6 +126,15 @@ export const treatmentPageType = defineType({
       description: 'Label in the menu. Leave this blank to use the page title.',
     }),
     defineField({
+      name: 'showNewBadge',
+      title: 'Show New badge',
+      type: 'boolean',
+      group: 'content',
+      description:
+        'Shows the New label next to this page in the menu, the same label used by Radiation Treatments. It appears only when Visibility is Public. Existing menu links keep their current order, and this page is placed with the other New links.',
+      initialValue: false,
+    }),
+    defineField({
       name: 'cardDescription',
       title: 'Card description',
       type: 'text',
@@ -305,17 +314,19 @@ export const treatmentPageType = defineType({
       parentPath: 'parentPath',
       slug: 'slug.current',
       visibility: 'visibility',
+      showNewBadge: 'showNewBadge',
       media: 'hero.image',
     },
-    prepare({title, section, parentPath, slug, visibility, media}) {
+    prepare({title, section, parentPath, slug, visibility, showNewBadge, media}) {
       const path =
         isTreatmentSection(section) && typeof slug === 'string' && slug
           ? formatTreatmentPath(section, parentPath, slug)
           : 'Address not set'
       const listed = visibility === 'public' ? 'Public' : 'Unlisted'
+      const badge = showNewBadge ? ' · New' : ''
       return {
         title: title || 'Untitled treatment',
-        subtitle: `${listed} · ${path}`,
+        subtitle: `${listed}${badge} · ${path}`,
         media,
       }
     },
