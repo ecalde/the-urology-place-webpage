@@ -1,14 +1,10 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ClinicMapEmbed } from "@/app/components/clinic-map-embed";
 import { BTN_ICON_PRIMARY } from "@/app/lib/button-styles";
 import {
   CLINIC_CITY_LINE,
   CLINIC_EMAIL,
-  CLINIC_LOGO_HEIGHT,
-  CLINIC_LOGO_PATH,
-  CLINIC_LOGO_WIDTH,
   CLINIC_BUSINESS_HOURS_ROWS,
   CLINIC_OFFICE_FAX,
   CLINIC_PHONE,
@@ -36,24 +32,25 @@ export function Footer() {
   return (
     <footer className="relative z-30 bg-slate-50" role="contentinfo">
       <div className="h-1 bg-blue-600" aria-hidden />
-      <div className="mx-auto max-w-6xl px-4 py-12 md:px-6 md:py-16">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+      <div className="mx-auto max-w-6xl px-4 py-6 md:px-6">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           <div className="sm:col-span-2 lg:col-span-5">
-            <Link
-              href="/"
-              className="inline-flex rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50"
-            >
-              <Image
-                src={CLINIC_LOGO_PATH}
-                alt={SITE_NAME}
-                width={CLINIC_LOGO_WIDTH}
-                height={CLINIC_LOGO_HEIGHT}
-                sizes="200px"
-                className="h-16 w-auto"
-              />
-            </Link>
+            <div className="flex flex-wrap gap-2">
+              {CLINIC_SOCIAL_PROFILES.map(({ label, href }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={BTN_ICON_PRIMARY}
+                  aria-label={label}
+                >
+                  <SocialIcon label={label} />
+                </a>
+              ))}
+            </div>
 
-            <ul className="mt-8 space-y-5">
+            <ul className="mt-3 space-y-2.5">
               <Detail icon={<PhoneIcon />} label="Phone">
                 <a href={clinicPhoneTelHref()} className={TEXT_LINK}>
                   {CLINIC_PHONE}
@@ -83,20 +80,20 @@ export function Footer() {
 
           <div className="lg:col-span-3">
             <h2 className={SECTION_LABEL}>Hours</h2>
-            <dl className="mt-4 divide-y divide-slate-200 border-y border-slate-200">
+            <dl className="mt-3 w-max divide-y divide-slate-200 border-y border-slate-200 text-sm">
               {CLINIC_BUSINESS_HOURS_ROWS.map((row) => (
                 <div
                   key={row.days}
-                  className="flex items-baseline justify-between gap-4 py-3 text-sm"
+                  className="grid grid-cols-[6.75rem_max-content] items-center py-2"
                 >
                   <dt className="text-slate-500">{row.days}</dt>
-                  <dd className="text-right font-medium text-slate-900">{row.hours}</dd>
+                  <dd className="font-medium text-slate-900">{row.hours}</dd>
                 </div>
               ))}
             </dl>
 
-            <h2 className={`${SECTION_LABEL} mt-10`}>Site Links</h2>
-            <ul className="mt-4 space-y-2.5">
+            <h2 className={`${SECTION_LABEL} mt-6`}>Site Links</h2>
+            <ul className="mt-2.5 space-y-1.5">
               {SITE_LINKS.map(({ label, href }) => (
                 <li key={href}>
                   <Link href={href} className={`text-sm ${TEXT_LINK}`}>
@@ -107,37 +104,18 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-4 lg:pl-24">
             <h2 className={SECTION_LABEL}>Location</h2>
             <ClinicMapEmbed
-              height={200}
-              frameClassName="mt-4 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200"
+              height={128}
+              frameClassName="mt-3 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200"
             />
-
-            <h2 className={`${SECTION_LABEL} mt-8`}>Follow Us</h2>
-            <p className="mt-2 max-w-xs text-sm leading-relaxed text-slate-600">
-              Get fresh, cutting edge health news from us
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {CLINIC_SOCIAL_PROFILES.map(({ label, href }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={BTN_ICON_PRIMARY}
-                  aria-label={label}
-                >
-                  <SocialIcon label={label} />
-                </a>
-              ))}
-            </div>
           </div>
         </div>
       </div>
 
       <div className="border-t border-slate-200 bg-white">
-        <p className="mx-auto max-w-6xl px-4 py-4 text-xs text-slate-500 md:px-6">
+        <p className="mx-auto max-w-6xl px-4 py-3 text-xs text-slate-500 md:px-6">
           © {year} {SITE_NAME}
         </p>
       </div>
@@ -155,13 +133,13 @@ function Detail({
   children: ReactNode;
 }) {
   return (
-    <li className="flex gap-3">
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-blue-600 shadow-sm ring-1 ring-slate-200">
+    <li className="flex items-start gap-2.5">
+      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-blue-600 shadow-sm ring-1 ring-slate-200">
         {icon}
       </span>
-      <div className="min-w-0 pt-0.5">
+      <div className="grid min-w-0 grid-cols-[4.25rem_minmax(0,1fr)] items-baseline gap-x-2 pt-1 text-sm leading-5">
         <p className="text-xs font-medium text-slate-500">{label}</p>
-        <div className="mt-0.5 text-sm leading-5 text-slate-900">{children}</div>
+        <div className="text-slate-900">{children}</div>
       </div>
     </li>
   );
