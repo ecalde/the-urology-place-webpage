@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { SanityCdnImage } from "@/app/components/sanity-cdn-image";
-import { BTN_ICON_SECONDARY, BTN_PRIMARY } from "@/app/lib/button-styles";
+import { BTN_PRIMARY } from "@/app/lib/button-styles";
 
 export type HomeAnnouncementCard = {
   _id: string;
@@ -17,6 +17,17 @@ export type HomeAnnouncementCard = {
 
 const AUTO_ADVANCE_MS = 10_000;
 const PAUSE_AFTER_MANUAL_MS = 30_000;
+
+/** Larger than the shared icon button so these stay easy to tap. */
+const CAROUSEL_ARROW =
+  "flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-blue-600 bg-white text-blue-600 shadow-md transition hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 md:h-14 md:w-14";
+
+/**
+ * Centered on the photo on small screens, then beside the card from `md` up.
+ * `100cqw * 5/16` is the vertical middle of the 16:10 image.
+ */
+const CAROUSEL_ARROW_SLOT =
+  "absolute top-[calc(100cqw*5/16)] z-10 -translate-y-1/2 md:static md:top-auto md:z-auto md:translate-none";
 
 function isExternalUrl(url: string) {
   return /^https?:\/\//i.test(url);
@@ -160,16 +171,16 @@ export function HomeWhatsNewSlider({
         Slide {activeIndex + 1} of {n}: {current.title}
       </p>
 
-      <div className="flex items-stretch gap-3 md:gap-5">
+      <div className="@container relative flex items-center md:gap-5">
         {n > 1 ? (
           <button
             type="button"
             onClick={() => goDelta(-1)}
-            className={BTN_ICON_SECONDARY}
+            className={`${CAROUSEL_ARROW} ${CAROUSEL_ARROW_SLOT} left-3 md:left-auto`}
             aria-label="Previous announcement"
           >
             <svg
-              className="h-5 w-5"
+              className="h-6 w-6 md:h-7 md:w-7"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -184,7 +195,7 @@ export function HomeWhatsNewSlider({
             </svg>
           </button>
         ) : (
-          <span className="w-10 shrink-0 md:w-11" aria-hidden />
+          <span className="hidden w-14 shrink-0 md:block" aria-hidden />
         )}
 
         <div className="min-w-0 flex-1 overflow-hidden rounded-2xl pb-1">
@@ -242,11 +253,11 @@ export function HomeWhatsNewSlider({
           <button
             type="button"
             onClick={() => goDelta(1)}
-            className={BTN_ICON_SECONDARY}
+            className={`${CAROUSEL_ARROW} ${CAROUSEL_ARROW_SLOT} right-3 md:right-auto`}
             aria-label="Next announcement"
           >
             <svg
-              className="h-5 w-5"
+              className="h-6 w-6 md:h-7 md:w-7"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -261,7 +272,7 @@ export function HomeWhatsNewSlider({
             </svg>
           </button>
         ) : (
-          <span className="w-10 shrink-0 md:w-11" aria-hidden />
+          <span className="hidden w-14 shrink-0 md:block" aria-hidden />
         )}
       </div>
 

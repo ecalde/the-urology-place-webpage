@@ -9,6 +9,7 @@ import { PatientReviewCarousel } from "./components/patient-review-carousel";
 import { HomeContactSection } from "./components/home-contact-section";
 import { FeaturedSanAntonioMedicineArticle } from "./components/featured-san-antonio-medicine-article";
 import { PageJsonLd } from "./components/page-json-ld";
+import { YouTubeEmbed } from "./components/youtube-embed";
 import { BTN_MAKE_APPOINTMENT_HERO, BTN_PRIMARY } from "./lib/button-styles";
 import {
   HERO_IMAGE_SECTION,
@@ -153,13 +154,35 @@ export default async function HomePage() {
 
       <FeaturedSanAntonioMedicineArticle />
 
-      {/* What&apos;s New — Sanity-driven card slider */}
+      {/* What&apos;s New — featured video, then Sanity-driven card slider */}
       <section className="border-t border-slate-200 bg-slate-50/50">
         <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
           <h2 className="text-center text-2xl font-bold tracking-tight text-blue-700 md:text-3xl">
             What&apos;s New at The Urology Place?
           </h2>
-          <div className="mt-10 md:mt-12">
+          <article className="mx-auto mt-10 max-w-4xl md:mt-12">
+            <h3 className="text-center text-xl font-bold tracking-tight text-blue-700 md:text-2xl">
+              Hypertension: A Conversation with Dr. Kella and Dr. Sharaf
+            </h3>
+            <p className="mx-auto mt-4 max-w-3xl text-center leading-relaxed text-slate-700">
+              High blood pressure usually causes no symptoms until it has
+              already caused damage. In this conversation, Dr. Naveen Kella and
+              interventional nephrologist Dr. Rashid Sharaf discuss how common
+              hypertension is, why it is so hard to control, current blood
+              pressure goals, and new treatment approaches being studied. For
+              education only — not medical advice.
+            </p>
+            <div className="mt-8 overflow-hidden rounded-2xl shadow-lg ring-1 ring-slate-200/80">
+              <YouTubeEmbed
+                videoId="_yfg-Sl_qAk"
+                title="Hypertension: Why a Urologist and a Kidney Doctor Are Treating High Blood Pressure Together"
+              />
+            </div>
+          </article>
+          <h3 className="mt-14 text-center text-lg font-bold tracking-tight text-blue-700 md:mt-16 md:text-xl">
+            The Latest from The Urology Place
+          </h3>
+          <div className="mt-8 md:mt-10">
             <HomeWhatsNewSlider cards={whatsNewCards} />
           </div>
         </div>
