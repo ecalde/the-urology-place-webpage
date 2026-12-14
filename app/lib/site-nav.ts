@@ -159,6 +159,7 @@ export const SITE_NAV_ITEMS: SiteNavItem[] = [
       { label: "Physician Referral", href: "/patient-resources/physician-referral" },
       { label: "Patient Portal", href: "/patient-resources/patient-portal" },
       { label: "Insurance", href: "/patient-resources/insurance" },
+      { label: "Surgery Scheduling", href: "/patient-resources/surgery-scheduling" },
       { label: "Out of Town Patients", href: "/patient-resources/out-of-town-patients" },
       { label: "Blog", href: "/patient-resources/blog" },
       { label: "Order Supplements", href: THORNE_DISPENSARY_URL },

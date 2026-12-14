@@ -8,7 +8,7 @@ const pageStructuredData = {
   path: "/patient-resources",
   title: "Patient Resources in San Antonio",
   description:
-    "Patient resources for The Urology Place in San Antonio, including contact, insurance, the patient portal, referrals, and policies.",
+    "Patient resources for The Urology Place in San Antonio, including contact, insurance, surgery scheduling, the patient portal, referrals, and policies.",
 } as const;
 
 export const metadata = pageMetadata(pageStructuredData);
@@ -24,9 +24,9 @@ export default function PatientResourcesPage() {
       <CategoryOverview
         heroStyle={heroCoverStyle.building}
         title="Patient Resources"
-        subtitle="Contact, insurance, the patient portal, referrals, and policies."
+        subtitle="Contact, insurance, surgery scheduling, the patient portal, referrals, and policies."
         sectionTitle="Resources"
-        intro="Find contact information, insurance, the patient portal, referrals, policies, and help planning a visit from out of town."
+        intro="Find contact information, insurance, surgery scheduling, the patient portal, referrals, policies, and help planning a visit from out of town."
         cards={categoryOverviewCards("/patient-resources")}
       />
     </>

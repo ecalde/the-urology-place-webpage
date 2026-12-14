@@ -192,6 +192,12 @@ const CARD_MEDIA: Record<string, CardMedia> = {
     imagePath: "/images/insurance/photo-1521540124319-66c09f0d5999-2880w.jpg",
     reusesDestinationHero: true,
   },
+  "/patient-resources/surgery-scheduling": {
+    description:
+      "How surgery is scheduled at The Urology Place, from insurance verification through written instructions and follow-up.",
+    imagePath: "/images/prostate cancer/OR+PICTURE-2880w.JPG",
+    reusesDestinationHero: true,
+  },
   "/patient-resources/out-of-town-patients": {
     description:
       "Many patients visit from across the country for procedures with Dr. Naveen Kella in San Antonio.",

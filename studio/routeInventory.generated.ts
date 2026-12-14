@@ -540,6 +540,14 @@ export const routeInventory: RouteInventoryEntry[] = [
     "sanityNote": "Policy body is Sanity-driven; page shell and hero are hardcoded."
   },
   {
+    "path": "/patient-resources/surgery-scheduling",
+    "title": "Surgery Scheduling",
+    "group": "Patient Resources",
+    "kind": "static",
+    "sourceFile": "app/patient-resources/surgery-scheduling/page.tsx",
+    "sanityStatus": "hardcoded"
+  },
+  {
     "path": "/women",
     "title": "Women",
     "group": "Women",
