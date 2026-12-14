@@ -10,7 +10,10 @@ import { CLINIC_PHONE, clinicPhoneTelHref } from "@/app/lib/clinic-info";
 import { PageJsonLd } from "@/app/components/page-json-ld";
 import { pageMetadata } from "@/app/lib/site-metadata";
 
-const HERO_IMAGE = "/images/prostate cancer/OR+PICTURE-2880w.JPG";
+const HERO_IMAGE = encodeURI("/images/prostate cancer/OR+PICTURE-2880w.JPG").replace(
+  /\+/g,
+  "%2B",
+);
 
 const INSTRUCTION_ITEMS = [
   "When to stop eating and drinking",
@@ -47,7 +50,7 @@ export default function SurgerySchedulingPage() {
         <section
           className={HERO_IMAGE_SECTION}
           style={{
-            backgroundImage: `url(${encodeURI(HERO_IMAGE)})`,
+            backgroundImage: `url('${HERO_IMAGE}')`,
             backgroundAttachment: "fixed",
             backgroundSize: "cover",
             backgroundPosition: "center",
